@@ -1,0 +1,2363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+  <title>Hymnal · Nyimbo cia Roho</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: #f5efe6;
+      background-image: radial-gradient(circle at 10% 20%, rgba(235, 215, 185, 0.2) 2%, transparent 2.5%),
+                        radial-gradient(circle at 85% 70%, rgba(200, 170, 130, 0.15) 1.5%, transparent 2%);
+      background-size: 40px 40px, 32px 32px;
+      font-family: 'Segoe UI', 'Roboto', system-ui, -apple-system, 'Noto Sans', sans-serif;
+      padding: 20px 16px 40px;
+      color: #2a2418;
+    }
+
+    /* app container – feels like a physical hymnal */
+    .hymnal {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #fffef7;
+      border-radius: 42px;
+      box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.05);
+      overflow: hidden;
+      backdrop-filter: blur(0px);
+      transition: all 0.2s ease;
+    }
+
+    /* header with gold accent */
+    .app-header {
+      background: linear-gradient(135deg, #2f5e4a 0%, #1e3f32 100%);
+      padding: 28px 24px 24px 24px;
+      color: #fef3e0;
+      text-align: center;
+      border-bottom: 4px solid #e0b87a;
+    }
+
+    .app-header h1 {
+      font-size: 1.9rem;
+      letter-spacing: -0.3px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .app-header h1 span:first-child {
+      font-size: 2rem;
+    }
+
+    .app-header p {
+      font-size: 0.85rem;
+      opacity: 0.85;
+      margin-top: 8px;
+      font-style: italic;
+    }
+
+    /* search area — like a soft ribbon */
+    .search-section {
+      padding: 18px 20px 20px;
+      background: #fffaf2;
+      border-bottom: 1px solid #ece2d4;
+    }
+
+    .search-wrapper {
+      display: flex;
+      align-items: center;
+      background: white;
+      border-radius: 60px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03), inset 0 1px 0 #fff, 0 1px 2px rgba(0,0,0,0.05);
+      border: 1px solid #e2d5c4;
+      transition: all 0.2s;
+    }
+
+    .search-wrapper:focus-within {
+      border-color: #c2a26b;
+      box-shadow: 0 0 0 3px rgba(194, 162, 107, 0.2);
+    }
+
+    .search-icon {
+      padding: 0 12px 0 18px;
+      font-size: 1.25rem;
+      color: #b28b5e;
+    }
+
+    #search {
+      flex: 1;
+      border: none;
+      padding: 16px 12px 16px 0;
+      font-size: 1rem;
+      background: transparent;
+      outline: none;
+      font-weight: 500;
+      color: #2e2a24;
+      font-family: inherit;
+    }
+
+    #search::placeholder {
+      color: #bba88c;
+      font-weight: 400;
+      font-style: italic;
+    }
+
+    .result-badge {
+      background: #e9e0d3;
+      border-radius: 40px;
+      padding: 6px 16px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #4a3e2c;
+      margin-left: 12px;
+      white-space: nowrap;
+    }
+
+    /* song list — elegant cards */
+    .songs-container {
+      padding: 12px 16px 28px;
+      background: #fffef7;
+    }
+
+    .song-card {
+      background: #ffffff;
+      border-radius: 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.03);
+      transition: transform 0.1s ease, box-shadow 0.2s;
+      border: 1px solid #f0e4d4;
+      overflow: hidden;
+    }
+
+    .song-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 20px -12px rgba(60, 40, 20, 0.2);
+    }
+
+    .song-header {
+      padding: 18px 22px 10px 22px;
+      background: #fefaf5;
+      border-left: 6px solid #dbb879;
+    }
+
+    .song-number {
+      display: inline-block;
+      background: #e9dfd1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 50px;
+      color: #4a3922;
+      letter-spacing: 0.3px;
+      margin-right: 12px;
+    }
+
+    .song-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: #2c5543;
+      line-height: 1.3;
+      word-break: break-word;
+      display: inline;
+    }
+
+    .song-lyrics {
+      padding: 16px 22px 22px 22px;
+      font-family: 'Courier New', 'Georgia', 'Times New Roman', monospace;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      color: #2b2a26;
+      white-space: pre-wrap;
+      word-break: break-word;
+      background: #ffffff;
+      border-top: 1px solid #f7efe5;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 24px;
+      background: #fef9f2;
+      border-radius: 48px;
+      color: #9b8468;
+      font-size: 1rem;
+      border: 1px dashed #dbcbaa;
+      margin: 20px 0;
+    }
+
+    .empty-state span {
+      font-size: 2.5rem;
+      display: block;
+      margin-bottom: 12px;
+    }
+
+    /* back to top */
+    .to-top {
+      display: flex;
+      justify-content: center;
+      padding: 12px 0 24px;
+    }
+
+    .to-top button {
+      background: #e9dfd1;
+      border: none;
+      font-size: 0.8rem;
+      padding: 8px 20px;
+      border-radius: 40px;
+      font-weight: 600;
+      color: #3f2e1c;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    }
+
+    .to-top button:hover {
+      background: #dccfbc;
+    }
+
+    footer {
+      font-size: 0.7rem;
+      text-align: center;
+      padding: 16px 20px 20px;
+      color: #9b8b74;
+      border-top: 1px solid #ece2d4;
+      background: #fffaf2;
+    }
+
+    @media (max-width: 560px) {
+      body {
+        padding: 12px 10px 28px;
+      }
+      .app-header h1 {
+        font-size: 1.5rem;
+      }
+      .song-title {
+        font-size: 1.25rem;
+        display: block;
+        margin-top: 6px;
+      }
+      .song-number {
+        display: inline-block;
+        margin-bottom: 4px;
+      }
+      .song-header {
+        padding: 14px 16px 8px 16px;
+      }
+      .song-lyrics {
+        padding: 14px 16px 18px;
+        font-size: 0.88rem;
+      }
+      .search-wrapper {
+        padding: 2px 0;
+      }
+      #search {
+        padding: 12px 8px 12px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+<div class="hymnal">
+  <div class="app-header">
+    <h1>
+      <span>📖</span> Hymnal
+    </h1>
+    <p>Nyimbo cia Roho · Kikuyu spiritual songs</p>
+  </div>
+
+  <div class="search-section">
+    <div class="search-wrapper">
+      <span class="search-icon">🔍</span>
+      <input type="text" id="search" placeholder="Search by number, title, or any word... (e.g., 20, Zayuni, Messiah)" autofocus>
+      <div id="resultCount" class="result-badge">—</div>
+    </div>
+  </div>
+
+  <div class="songs-container" id="songsContainer"></div>
+  <div class="to-top">
+    <button id="backToTopBtn" aria-label="scroll to top">↑ Back to top</button>
+  </div>
+  <footer>♫ 180+ sacred songs | instant search | for meditation & worship</footer>
+</div>
+
+<script>
+  // --------------------------------------------------------------
+  // COMPLETE HYMNAL TEXT (original + new song #180 appended)
+  // --------------------------------------------------------------
+  let rawText = ` 
+1.	GARURUKAI
+1.	Ithe witu niereire mundu wothe kirathimo, amenyerere mathani nake uria wa kwagarara mathani, ucio niwe wa kugwato ni kirumi.
+
+Garurukai garurukai inyuothe, garurukai inyuothe na mumenyerere mathani ikumi, niguo mugatonya Jerusalemu.
+
+2.	Ririkanai ndungata ya Ithe witu niwe wanengereirio kirima iguru anengererie ciana cia Israeli nigetha mature metigirite.
+3.	Andu tutigei kuhuthia mathani, tondu mothe ni Ithe witu wnadikire, akinengera ndungata yake Musa, nigetha mature mamenyereirwo.
+4.	Andu aingi nimatuikite a kuihia, niundu wa kuhuthia mathani mamwe, na Jakubu igiri o hau ikumi unite rimwe ni unite mothe.
+5.	Nawe ririkana muthenya wa umuthi, tura umenyereire mathanni make, nigetha ugie rutha utopnye itura, uture uthamakaga na Yashuah.
+
+2.	YASHUAH OKIRE THI-INO
+
+1.	Yashuah Messiah okire thi-ino, ahonokie andu aria ehie, ndari mwihia akihonokia, ndiui nawe ugukliuga atia.
+
+Rora wone mbere yaku iii, kwina muoyo, kwina mwaki, withurire kiria ukwenda tondu niwe mwene ukuga.
+
+2.	Ririkanai matuku maria Nuhu ahunjagia thi, andu maugire kwina irima na miti nimekuhaica.
+3.	Ririkanai weru-ini wa shinamu kwari andu aingi na maragia mwaririe umwe, ni moyaine ni mendaine.
+ 
+4.	Mathugundire meciria, make nyumba mathie iguru magacarie kihoti wao, nake Yahweh akirakara.
+5.	Itura riu ni riria andu a riu maraka riria mekuruta wira, ati nimeguthie iguru.
+6.	Nake Yahweh witu, aranirira na mugambo akauga mume Babeli, Babeli nimukuninwo.
+7.	Muraika niaranirira, Babeli ni gutuikite, giikaro kia nyoni thuuku, na gitindo kia ndaimono.
+
+3.	MUTUMIA NGATHA
+
+1.	Mutumia ngatha angioneka nuu, thogora wake niukirite, thogora wa ruru iria ndune, mutumia ngatha angikioneka nuu.
+
+Ngoga ni ciakuhenania, na uthaka naguo ni wa tuhu, mutumia mwitigiri Yahweh niwe wagukumagio.
+
+2.	Matuku mothe ma muoyo wake, ndangika muthuriwe uru, amwikaga o maundu mega, ucio niwe mutumia ngatha.
+3.	Uria wigiriire na mutumia, ni kindu kiega egiriire, ni gutugwo atugitwo ni Ithe witu, tondu niwe urathimanaga.
+4.	Mutumia mugi nigwaka akaga, mucii wake na moko make, no mutumia uria mukigu atharagia na moko make.
+
+5.	Kurorereria niariragiria, mithiire ya nyumba ya andu ake, ciana ciake irugamaga ikoiga, maitu urorathimwo.
+6.	Muthuriwe nake niamugathaga akamwira andu anja niangi, aria manatuika ngatha, nowe niumakirite othe.
+ 
+4.	GUTIRE KIHOTI UNGI TAWE
+1.	Muthenya wa umuthi ningumurahira maundu manene Yahweh aneka, niwe wagiriire nigwitigirwo ona gwikirirwo ni nduriri ciothe.
+
+Gutire kihotii ungi tawe, gutire wi hinya ta waku na gutikoneka ungi wi hinya ta waku, Yahweh Ithe witu wa Israeli.
+
+2.	Nikuri na hoti nyingi guku thi, hoti cia nduriri itari na uhoti, nikuri wi hinya na uhoti wothe, Yahweh Ithe witu wa Israeli.
+3.	We niwe wombire thi-ino na iguru ona indo iria ciothe tuonaga na maitho, nyamu cia githaka na nyoni cia riera-ini, ona iria itambaga niwe waciumbire.
+4.	Niwe wahotaniire Airaeli, riria maringaga iria-ini itune, nake Firauni ona Ita riake, ukimathinikania iria-ini thi-inii.
+5.	Nowe wahandire itugi iria nene inyitiriire thi-ino, na gutire mundu ona umwe uii, haria itugi icio ciahandiriirwo.
+
+5.	HALLELUYHA GOCAI
+
+1.	Muthenya uyu wa umuthi nitukumumenyithia tondu nduma ndumanu niikaihura thi yothe, nayo nduma ndumanu ihumbire nduriri nowe Jerusalem niukarirwo ni utheri.
+
+Halleluyah gocai inyui a Jerusalem tondu utheri wa Yashuah niumwariire inyuothe kuma riua riaratha onginya ithuiro ritwa ria Yahweh riture rigocagwo.
+ 
+2.	Aria metigagira ritwa ria Yahweh, nimakamurikirwo ni riua ria wega, nao andua aria aganu matuo ta maragara, mature mariraga niundu wa mehia mao.
+3.	Magatura maugaga wui wui Messiah, nitwahunjagia uhoro thi-ini wa ritwa riaku, ota uria gwatarie matuku-ini ma Nuhu notaguo gukahana Messiah agicoka.
+4.	Thi-ini wa kuguuririo ikumi na inyanya, (niigu) x2 itura ria Babuloni umai kuo andua akwa mutikahobanirio, mutikagwatanire nake mehia make.
+5.	Gukena ni uria uguthoma na aria mekuigua na makamenyerera ciugo cia urathi uyu, Messiah acoka akore metheretie, mature makenaga me hamwe na Messiah.
+
+6.	NI KABA GUTONYA MUOYO-INI
+
+1.	Arutwo makiuria Messiah, nuu munene uthamakini, agita kana goke hari we akimera niuria ukwinyihia tako.
+
+Ni kaba ugatonya muoyo-ini, uri kionje kana wi githua, kuri gukorwo wi mugimna na wikio jehanamu thi-inie.
+
+2.	Naithui tungiaga kugaruruka, na twinyihie ota twana, gutiri hingo tugatonya uthamaki-ini ucio wa Zayuni.
+3.	Maundu ma kuhingithania, gutire hingo matagoka, na mundu uria wa gutuma moke agekirwo ihiga ria githii ngingo.
+4.	Kungikorwo ni gwoko gwaku, ona kana kuguru gwaku, gukugiria utonye muoyo-ini ni kaba ugutinie ugute.
+5.	Riu muru onawe mwari okorwo we ndurekanagira, ni kaba we urekanagire, noguo onawe urekagirwo.
+ 
+7.	MUTHAMAKI NEBUKADINEZA
+
+1.	Muthamaki Nebukadinezaru niarotire iroto ari uriri, nake agitangika muno na ngoro onginya akiaga kurwo ni toro.
+
+Nikuona onire muhianano, wari muthaka na ugacangarara, wirugamitie na makinya maguo, naguo wari wa ituanda ukioneka.
+
+2.	Mutwe wari wa thahabu iria njega, githuri na moko ciari cia betha, nayo nda na ciero ciari cia gicango, namo maguru riumba na kigera.
+3.	Muthamaki agita ago na araguri akimera mamwire uria arotete, ningi macoke mamutaurire, na gutire ona umwe wahotire.
+4.	Danieli ndungata ya Ithe witu, me hamwe na aria a thiritu yake, magithaitha Yahweh amaguoririe, niwe watauriire muthamaki.
+5.	Danieli akimwira wi muthamaki, niwe Yahweh ahete uhoti wothe, wa gwathanaga guku thi-ini guothe, niwe ugerekanitio na mutwe ucio.
+6.	Uhoro ucio thoma Danieli igiri, wiigue uria muthamaki athinikire, nginya akienda mundu amutaurire, kiroto giake na utauri wakio.
+
+8.	UKAI TUMUGOCE YAHWEH
+
+1.	Ukai tumugoce Yahweh, dumba itu ya ihiga tumuinire, tukinye uthiu-ini wake Mwene hinya, turi na ngatho nyingi na gikeno.
+
+Halleluyah gocai Mwene hinya, tondu utugi wake ni munene, indo ciothe tuonaga ni hinya wake, ritwa ria Elohim riambarare.
+ 
+2.	Rekei tumugoce Yahweh twinyihie mbere yake Mwene hinya, tumugoce na ngoro na meciria, tondu Ithe witu niwe wagiriire.
+3.	Iguru nirikene thi icanjamuke iria riria inene rirurume, riri wake woneke ni irindi ciothe, nao Azayuni othe nimagikene.
+4.	Yashuah witu wi mwega wi mwihokeku, tondu wi hamwe na ithui ni tugutoria, atumwo na anabii matoriire niundu waku we Yashuah gukorwo nao.
+5.	Anania, Mishaelii na Azalia, makaiiire Ithe witu akimahonokia, Danieli aikio irima-ini ria miruthi Ithe witu ukimuigua ukimuhonokia.
+6.	Niwega Yahweh Mwene hinya tondu wa guturuta Babuloni, utugi waku Yashuah utuingihire, urotura ugocagwo tene na tene.
+
+9.	DAUDI EKUURIA NUU UNGITUIKA
+
+1.	Daudi ekuria nu ungigituika, mugeni wa guikara hema-ini ya Awa, ningi nuu ucio muthingu ungigitura kirika-ini gia Baba kirai kiamure.
+
+Ni mundu wothe uria uhingagia mathani ikumi, ona kwaria aragia uhoro wama, mundu wina mithiire mikinyaniru, ucio niwe wa gutura nyumba-ini ya Awa.
+
+2.	Kurathimwo ni mundu uria utatwaranaga na utaro wa andu aganu na aria mehagia, mundu utari jambanio rurimi rwake, kana agaikara gitindo-ini kia atendi.
+
+Ahana mundu wahandirwo kundu ruri-ini, uciaraga maciaro hindi yakinya, namo mathangu maguo matihohaga, nake undu wothe ekaga niugacagira.
+ 
+3.	Niturumie witikio na ciiko njega, tondu nikuo kuhingia utungati wothe, gutari witikio tutingimukenia, witikio ta uria wari na Iburahimu.
+
+Erirwo ni Awa niagatuika Ithe wa ruriri, ningi akirwo mbeu yake ikaihura thi, na tondu ndari mwana akirigwo ni atia, na tondu wa witikio niarathimirwo,
+
+4.	Ririkana mutumia uria watuire oiraga thakame miaka ikumi na iri, akihuthira indo ciake nginya igithira, agitigwo e muruaru ona e muthini.
+
+No riria aiguire ngumo ya Yashuah wa Nazareth, akigia na witikio wari munene, akihatika kirindi nginya he Yashuah, ahutia nguo ciake nake akihona.
+
+10.	ITHE WITU WI IGURU
+
+1.	Andu aingi guku thi-ino, kirigiriro kiao, no matu-ini meguthii, mature na muhonokia, na mandiko nimoigaga, uthamaki wa iguru ukahandwo guku thi-ino, uthamakwo ni aria amure.
+
+Ithe witu wa iguru ritwa riaki niriamurwo, uthamaki waku uke, wikagwo guku thi-ino.
+
+2.	Messiah aumire thi-ino agithie gwi Ithe witu, niguo akahariririe itura riria itheru, itura riu nirio, Jerusalem njeru, rigoka na Messiah, karumbeta kahuhwo.
+3.	Aria atheru makuite, nimakamba kuriuka, ni aria atheru me muoyo, makagarurwo miiri, mamutunge riera-ini me hamwe na araika, ithuothe aria amure tuikuruke guku thi.
+ 
+4.	Tugathamaka na Yashuah, ihinda ria miaka ngiri, shaitani ndagakorwo ho, agakorwo e muhingire, nyamu itikariyanaga, ciigaturania hamwe, ota uria mugunda-ini wa Edeni.
+5.	Halleluyah Hosana, rwimbo rwa gaturume, kugocwo na gwikirirwo ni ritwa ria muthamaki, murata wihariririe tondu wa muthenya ucio, wa kuheyanwo ngerenwa, uikarage wiiguite.
+
+11.	KARUMBETA
+
+1.	Gocoka kwa Yashuah Messiah hindi ya keri, nigugakorwo na thina munene muno, niundu wa araia maregire mathani make makirumirira meciria ma ngoro ciao.
+
+Karumbeta ka Yashuah riria gakagamba andu aria athingu makuite nimagakaigua, ona aria othe mari muoyo nimakamwona ari na ukengi munene na riri wa Ithe.
+
+2.	Gukahana ta mundu wathiyaga ugeni, agita ngombo ciake agicine taranda, o ngombo kuringana na uhoti wayo, mathie makonjorithie agakora maciaro.
+3.	Ya mbere ikonjorithia ikiongerera ithano nayo ya keri ikiumithioa taranda igiri, ngombo ya gatatu igithie ikiumbika thi, mwathi wayo riria okire igiikio naja.
+4.	Muru na mwari riria nawe wetikirie niwaneirwo taranda yaku wonjorithie, riu tondu we ugaga nduri kiheo, menyerera ndugakorwo niwaumbikire.
+5.	Ngerekano ya mukuyu wirute nayo, warikia guthundura honge na mathangu, nimumenyaga ati riua ri hakuhi ona Messiah e hakuhi ota muromo-ini.
+6.	Ikaragai mwiiiguite na mwihugage na muhoyage mutikanahobanirio, Messiah Yashuah oigire we agoka ta muici gukena ni uria uguikara amwetereire.
+ 
+12.	YAHWEH NIWE MURIITHI WAKWA
+
+1.	Yahweh niwe muriithi wakwa, ndiri kindu ingikiaga hari we, andongoragia na njira ya uthingu, ndiri ugwati nii ingitigira.
+
+Hindi ciothe utuku na muthenya we Messiah niwe ndihokete, unyonagiririe njira iria yama, na noyo nii ndirigerargira.
+
+2.	Ona ingikorwo ndirahungurira mukuru-ini wi ndum ota ya gikuo, Yahweh nowe undeithagia kurira minyamaro ya uria muru.
+3.	Baba ndeithia gutura nyumba yaku, matuko mothe ma muoyo wakwa ngitagira hari thu mucukani na ndatoria Baba ningakena.
+4.	Ikaragai mwihandite wega na mugite okugia na hinya na mugie na wendani ta Yashuah, tondu mwatoria o mundu niakarihwo.
+5.	We muru na mwari wa Ithe witu, ikaraga wihokete Yashuah, tondu we ndari hingo angigutiga, no mundu wathi noagutige.
+
+13.	ITHAA RIA KUHOYA
+1.	Ngoro yakwa niyendaga muno, guikara ngiaragia na Yahweh naguo mwiri wakwa ukaga hinya, ona ngiendaga mwiri ukarega.
+Hingo njega muno ya kuhoya ithaa ri cama ngiaria na Abba, no shaitanii niendaga kundunya, ni kuhe mihango muthenya wothe.
+ 
+2.	Riri ni riathani kuma na iguru hoyage kaingi kaingi ndiigwite tondu aria manathikira watho uyu, Yahweh ndari amatiganiria.
+3.	Riu roho wa guthaithana e ha aitiriro ciana cia Laudikia, njitururage mathaithana makwa, hwai-ini ruci-ini ona miaraho.
+4.	Mehia maria mothe mandoragia mokaga ndaremererwo ni kuhoya, ngorwo ni hinya ngagua magerio-ini ni ma hitho ya hinya nikuhoya.
+5.	Kanitha uria uhaya nduhotagwo mahoya mena hinya na ucamba, guthie keheri ona kwihinga nokuo kuinainagia mbutu ya shaitani
+6.	Mwitano munene wa roho wama, tuhere rihia ria kwaga kuhoya, ariithi ona ahunjia matongorie gucokia kigongona kia mahoya.
+7.	Messiah wambataga kirima-ini, utuku ukarara ukiaria na Abba, ukaihurio hinya kuma na iguru ndeithia kumenya hitho ya mahoya.
+14.	NINGAGIRIO MAITHORI MAKWA
+1.	Mwathani wakwa ndirikana, mahinda-ini maya ma muthia, ngoro yakwa ihuritwi ni maithori, Mwathani wakwa ndirikana.
+Ni ngagirio maithori makwa, nyume mwiri-ini uyu wa gukua, ningerwo uka mwana wakwa, ni undu wa gutoria minyamaro
+2.	Mwathani wakwa werutire, niundu wa kirindi gia guku thi, ukinyarirwo na ukiambwo, na thutha-ini ugicoka gukua
+3.	Riria ugacoka na araika aku, na turumbeta tukihuhwo, ukigarura andu aria amure, ndukuhoya ukundirikana.
+4.	Mahinda-ini maya ma ithiriro, andu nimariganiirwo niwe, nimathukitio ni uria muru, ni undu wa mihang’o ya guku thi.
+ 
+5.	Ningucuthiriirie ihinda riri witikire kunjiguira tha tondu shaitani erutaniirie, kuharagania ngoro yakwa.
+15.	NGIGOCA MESSIAH NINYUMAGIRIRIA
+1.	Ngigoca Messiah (Yashuah) ninyumagiriria, nderorera thi-ino na iguru riene, ngona magegania maria Baba anjikite, ngakimwira andurie ithagui-ini riake.
+Nikuri undu umwe nii hoyaga Messiah (Yashuah) naguo nikunduria nyumba-ini yake, na njikage kwenda gwake ucio mwathi wakwa matuku-ini makwa mothe maria ngutura thi.
+2.	Ona shaitani angihoya rutha anyarire, ndukanareke ahutie ngoro yakwa Baba, ihoya riakwa notoria wekire Ayubu, ukimwira ndakahutie ngoro ya ndungata iyo.
+3.	Nginyiria wega waku Yahweh, thambia ngoro waganu wakwa uthire, wigitie uthio ndukone mahitia makwa, ndukananyingate Baba nyume hari we.
+4.	Riria nduraga thi-ino nimenyaga wega, wanyumbire Baba ndina gitumi, nikio ndiriragiria gutura hari we, tondu nowe mundeithia ndi rugendo-ini.
+5.	Nindakuhoya Baba ngoro-ini yakwa, niguo itherukage mai me muoyo, na niguo uhoro uria mwega wa Yashuah, wa gutuma mundu, oime ukombo-ini.
+6.	We Yahweh honokia na ritwa riaku tondu wina uhoti, ihoya riakwa ciugo ici ciakwa baba cithikiririe tondu niwe mudeithia ndi rugendoi-ini.
+16.	RINGA RINGA NIUKUHINGURIRWO
+1.	Mundu uyu niwe ukuigigwirwo tha, uria wina ngoro iherete, na akerutaniria kuhingagia, uhoro uria mwathane ni Baba.
+ 
+Ringa ringa niukuhingurirwo, umuhoye na niegukuhe, ni tondu mundu wothe uhoyaga, Yahweh ndangimuconora.
+2.	Mumathei na mumukaire, tondu ihinda riri nirio aroneka, tondu riakinya muthia wario, mukamucaria na mutimuone.
+3.	Andu an Nineve matigaritie, matuku mirongo ina maninwo, riria metikirire kwirira, Ithe witu ndaigana kumanina.
+4.	Akiuga mundu o wothe mwaganu, angigaruruka atigane na waganu wake Ithe witu ndangikaririkana wihia ucio.
+17.	BABERI NI KIHINGICANO
+1.	Yashuah ndeithia gukuigua na gugwitigira, ndikehere urutani wa witikio, njikarage na ithanduku ria mathani, ta Israeli riria mari weru-ini.
+
+(Baberi) x2 ni kihingicano, umai kuo andu akwa ni Messiah urauga,
+(Baberi) x2 ni kihingicano, (Ni iguu) x2 baberi ni iguu.
+
+2.	Kubatithio kwa ritwa ni kihingacano, Nicodemu athire kuri Yashua utuku, akimuria ingika atia niguo ngona muoyo, no uciarirwo ringi ni mai na roho.
+3.	Kwirigirira iguru ni kihingicano, Yashuah athire gututhondekera giikaro, mwako mweru kirima-ini kia Mitamaiyu (Zayuni) x2 nikuo tugatura.
+4.	kurega thabatu ni kihingicano, kwihoka indo cia thi-ino ni kihingicano (wirire) x2, we murata wakwa ndukanananirio na itura ria Baberi.
+5.	Johana akionio itura rigiikuruka, ta muhiki agemeirio muthuriwe, rikihanda kirima-ini kia mitamaiyu (Zayuni) x2 nikuo tugatura.
+ 
+6.	Mwari wa Zayuni na mwari wa Baberi matingirianira kana manyuanire, mwari wa Zayuni niegemetie, na mwari wa Baberi nieiganitie.
+18.	MATUKU MAKWA MOTHE RIU NDI THI
+1.	Matuku makwa mothe riu ndi thi, nindihokete Yashuah Messiah, ninjui wega ti hinya wa mundu, kana ucumba wa andu aria karau, indi ni hinya wa roho mutheru ungitoraniria ciana ciake.
+
+Ngwirutaniria guthie ona mbere, nginya ngakinya haria hakinyagwo, na niho gwito ni Yashuah messiah, na ngaheo igai riria eraniire.
+
+2.	Yashuah Messiah muhonokia wakwa, na mwambiriria wa witikio wakwa, nimwihokeku nigi ni aihuirwo ni tha na ndahana ta mundu wa thi, nianyendire hindi iria itamui ona akiruta muoyo niundu wakwa
+3.	Ingimuiganania naki Yashhuah wakwa tondu ti betha kana dhahabu ti minyamaro ona kana thina ti kurumwo, kumenwo na gucambio, macio mothe matingiigananio na riri uria ngaheo ndatorania.
+4.	Jerusalem njeru iria igoka nijui wega ningahuruka ni ngakena gikeno kinene na nyamarurwo mathina mothe, ngaturanagia nake Yashuah wakwa, tutigatigana tene na tene.
+5.	Ukegwatia ki we murata wakwa na niwaheirwo roho wa mwihito, na ugitarwo thi-ini wa mandiko gitagira ngoro kuri indo ciothe, tondu nikuo ihumo cia muoyo iri na nokuo kumaga maundu mothe.
+ 
+19.	YASHUAH NDEITHAGIA GUGWATHIKIRA
+1.	Yashuah ndeithagia gugwathikira, gukumenya na gukwenda, na umenye bata wa thakame iria wanjitiire ni kunyenda.
+
+Maya nimo maciaro ma roho, wendani na kwinyihanagia, gutugana na gukiriria, na gikeno na gwathika.
+
+2.	Mathani macio ikumi ma Baba, mothe mohetwo ni wendo, ngoro itari na maciaro ma roho, ndingihota kumahingia.
+3.	Mathani macio ni maria mari, thi-ini wa ibuku ria thama, thama miroongo iri kurtia, o hau muhari wa imwe.
+4.	Riathanni ria mbere ria Yahweh, ndukanagie na kihoti ungi, ria keri ndukanethondekere, muhianano wa gwacuhio.
+5.	Ria ithatu ndukanagwete na itheru, ritwa ria Ithe witu Yahweh waku, ria kana menyerera thabatu ya Ithe witu Yahweh waku.
+6.	Tia watho wa thoguo na nyukwa, riu nirio ria gatano, nario riathani ria gatandatu menya ndukanoragane.
+7.	Ria mugwanja ndukanatharanie, na ria inyanya ndukanaiye, na ria kenda ndukaneririe kiganirira kigenyo.
+8.	Ningi ria ikumi wimenyerere gucumikira indo ciene, mathani macio wamenyerera, niugaturania na Yashuah.
+20.	KIRIRO GIA KIEHA
+1.	Kiriro gia kieha gikarirwo ni aregi ta kiria kiaririrwo Sodomu na Gomora, ona gikirirwo matuku-ini ma nuhu noguo gukahana Yashuah agiuka.
+Gukena na guthera ni andu aria me gukua me thi-ini wa Yashuah niguo roho ekuga,
+ 
+metere muthenya wa gutonya thayu-ini hihi we ugakorwo utarie atia.
+2.	Thaburi igana ria ikumi na ithathatu, ikua riia andu aria athingu ribata gwi Ithe witu, indi ndakenagio ni gikuo kia mundu muhiha we murata wirire niugukena.
+3.	Isaiah mirongo iri na ithathatu, andu aria athingu makuite nimagacoka muoyo, koguo tutige kieha ta andu aria matari, na kirigiriro gia kuriuka.
+4.	Messiah agaikuruka oimite iguru, agitanaga na kayu na coro ukihuhagwo, na mugammbo wa muraika uria munene na hindi iyo Yashuah niakoneka.
+5.	Riu nirio ritagwo iriukiro ria mbele na kurathimwo ni aria makariuka hindi iyo tondu acio matigakua gikuu kiria gia keri, ndakuhoya Messiah ngakorwo ho.
+6.	Messiah akoneka ituri-ini ciothe cia thi nao andu aria athingu magere mbere yake magairwo uthamaki gikeno na thayu, hindi iyo niguo makara ta riu.
+7.	Messiah ndakuhoya ngoneka uthamaki-ini, na riria ugacoka ngahanana nawe, na ugetikira ndonye Jerusalem, na riu ndi guku thi ngukenagie.
+20.	NDIRIKANAGIA GUCOKIA NGATHO
+1.	Baba wa iguru Ithe witu Yahweh, niwanyendire orouguo tuhu, ukiruta Yashuah iguru riakwa (ndacokia ngatho ndi mbere yaku).
+Ndirikanagia gucokia ngatho, uhotithagie kuga ni wega, nowe wonire, ninjagiriirwo ni (gukinyagirwo ni utugi waku) x2.
+2.	Guoko-ini gwaku, niho hoimaga, hinya wa kunginyukithia na mbere, kwihanda wega na gugukenia (mothe mokaga ni utugi waku).
+1.	Anania, Michaeli na Azaria, moigire kaba guikio mwakinni, gukira irikaniro cia (Ithe witu, ithukio ni ithui ndungata ciaku) x2.
+ 
+2.	Guthie na mbere ni hinya waku, na kwagirira ni uhoti waku, na gutorania ni guoko gwaku (halleluyah ngaina ngikugoca) x2
+3.	Thengeria njira ya uremi wakwa, Baba heaga kirira giaku, njira ya wihokeku niyo thurite (Ithe witu niwe rugai rwakwa) x2.
+4.	Uteithio wakwa umaga naku umaga kwi Yahweh wa Isiraeli owe wombire iguru na thi (niwe umenyagirira muoyo wakwa).
+5.	Nindakuhoya ngiguthaithaga undaranirie na matigari mahinda-ini maya ma kurigiriria (niguo ngathamaka na Messiah).
+6.	Utugi waku ona thaa ciaku woigire urikinyagiria uria ukwenda, kinyamarure na utugi waku, nginyiria thaa ciaku niguo nduure.
+
+21.	ISRAELI MUIRA WA YAHWEH
+1.	Israeli muira wa Yahweh niatuirwo muhunjia, niwe urahunjia uhoro uria wama matuku-ini maya x2.
+(Nuhu)2 niahunjirie andu aria a tene makiaga kumuigua, ta uria Israeli arahunjia riu mukaga kumuigua.
+2.	Matuku maya ni maria marathirwo ni Messiah Yashuah ota uria gwatarie hindi iyo ya Nuhu noguo riu gutarie x2.
+3.	Nuhu niathaithire andu aria a tene matonye thabina, to uria Isiraeli arauga mwirire mugatonya itura x2.
+4.	Mwarega kuigua murekio wa Ithe witu niwe Israeli, mukaninwo na mwaki, riu ti mai ta hindi ya Nuhu x2.
+5.	Paulu niogire thi-ini wsa Aroma ithatu ungithoma, akiuga Ayahundi nio aramati a maundu ma Baba x2.
+6.	Ayahudi tio moragire Yashuah tondu nimamuthuire, thoma Mathayo mirongo iri wiigue hau ikumi na kenda.
+ 
+7.	Andu a nduriri moigaga Ayahudi mateirwo ni kwihia, menya Ithe witu ndari atiganiria aria mamwitikitie.
+8.	Andu a Israeli na nduriri ciothe twitikitie yahshuah, nithui tutumitwo, thi-ini wa thii yothe tukahujie uhoro.
+21.	NITUGAKENAGA TWAKINYA ZAYUNI
+1.	Nitugakenaga,	twakinya	zayuni,	niikuo tukahurukaminoga ya thi-ino x2
+(Messiah) x2 utuhe gutoria, (Messiah) x2 utuhe gutoria.
+
+2.	Kwina ciiraniro nyingi ma, kuma gwi Ithe witu kuri aria megutoria, mathina ma thi-ino x2.
+3.	Johana nionirio, itura ritheru, rithagathagiirwo, aria me gutoria x2.
+4.	Mutikariganirwo,	awa	ndangiheneka,	kiria	mundu ekuhanda, nokio akagetha x2.
+5.	Nitugakenaga muno twakinya Zayuni, nitukahumbwo thumbi, ni Yashuah Messiah x2.
+6.	Uyu ni uhoro wama andika amen halleluyah, gukena ni aria metiirwo, iruga ria kuhikania x2.
+22.	MAUNDU MA HITHO
+1.	Maundu ma hitho m enduma-ini maria mahithitwo nimakaguorio, ihoya riakwa ni uhotithagie nungagiririe mithiere yakwa.
+Nduri wandiga nii itari kindu, nduri wandiga wandiga nii ndi muthiniki, ndona mathina we undeithagia, ngaga hinya Baba niuheaga.
+2.	Baba ndeithia nduike mwana mugi, njiguage uhoro na ngahingia, njake nyumba yakwa hungururu-ini ndingienyenyeka na ndingienyenyeka.
+ 
+3.	Wandutire kiara-inni ngithinika, ukindua wa goro mbere yaku, umenyagirira na tha nyingi, Baba kindeithie ndure ngukumagia.
+4.	Ndeithia njagirie muti na maciaro, wendani wakwa wage uhinga, anyariri akwa ndimarathimage, ndikerihirie nii ngie thayu nao.
+5.	Tondu Yashua witu niaroka akangora hana atia muhonokia, ndeithia thambie nguo ya kihikanio, ndigatuike wa gugaconoka.
+6.	Ngurua mbara njega ya witikio ya uhoro wama ndeithia ndoranie, ndarikia wira ngarihwo utungata, ndikaregwo nduike mwitikiriku.
+7.	Baba ngugocaga ndina gikeno, ndamenya gutiri ungi tawe, nyimbo nyinaga ndi mbere yaku, he ugi gutigatuike mukayo.
+23.	KENAGAI NIUNDU WA MESSIAH
+1.	Iguru na thi niicanjamuke, tondu Ithe witu wi iguru muno, wina riri na ukaru mwingi, ritwa riaku niriakugocagwo.
+Kenagai niundu wa Messiah, ona nguga oringi tukenage aria turahanda na maithori tukagetha tugikunguyagia
+2.	Kuraha niturahe ritwa riake, tugoce Ithe witu tukenete, tondu niwe muthamaki witu, nyumba ya ihiga ni tumuinire.
+3.	Andu aria othe mainamagirira hoti cia mihianano miacuhie, guconoka nimagiconoke, merahagira o indo cia tuhu.
+4.	Azayuni nitugikenere, mwari wa Juda agicanjamuka, iguru rikianirira uthingu, tondu wa matuiro ma Ithe witu.
+5.	Muthenya ucio gugakihiana atia tukirugaruga mbere yake tukirihwo motungata maitu, tondu nitukaninirwo thina.
+ 
+24.	RURIMI NI KEGA KANINI KA MWIRI
+1.	Ndamuthaitha inyuothe andu a matuku maya ma ruciaro ruru rwa ithiriro o mundu amenyerere rurimi rwake, ndakae kwihia na agaikio riko.
+Rurimi ni kega kanini ka mwiri kangithukia mwiri waku wothe, kagocaga Ithe witu nagakaruma mundu uria wombirwo uhana take.
+2.	Messiah niogire ciugo iria twaragia, twimenyerere muno, tondu ciugo citu nicio igatuma tutuo athingu kana ehia.
+3.	Kwaria ciugo itari cia gutia Yahweh, ta ngano ira igethagwo ni iheti, kana itheru riothe kana uragani, menya igai riaku no mwaki-ini.
+4.	Wona muru wa thoguo umwite kirimu kana umwire we nduri bata ikara umenyete ni Yahweh uracambia nario igai riaku no mwaki-ini.
+5.	Jerusalemu iria njeru nigatonywo ni mundu umenyereire rurimi rwake, nake uria wagite kurumenyerera, ni kurira akarira na kieha.
+25.	MWITIO NA MWITUGIRIO
+1.	Taririkanai Nebukadinezaru riria itaranagia uhoro wa ukaru wake, niaiguithanirio na nyamu ariage nyeki, miaka mugwanja egithira niundu wa mwitio.
+
+Mwitio na mwitugirio macio mothe ni mathi-ino Baba niaregete
+
+2.	Hindi ya tene shaitani ari ndungata theru, mbere-ini ya Yahweh na araika aria atheru, akiririra unene agitugiria, makihitania na Baba akiingatwo iguru.
+3.	Ngerekano ya Messiah na Mubarisayo na mwitia mbia cia igoti mbere ya Elohim, mwitia mbia cia igoti nniatuirwo muthingu, mubarisayo akieherio ni undu wa mwitio.
+ 
+4.	Johana akionnio thi-ini wa kuguoririo, kanitha wa mwitugirio Laudikia urauga guo ni mutongu na ningi ndduri kindu utari ni muthini na winjaga niguo Yashuah arauga.
+5.	Uyu niwe ukuiguirwo tha ni Yahweh, uria ngoro iherete ningi akenyihia, ningi akagia na wendani na na akaihurwo nitha denda uremi nyamukano uremi na ngarari.
+6.	Ariu na ari a Ithe witu mwimenyerere mutikae gwitugiria toria Yashuah augite riria ukuona tomenyete wituiragie wega ndukahotwo ni shaitani ugwe magerio-ini.
+26.	NGWANIRIRA NJUGE
+1.	Ngwanirira njuge riu kwina giathi gia gukaira Yahweh Ithe witu niguo atuohore kuri thi na maundu mayo niundu wa guka kwa Yashuah muhonokia witu.
+
+Yashua muhonokia riria ari Gathisemane anyitwo ni thigari arutwo makiura ona Petero uria wamwendete muno amukanire ndimui nguku itanagamba.
+
+2.	Giathi giki ndimuire ni gia kuhonania mundu wenda Ithe kana akenda nyina, munddu wenda muka kana ciana ciana ciake ohoke hari o matikanamuhinge.
+3.	Mumessiah mwendwa hindi riu nikinyite, mundu akuue mutharaba wake we mwene, ona murata uria wonaga ta akwendete ndagaguteithia gukua mutharaba waku.
+4.	Riu mothamaki ma thi na riri wamo, nimohetwo ni shaitanni na mbutu ciake, wamuinamirira hanini umuhoe, nieguguthukia na indo cia thi cia guthira.
+5.	Hitho iria nene ma ya uthamaki uyu, no nginya we mwene utuike wa kwirega, rekia rekia thi-ino na maundu mayo, wiikare ta uteri na kindu thi-ini wayo.
+6.	Mugambo wa Yashuah muthamaki wa thayu ni mundu uria wina kindu aikare ta atari nake uria muthini aikare ta emutongu, twihumbe Yashuah niguo tuhote gutorania.
+ 
+7.	Tuiguire tha Ithe witu wacuthiriria thi-ino mubango uria urikuo wohete ciana ciaku, aria tukayagira ritwa riaku itheru tuhithe hari we tutikonwo ni thi-ino.
+27.	AKORWO KIUGO GIAKWA
+1.	Akorwo kiugo giakwa kimwe Ithe witu nogiteithie muru na mwari, kungikorwo kuina hanini ngigoca no gutume andu marathimwo ni Baba.
+
+(Awa kihe kiugo na uhe mugambo, nyumburage itari na guoya) x2
+
+2.	Kungikorwo wendo ndinagwo wa Yashuah no nduike githima kia mai me muoyo, angikorwo hinya ndi naguo wa Yashuah no ngiteithie muru na mwari.
+
+(Awa kihe wendo, ningi uhe hinya, ndeithagie aria othe manyihiirwo) x2
+
+3.	Akorwo ndina ndumiriri no itume andu makumenye, ningi ndina cieko cia uthingu, no nduike kionereria kiga.
+
+(Kihe ndumiriri ya Roho mutheru, Awa ihinda ritanathira) x2
+
+4.	Ariu na ari no turathimwo ni Baba nikuhuthaniria murigo murito tuiikare na cieko cia uthngu, na taranda irutithio wira.
+
+(Na niguo tutuike thigari cia Yashuah tukaainia thumbi cia uhotani) x2
+
+5.	Uria wina kiugo kia Yashuah ngoro-ini, ni omiririe ndungata nakio, uria wina rwimbo niaruine akenete, na uria uteri na hinya ahoe.
+ 
+(Mahinda-ini maya wa kura niekura wa muoyo-ini ndakehugure) x2
+28.	NITUGAKENAGA
+1.	Nitugakenaga muno twaakinya kuu Zayuni, kuria tutuire twiriragiria, niguo tukahuruka minoga ino ya thi-ino na wira muingi utari mucara.
+
+Withagathage utherio na thakame ya Yashuah iyo niyo taji ya gutonya Jerusalemu njeru iria twiriragiria hamwe na mathani ma Baba
+
+2.	Uthamaki wa iguru uhana ta mundu wetire ngombo ciake ithatu agicihe tarada niguo ikonjorithie hihi we niwonete umithio.
+3.	Ngerekano ya Yashuah uhoro wa kihikanio wetanwo, andu othe maingire, muthamaki agitonya agikora mundu umwe utari na nguo ya uhiki.
+4.	Wira witu ukagerio o mundu wira wake ta thahabu iria therie na mwaki, hau nihakoneka wira wa mundu o mundu hamwe na igai riria akaheo.
+5.	Tuthagathage Yashuah tuikare twihariirie gutoria, mothe ma thi-ino, niguo riria agacoka na uthamaki wake tukainaga Halleluyah.
+28. MUTHENYA UYU WA UMUTHI
+1.	Muthenya uyu wa umuthi ninggwanirira, na mugambo munene ndina gikeno, nyine nyimbo nyinire Ithe witu nigukena ni kuruta muruwe oke ahonokie.
+
+Riu ni ndi mwana wa uria uri iguru na undu wa thakame ya gaturume, ninduikite mugai wa kugaya uthamaki na riri na gikeno hamwe na Baba.
+ 
+2.	Ni Yashuah watumire kugaruruke muturire wa nduire ukigaruruka, itari na kirigiriro ngigia nakio nii, itari na gikeno ngigia nakio.
+3.	Ngwataniro ni njuku itu na Baba, niguo tugie kiriko na Mwene Hinya, nikio gutiri hinya wa mundu wa guku thi unginyinainia tondu ari hamwe na nanii.
+4.	Mwena wakwa wa urio ona womotho thutha na mbere ngona ndimuirigire ngaihurwo ni gikeno na thayu ndamenya ati Ithe witu Baba niwe munduiriri.
+5.	Thu ciakwa ciothe nacio inginjukirira igerete njira imwe niguo ingore, Ithe Witu niagatuma thu ciakwa ihurunjuke nacio ciothe ciurire njira mugwanja.
+30.	UHONOKANIO UYU
+1.	Uhonokanio uyu munene uyu niugeretie ngoro cia andu aria maturaga thi x2
+
+Tumuinire Yashuah x3 Tumukumie tumugoce
+
+2.	Ni muru wa Yahweh, werutire akihingura ibuku riagite wa kuhingura x2
+3.	Tarora maundu maria ekite umuthi niekite maundu ma kugegania x2
+4.	Ririkana tene, kwarutagwo igongona ria njino niguo mundu etikirike x2
+5.	Umuthi uyu Yashuah niatuikite igongona ria njino kuri mundu wothe ukwenda x2
+6.	Naguo wega wake, na tha ciake itingiigananio na cia mundu wa guku thi x2
+31.	NJIRA IGIRI NINYONANIE
+1.	Njira igiri ninyonanie, imwe njarie na ingi njeke, iria njarie ya riuriro na iria njeke ya muoyo-ini.
+ 
+Uhoro uyu niguo tawa utheragira makinya-ini niguo utheri uria wama undongoragie njira-ini
+
+2.	Geragia gutonyera muromo uria muceke, tondu andu aingi makageria gutonya na matihote.
+3.	Nitutigite na thutha maundu maria matene, tondu nimariganiru naithui nitugithie ii na mbere.
+4.	Ruagai mbara njega, turuirire witikio niguo twinyitire muoyo tondu niguo utagathira
+5.	Mundu wothe utuikite wa guthie kihitahitano-ini no nginya we emenyerie kuhota maundu mothe.
+6.	Messiah Yashuah niogire maundu matari monwo, nimagekwo matuku-ini ma ithiriro guku thi-ino.
+7.	Nao aira aingi meho, nimatuthiururukiirie, koguo naithui twiyaure kiria giothge gituohaga.
+32.	INYUI A KARURU GAKA KANINI
+1.	Kuma o kiambiriria uhoro wari okuo naguo uhoro mwene wari Yahweh, watuire uhithitwo imenyi na njuhiga, riu niuguoriirio aria Ithe Witu endaga.
+
+Inyui a karuru gaka kanini muigwe Ithe witu arauga mutigetigire, niwe wendire gutuhe uthamaki uyu wina riri na gikeno kia uhonokio.
+
+2.	Yashuah witu arora atumwo niakenire, ethi-ini wa roho akiira Ithe witu, nindacokia ngatho Baba mbele yaku nikuguoriria aya anini uhoro uyu wama.
+3.	Nao atumwo maigua uguo ni makenire, niundu wa ciugo iria Yashuah witu aririe, makimenya uhonokio uria mari naguo ti itheru ni uria waragio ni anabii.
+4.	Yashuah arora itura ria Jerusalem, ngoro yake ikiihurwo ni kieha kiingi, akiuga korwo umuthi uyu mwakuurana maundu maria me thayu mwathingata.
+ 
+5.	Ndikwenda muriganirwo ni undu uyu umwe, Ithe witu arikia kuhonokia andu aingi, thutha ucio akinina aria othe maregire kwihoka ritwa riake riu ri hinya.
+6.	Paulu akiandikira andu a Korinitho amerire turi atuire kumukira, tondu nituhetwo roho wa mwihhitwa, na uria ugatuma acambio ucio ndakoherwo.
+7.	Nikio tukwirwo tugeragie na kio guikaraga tuigua-ini na andu othe, ningi guthingata utheru na uthingu niguo tukona handu uthamaki-ini ucio
+33.	MATUKUINI MAYA NIMO MA MUTHIA
+1.	Matuku -ini maya nimo ma muthia Yashuah ndeithia guikara ndiiguite ndigatahwo ni mihang’o ya muoyo Yashuah Messiah ndeithia niguo ndoranie.
+
+Ndiririirie gugatura itura ria Zayuni na ngagerera njira iria nyamure iria andu aria akigu matakamihitia nguthie na mbere nginye Zayuni ngiinaga.
+
+2.	Ndatoria ngatora Zayuni ngenete Yashuah akira arutwo riu mwina kieha na ningamwona ringi ngoro ikenete, na gikeno kiria mutangitunyika.
+3.	Jerusalem njeru itura ria Baba gutikagie kieha kana maithori kana kurumwo kana kugerwo ngero, ndiririirie gugatura itura ria Zayuni.
+4.	Ndeithia ndikeherere urutani wa witikio, kana ndiganirwo ni wega waku Baba ta Israeli riria mari weru-ini ndeithia guikara mubango-ini waku Baba.
+5.	Maundu maya nimo ndahoya Baba wendani kwinyihia na gukiriria kuihorwo ni roho mutheru mwikindiru, na gukumenyahamwe na guguitigira
+ 
+34.	YAHWEH NI WAMA NI MUTHERU
+1.	Yahweh ni wama ni mutheru na ndahana ta andu athi mwitigire menyerera kiugo giake giothe, kuongerera kana kurutaruta.
+
+(Andu aingi) x2 nimagite kumenya, hinya na uhoti wa kiugo gia Ithe Witu, na nikio aingi maragarurania witikio uria Messiah atutigiire.
+
+2.	Amwe moigaga matuiro ma Ithe Witu matithiite undu umwe na ti mama, aingi moigaga ndari undu oi na ndonaga, ndarumbuyagia mageka kwenda kwao.
+3.	Acio metagwo Amessiah amaheni, matonyete na hitho kuri etekia, aingi mahitanitie na uhoro wama, ta Berito mari na Humenayo.
+4.	Wiyuragie muru nawe mwari, uhoro uria winaguo uhana atia, hihi ni uria ungikuhonokia, niguo uhote kwihanda uteri nganja.
+5.	Menyerera muru nawe mwari guthombocania uhoro wa Ithe Witu, tondu andu aingi mokite mena wara, makagomia mandiko ma Ithe Witu.
+6.	Uhoro uria umite kanua gake, urutaga wira waguo ukarikia, gutiri karia ka E kana ga T, ke watho-ini wake gatakahinga.
+7.	Menyaga ati muthenya wi hakuhi, mundu o mundu akonania wira wake, menyerera kurwo ni wira waku, kana thumbi yaku ithie na mundu ungi.
+35.	KURATHIMWO
+1.	Kurathimwo ni mundu uria ugwitheria tondu thi matuku-ini ma ugwati maria nake Danieli onirio (andu aingi nimakehaka giko) x2
+ 
+Yashuah arahaririria kanitha wake, aria mena kio gia gwikaga wega aria matigite mawira mao mothe (macuthiriirie thumbi ciao) x2
+
+2.	Indi riu guku thi turionaga thi-ina, no kihadei mumiririe, Yashuah niatoririe mathina ma thi-ino (na mahinya mothe ma guku thi) x2
+3.	Hananiah Mishaeli mena Azalia nimerire muthamaki momiriirie ati ithui tutiihoya mihiananno (ona Ithe Witu aga gutuhonokia) x2
+4.	Paulu na Cira korokoro-ini, makiinira muthamaki momiriirie, matiacuthiriirie minyamaro ya thi-ino (macuthiriirie thumbi ciao) x2
+5.	Atumwo nao riria mari guku thi, gutiamagiriire mature kuo, mauburaga ni ageni na agenda guku (nigucaria macaragia itura) x2
+6.	Anabii na atumwo nimaranduraga, ruo na thi-ini uria monire, nake Ithe Witu, akimahumba nguo njeru (nginya ona ithui tutoranie tao) x2
+7.	Wui wui Messiah ningucuthiriirie nigetha ndorie mathina ma thi ngagirio maithori na humbwo nguo njeru (nyamarurwo mathina ma thi-ino) x2
+36.	NITWAKUGOCA ITHE WITU
+1.	Nitwakugoca Ithe Witu niundu wa ciiko njega iri na hinya na gitio ni ciaku we uturaga muoyo.
+
+Halleluyah Ithe Witu, ngumo na ugoci igucokerere, ritwa riaku Baba rinenehe ngumo na ugoci igucokerere.
+
+2.	Warahuraga nyoni rucini tene, igakugathiriria Ithe witu, twi bata gukira nyoni ciothe, tugikugoca tuthikiririe.
+3.	Iguru na thi niwe wombire ona indo ciothe iria tuonaga ukiumba mundu uhana tawe niguo riri waku wonekage.
+ 
+4.	Nituote gikombe kia uhonokio tuguthathaiye we Mwene Hinya, niguo riri waku uturage wi mukaru tene ona tene.
+5.	Niutharite muoyo wakwa gwi gikuu ukangiria maithori makwa, riu ninyonete uhonokio hari we niho hari uhuruko.
+6.	Nitugathei Ithe Witu tumuinire na tukumie ritwa riake, amu ni riega ri gikeno, niwe wikaga magegania.
+7.	Nitugathei Mwene Hinya maundu make ni maku, ni makenagirwo ni andu othe iguru na thi ukagocwo
+37.	THERIA NGORO YAKU NA MAHOYA
+1.	Theria ngoro yaku na mahoya, nigetha umenye mandiko wega, megukuruta thabatu ya ma, iria Ithe witu Yahweh ahurukire.
+
+Thabatu ni ruri rwa Yahweh, mundu uria ugathukia muthenya ucio niagakio jehanamu-ini thi-ini mwaki-ini ucio wa tene na tene.
+
+2.	Wirute thama mirongo iri, o hau kamuhari ka inyanya, gegukuruta thabatu ya ma, iria Ithe witu ahurukire.
+3.	Wirute urathi wa Danieli kenda, niarathire uhoro wa mukuri, kiumia kiagananiria matuku, niakoragwo atigwo Atari kindu.
+4.	Wee wina uira ngoro-ini yaku, nii ndina uiira ngoro-ini yakwa, niokire na agikua na akiriuka, thabatu yathira gwatua gukia.
+5.	Muthenya wa kwambiriria kiumia, thoma Johana mirongo iri, rucini tene o kuri nduma, mathie magikora niariukite.
+6.	Luka mirongo iri na inya, atumia makiurio ni araika, niki gigutuma mucarie uria wi muoyo kuri aria akuu muture muoyo.
+7.	Twaria twahuna na twarario thayu, turirikane kuhera mehia, na na twire Yashuah aturekere, uria wi muoyo mutura muoyo.
+ 
+38.	THABATU MUTHENYA WA GIKENO
+1.	Ungigarura kuguru gwaku, utige guthukia thabatu, umitue muthenya wa gikeno, niugakena na Yashuah.
+
+Thabatu muthenya wa gikeno ukai tukene turi hamwe, tugoce Ithe witu na nyimbo, muthenya wa thabatu.
+
+2.	Yahweh niakenire muno, arikia kumba thi na indo ciothe, mithenya itandatu akihuruka, muthenya wa thabatu.
+3.	Twarikia kuruta wira witu mithenya itandatu twina hinya, tuthie mbere yake Ithe witu, tumucokerie ngatho.
+4.	Kihuruko gitu gia Zayuni, thabatu tugakenaga muno, tuikinira Abba rwimbo rueru rwimbo rwa halelluyah.
+5.	Zayuni tugakenaga muno, thabatu ya tene ona tene, nitukahuruka minoga, ya wira twanaruta.
+6.	Itikira kugomana na ithui, muthenya uyu mwega wa gikeno, tukite kuruta igongona ria gucokia ngatho.
+7.	Baba thikiriria mahoya, maria tukuhoya turi hamwe, tuigwe ciugo ciaku turi hamwe, tukugoce na nyimbo.
+39.	NDUMIRIRI NIYAKINYA
+1.	Ndumiriri niyakinya kuri ndungata cia Baba, othe meyohanie hamwe, mahanane na Ithe witu.
+
+Umai kuo umai kuo kwi nyamu na mihianano mundu uria ukurega niekuninwo ni Messiah
+
+2.	Mathani make ni ikumi na ria kana nirirege ni rurimi rwa guku thi, kihoyaga mihianano.
+3.	Munabii umwe wa tene, uria wetagwo Danieli, niarotire akiona nyamu igithukia ciathi cia Baba.
+ 
+4.	Nyamu iyo Danieli onire niyonetwo ni Johana, na akiandika kuguririo andu aitu mwimenyerere.
+5.	Yashuah niwe wambiriirie kuhuruka thabatu, na akiuga niihukagwo ni mundu wothe umwendete.
+6.	Matuhuhu	nimaigiirwo	mundu	wothe	ukurega gutungatura Messiah, atungatagira shaaitani.
+7.	Na wenda kumenya wega matuhuhu macio meha thii uthome kuguuririo ikumi na ithathatu.
+8.	Mundu uria ukuremwo ni kuhuruka thabatu, ucio niwe ukaninwo ni marakara ma Baba.
+9.	Mwitherie mwitherie tondu nikuri na nduma nene iria igaakorerera ahoi othe a mihianano.
+10.	Gikeno mucii zayuni niundu wa ndungata theru, aria maiguite mathani na makamarumirira.
+40.	ARIU NA ARI A ITHE WITU
+1.	Ariu na ari Ithe witu ngumwira, mwikare mwiiguite ni tondu, muthenya wa gucoka kwa Yashuah, wihakuhi ota muromwoni.
+
+(Bururi) x3 wa zayuni tugakenga, maithori maitu maitu nimagathira, riria Messiah Yashuah agacoka.
+
+2.	Riria nirio ihinda riagiriru mwari wa zayuni athagathagwo, nigetha agatonge muhikania magaturanie nake zayuni.
+3.	Mwari wa zayuni niegemtie na maundu maria ma uthingu, mwihumbire wake ti wa thi-ino niwakuma iguru gwa Ithe witu.
+4.	Mwari wa zayuni niikirite thumbi ya njata ikumi igiri, na akehumba riua mwiri wake, na agakinya mwei na maguru.
+5.	Mwari wa zayuni ni wa andu aria, maciaritwo na uhoro uria wama, urutani wa kuma zayuni, uhoro uria wama na mutheru.
+ 
+6.	Twakorwo twi muoyo ihinda riu, nitukagarurwo miiri itu, tutikahita aria makomete, ithuothe tukamutunga riera-ini.
+7.	Mathani na witikio wa Yashhuah, urutani wa kuma zayuni, hihi niumenyete uhoro uyu, ati yashuah e hakuhi gucoka.
+41.	THIKIRIRIAI NDURIRI NA IRUKA
+1.	Thikiririai nduriri na iruka gocai Ithe witu na mumwitigire ni tondu riri ni ihinda ria muico, ria kuhingia urathi na cioneki.
+
+Riu muthenya niukuhiriirie morathi mothe makinye muico, maria muraika erire Danieli, ati makahingio ithiriro-ini.
+
+2.	Hindi iria arutwo moririe Yashhuah, kimenyithia kia hindi iria agoka, Yashuah amerire memenyaagirire niguo mundu ndakamahitithie.
+3.	Andu aria ogi nio makamenya, morathi maacio matua kuhinga, nitondu nio ciana cia utheri niguo matikanahobanirio.
+4.	Mahinya ma iguru nimakamenya riua na mweri hamwe na njata na kugie ituanda itari cioneka na ciama nene ciumite iguru.
+5.	Nduriri nacio niikanyaririka ona ngoro-ini matukunyike, mona iria inene rikiruruma, na hindi iyo Yashuah niakoneka.
+6.	Tuona maundu macio Yashuah oigire turorie maitho maitu na iguru tondu gukurwo gwitu ni gukinyu, niguo tugirio maithori maitu.
+7.	Aria maregire kwihoka Yashuah, mona agicoka ena uthamaki, makera irima na ihungu imaguire, niguo matige kuona uthio wake.
+ 
+8.	Mwihugagei na muhoyage, tondu mutiui muthenya kana tha, ririkana aiiritu aria atano, macereirwo nimahingiriirio.
+9.	Mundu uria ukuigua niethare ta Loti, niguo ndakae kurwo ni muoyo ririkanai uria Esau aririe indi yakinya ya irathimo.
+10.	Aria magatoria Yashuah niakamera, okai inyui murathimitwo ni Awa mugwate igai ria uthamaki uria mwathondekeirwo thi-ino itanommbwo.
+42.	OH HALLELUYAH UROGOCWO
+1.	Matuku maya ni ma ugwati, nimarathirwo ni anabii, na makirathhwo ni atumwo, na makirathwo ni Yashuah Messiah.
+
+
+Oh halleluyah urogocwo
+Oh Yashuah messiah urogocwo
+
+2.	Ndahoya ihooya hari we Baba, njihuria hinya na umenyo, ona wendani ona kwinyihia, ona gutura nyumba-ini yaku.
+3.	Magerio moka ngoro-ini yakwa, hotithia ndure ndi mutoria, mathina maku na wega waku, ndahoya uteithio njathikage.
+4.	Ni uhoro mwega na wi gikeno, andu me nyumba imwe kuiguana, no ta maguta mathaka muno, mari muthwe-ini wa Haruni.
+5.	Ni ta maguta magiikuruka, o nderu-ini cia Haruni, no ta irera ria ria Herimoni riria riakurukaga zayuni.
+6.	Ugitara ndungata ciaku uthamaki-ini ucio wa zayuni, undaranirie na muhonokia, uthamaki-ini wa gutura.
+ 
+43.	NINGWIHUGIRA MUTHENYA MUNENE
+1.	Ningwihugira muthenya munene uria ngakoma toro wa muico, tondu ndakoma nii ndigokira nginya hindi iria Messiaah agoka
+
+Ndaigua mugambo, mugambo ukiuga gukena ni aria marikuaga, me thi-ini wa Yashuah makahuruke nginya hindi iria Messiah agoka.
+
+2.	Wi muhonoku rugama wega urute wira urute wira wothe wa uthingi, na witigire Yashuah Messiah, tondu we arauga ni muira wama.
+3.	Nikio nguruta wira na kio ndina uthingu na wihokeku namo mawira manyume thutha ndathie zayuni ngaheo muoyo.
+4.	Mawira mothe nimakagerio, mahitukirio tari mwaki-ini, mawira mega makarugama, mawira moru nimakaahia.
+44.	MWENE HINYA NINGUKUINIRA
+1.	Mwene hinya ningukuinira na roho hamwe na meciria ningwambararia ritwa riaku Ithe witu we mwene muoyo.
+
+Njohere maria nguhitiirie, hari we ndingiuga ndiihitie, niwe unjohagira mehia ona ukahonia ndwari ciothe
+
+2.	Ngoro yakwa nigukugoca, gwata kiria gi thi-ini wakwa, ningugatha ritwa riamure, tondu ni ritwa rina uhoti.
+3.	Wakurire muoyo uyu wakwa kuri irima nene cia gikuu, utuuraga unjuthiriirie ngauma mbara-ini hotanite.
+4.	Niuthuragia ngoro cia andu ukamenya meciria mao, gicuthiririe ngoro yakwa, undathimire maria mega.
+5.	We niwe wathaga ruhuho na mai riua ona riera, hotithia nii ndungata yaku ndure ngukenagia Ithe witu.
+ 
+45.	NGUGOCA ITHE WITU
+1.	Ngugoca Ithe witu na ngoro ii yothe, ngicanjamukaga niundu wa kiiriro kiria anjiriire, muoyo utagathira.
+
+Ciiko ciaku nicio Ithe witu acuthiriirie ngoro iria thingu, ti kuga gwa kanua gwiki gugatuma ukagaya muoyo
+
+2.	Thu itu caitani ni njoku na thutha, ukamindoreria, ukandigiciria miena yothe ina ndikae kuhotwo.
+3.	Guoko gwa Ithe ni guoko kwi hinya nikuo ngo ya uthingu riria ukurua mbara na shaitani gutingihoteka.
+4.	Ti uria unjitaga Messiah Messiah ukagaya muoyo, ni uria wiiguaga na ningi akahingia mathani ma Baba.
+5.	Wega wa Ithe witu ona irathimo, irotukinyira, niguo njira ciake imenywo ni andu othe cia kuhonokania.
+46.	IHINDA RIA MUICO
+1.	Ihindda ria muico, waganu ukaingiha, wendo waa Messiah, wage uhuroku x2
+
+(Messiah) x2 kihiuhe kundeithia (Messiah) x2 uhe gutorania x2
+
+2.	Mukanyariragwo,	muneanwo	na	mukue	na nimukamenwo, ni undu waakwa muene x2
+3.	Nii ndiri hinya wa gwitiriria, ndarora na iguru Baba uhe hinya x2
+4.	Uria wa gutoria ngamutua gitugi, kia hekaru ya Awa nake ndakauma ho x2
+5.	Hoyai gutoria, tondu wa gutoria, ucio ndakonana na gikuu gia keri x2
+6.	Ndahoya Messiah, uhe gutorania toria waatoririre mathina ma thi-ino x2
+ 
+7.	Twarikia gutoria, Baba niagakena, erorera atheru ma hamwe na Yashuah x2.
+47.	NINGENETE MUNO MA
+1.	Andu othe etikia, hunjiai uhonokio, muhunjirie andu othe tondu Yashuah e hakuhi.
+
+Ningenete muno ma, ni kwihoka Messiah, angorire ndirigitwo akinduta mehiani
+
+2.	Ithui ni ithui tutumitwo kwi ng’ondu iria ciurite, tuthie tugaciire atiri muhonokia e hakuhi
+3.	Yashhuah	witu	acoka	ningakena	ngiinaga	ndona ngitaranirio hamwe na andu aria atheru.
+4.	Thakame ya Messiah, ni ya gututheria ithuothe, na irema cia micumari ciarehire uhonokio.
+5.	Matuku-ini ma muthia waganu nii ukaingiha na wendani wa Messiah wage gwakuhonokia
+6.	Messiah	niaratwira	tugere	njira	yake,	nayo niyakunyarirwo na kumenwo ni andu.
+48.	HALLELUYAH AMENI UKIGOCWO
+1.	Wega wa Ithe witu niutumaga ahonokie mundu na agaturia, anyendire ndi kindu ki magigi, ni wa magegania anyendire tuhu.
+
+Halleluyah amen ukigocwo ni aria manatoria mahinya ma thi ndakuhooya ukandirikana hana ngakorwo ndi umwe ngikugathiriria.
+
+2.	Iburahimu agitwo ni Yahweh, Yahweh ndonire uuru uria aneka, akimutua murata wake, akimurathima atuike Ithe wa ruriri.
+ 
+3.	Samsoni akanitio maita maingi arega akurirwo maitho ni uremi, aherera Awa akimuririkana na niataraniirio na aria atorania.
+4.	Paul muhunjia uria munene, anyarire wa ungano wa Yahweh, aigua mugambo akiririra Awa, agituika njamba ya uhoro uria wama.
+5.	Muru na mwari we uhonoketio, ucokagie ngatho kwi Ithe witu ucio wahonokirie acio a tene, ndari agaruruka nowe uri ho.
+6.	Riu Yahweh onanii ndakuhoya, mahinda-ini maya ma muthia, tauria waiguire acio a tene, nduike njamba ya uhoro uria wama.
+49.	NI KINDU KIRI GORO
+1.	Ni kindu kiri goro Messiah aheire, hindi iria anjiriire muoyo uria wa tene, kindu utangiiganania na maundu ma thi, mathi-ino mathiraga muoyo ndugathira.
+
+Indo ciothe iri thi-ino ngatigana nacio, nowe Messiah wakwa tugaturanagia, tondu gutire kindu ungiiganinio nakio, ngitiganiria mothe numirire Yashuah
+
+2.	Ni kuona ndiyoneire muriithi uria mwega, muriithi utandigaga riria kwina thina, ona riria kwi nduma nianyumagiriria naguo utheri wake ukanyonia njira.
+3.	Angikorwo ni arata manyendete muno, hutiri ungihota kunyotokia ngoro, ona riria gwi thina nomandiganirie, nowe Messiah wakwa ndingindiganiria.
+4.	Nawe urumiriire maundu ma thi-ino, ngoro yaku igatuika nyumba ya Shaitani, gukena ukenaga ni maundu ma thi, nguire murata ma thi ni thu ya Ithe witu.
+5.	Nindageragia muno muno gutungatira thi, no muthia wa mothe ndionire mucara, tondu maria mari thi no nyota matheri, ngutungatira Yashuah nake akahe muoyo.
+ 
+50.	ANDU IGUAI UHORO WA ITHE WITU
+1.	Andu iguai uhoro wa Ithe witu, mandiko make maugaga mundu wa Yahwhe, niaiguaga uhoro wake wothe, aria maregaga acio ti ake.
+
+Yahweh ithe witu twahoya wi Zayuni, uhature andu aria mohetwo na igera, moime kwi nyamu na muhianano wayo, moke utheiri-ini matuike aku othe.
+
+2.	Murata wakwa menya uria witikitie, tondu mathani na witikio wa Yashuah, nicio ituaga andu ciana cia Yahweh, witikio wiki nnduhota guguteithia.
+3.	Mandiko maugaga matuku-ini ma tene, roho atumire anabii Magana mana, mahenererie muthamaki athii mbara ati niegucoka na ndaigana gucoka.
+4.	Roho ucio muru aturaga guku thi-ino, ehananagia na roho uria wama, ona guthioma akehanania na atumwo, waturia wega ni maria ma riera-ini.
+5.	Johana onirio ni Yashuah ena roho, riria akorirwo githama gia Patimo andu aria amure ni aria mamenyereire, mathani ikumi na witikio wa Yashuah.
+6.	Danieli onire nyamu ina hia ikumi, rumwe rwamera ithatu cikamunyuka, naruo rwamera na ndeto cia mwiiro, nakio kirindi gikiuma nyamu thutha.
+7.	Murata wakwa wituirie wega ngoro-ini, umenye kana utangatagira Baba, tondu kuri aingi matahitwo guku thi, marumiriire nyamu na muhianano.
+8.	Messiah oigire okite na ritwa ria Ithe aria mamuregire matigana kumwitikia, nihagoka ungi na ritwa riake mwene, nakio kirindi giothe kimurumirire.
+51.	CERA CERA CERAI
+1.	Cera cera cerai, itura ria Zayuni, (na muikare ta mukunga maundu maria mega Mario.) x2
+ 
+Jerusalem Baba oigite ndagatumia kanua, kuruirira na gutetera itura ria Zayuni, uthingu na utheri wario no nginya ukaumbuka na uhoro wa uhonokio, ukoimaga Zayuni.
+
+2.	Yahweh atuire Aisiraeli, arutani ake, (tondu nduma ndumanu, niikahumba nduriri.) x2
+3.	Mwirute mitugo yao, niguo Yahweh oigite, (na niguo mugaciarihanio na ciana cia Jakubu.) x2
+4.	Maroconoka macokio thutha acio othe marithuire, (itura riothe ria Zayuni na ni itura ria Baba.)
+52.	AMESSIAH ENDWA
+1.	Amesiah endwa, kenerai Yahweh, nigutuhuthiria mirigo iria twaturaga nayo.
+
+Ukai inyuothe, aria mutitikite, ona inyui aria anogu na Messiah niekumuhurukia.
+
+2.	Yashuah atukuiriire hindi iria njagiriru na agitwehereria mirigo iria twaturaga nayo.
+3.	Mwendei nake, tondu ni muhoreri na mwinyihia ngoro-ini na ngoro cianyu niikuhurukio.
+4.	Aria maturagia icoki riu ngingo, matire mamenya bata wa thakame ya messiah.
+5.	Atumwo a Messiah, maigire icoki me hamwe na maithe mao nao matiarihotire.
+53.	NIKI KIEGA GIKIRITE MUOYO
+1.	Niki kiega gikirite muoyo wa tene na tene, na nduonagwo na indo cia thi-ino (mukegwatia ki andu aitu) x2
+2.	Korwo muoyo uguragwo na mbia, aingi matingikiwona, no Ithe Witu etire andu othe tuhu (mukegegwatia ke andu aitu) x2
+ 
+3.	Ni aingi makuite mena mbia, nyingi ikionwo ni andu a thi, no Yahweh wa iguru ndahakikaga, (mukegwatia ke andu aitu) x2
+4.	Nierutiire akiruta muriu, ndamuthaitha mwirire, na akiuragwo ni undu wa andu othe (mukegwatia ke andu aitu) x2
+5.	Gutire ungi mukona thi-ino, wi bata ta Yashuah, niatigire unene agiuka guthinio thi (mukegwatia ke andu aitu) x2
+6.	Baba wa iguru ni kihoti, munene wa anene, muthamaki wa atahamaki athi-ino (mukegwatia ke andu aitu) x2.
+54.	INO NI NDUMIRIRI
+1.	Ino ni ndumiriri ya Ithe witu yukite na muraika wa gataku, irauga andu a Yahweh maume Babeli matonye kanitha wa Elohim.
+
+Umai Babeli andu a nduriri mutonye kanitha wa Elohim, kanitha uyu noguo wari kuo tene hindi ya anabii ona ya atumwo.
+
+2.	Ithe witu Yahweh wa Aisraeli, niwe wambiriirie ungano thi-ino, kanitha uyu ni mwari wa Zayuni thoma kuguuririo ikumi na igiri.
+3.	Cuthiriria thi-ino niguo wiyurie niki gitumite ndini cingihe, macio ni maciaro ma kanitha umwe, maciaro ma mwari wa Babuloni.
+4.	Ni dini cia kuhitithia andu aria amure, ciitagwo ritwa rimwe Babuloni, murata tiga kanitha wamenya, umite kwi mwari wa Babuloni.
+5.	Kuguoririo icio ikumi na mugwanja, ciitagwo niukuigua uhoro wa Babuloni, niwe nyina wa maraya ma thi-ino, aciarite nginya akaihuria thi-ino.
+6.	Muraika wa gatatu nake akiuga mundu ainamirira ahoe nyamu, ahoe muhianano ucio wa nyamu, ni akaninwo na mwaki na ubiriti.
+ 
+7.	Johana nionirio kirindi kiingi, kirumiriire nyamu iyo ya kana, nyamu ni uthamaki uria wa kana, uria urathamaka guku thi guothe.
+8.	Waigua mugambo withare na ihenya, utonye ungano wa Ithe witu, kiungano nikio thabina ya riu, yakuhonokia andu a Messiah.
+9.	Kurathimwo ni mundu uria uramenya, urathi wa nyamu na muhianano, tondu andu aingi matuire thi-ini wa nyamu, o makiugaga ni ciana cia Yahweh.
+
+55.	NIUNDU WA GWITIKIA
+1.	Niundu wa gwitikia kwa Danieli, muraika agitumwo ni Ithe witu, agatumie tunua twa miruthi, akio irima ndaigana kurio.
+
+Nguria uteithio wakwa ungiuma naku, no umire kuri Ithe witu, Yahweh ndaguthaitha ndi guku thi, uhe hinya wa gutoria shaitani.
+
+2.	Elijah mundu wombitwo ta ithui, ahoya mbura ndiigana kura, gukugia nga’aragu yari nene, nginya andu makiaya kuria ciana.
+3.	Niundu wa gwitikia kwa Elijah, arehagirwo irio na mahuru, hindi iria mbura yagite kura miaka itatu na mieri itandatu.
+4.	Niundu wa gwitikia kwa Enoku, makigia ndugu na Ithe witu, Baba niundu wa kumwenda muno akiaya kwagwo mathiete nake.
+5.	Atumwo nao makira yashuah, ona ithui tuongerere witikio, maundu mothe mahotekaga, niundu wa gwitikia Ithe witu.
+6.	Riu ihoya riakwa mwathi wakwa onanii nyongerera witikio, roho mutheru atuike mundeithia, mahinda-ini maya ma muthia.
+ 
+56.	HINDI NI IKINYITE
+1.	Hindi ni inkinyite twarahuke toro, nitondu muthenya wi hakuhi wa kuhonokanio x2.
+2.	Twikai agiriru na muhoe muno umenyo, na ningi mwiyamurire Baba na muiguanagae x2.
+3.	Mundu wina roho ni mugaruruku, na akehererio maundu ma mwiri ekage ma uthingu x2
+4.	Yashuah niwe roho, na niwe uhoro wama na ningi niwe njira ya muoyo, ya guthie gwi Ithe witu x2.
+5.	Uria umwihokete ena muoyo wa tene, na athiaga atongoretio ni roho, nginya akinye Zayuni x2.
+6.	Mundu wina roho, ngoro-ini ndari muku, na thi-ini wake gutiri maheni ona kana uhinga x2
+7.	Roho niwe muira, wa gutumburira, ati nitukagairwo muoyo, Messiah acoka x2.
+8.	Nawe muru na mwari, wituirie ngoro yaku, kana ni roho ugutongoragia wonanie na ciiko x2.
+57.	UNGANO NI IGIRI
+1.	Andu a guku thi nimoigaga ati, ungano niciingihite, thikiriria uhoro wa Ithe witu uria aririe na tunua twa anabii, aria a muhiriga wa Jakubu
+
+Ungano ni igiri cia guku thi, ungano umwe ni wari wa Zayuni, naguo uria ungi mwari wa Babuloni, o kanitha wina gitina kiagwo, niguo Messiah oigite urathi-ini.
+
+2.	Ibukku ria Zakaria igiri, muhari wa kenda na wa ikumi, mwari wa Zayuni niehonokie, kuma kwi mwari wa Babuloni Ithe witu egutura thi-ini wake.
+3.	Kuguoririo ikumi na igiri mwari wa Zayuni niehumbbite riua na jata ikumi na igiri na agakinya mweri na maguru macio ni maundu ma iguru.
+ 
+4.	Kuguoririo ikumi na igiri mwari wa Babuboloni niehumbite maritwa ma kuruma Ithe witu, niegemetie na indo cia guku thi, niakario ni thakame ya atheru.
+5.	Gitina akia mwari wa Zayuni, na nikio gitina gia Ithe witu, ni thii-ini wa ritwa ria Jerusalem, thoma thi-ini wa ibuku ria thaburi, mirongo inana a mugwanja.
+6.	Gitina kia mwari wa Babuloni, githiorurukiirio ni irima mugwanja na roho wa kuruma Messiah, wa mugwanja na nowe wa kanana, ni arinngitwo iringa ria kuragwo.
+7.	Muthenya wa Ithe witu niugakinya agerane ngero kuri andu aria me ngarari na roho wa Zayuni na kurega matahni ma Ithe witu.
+58.	MESSIAH NIOGIRE GUKENA
+1.	Messiah niogire gukena ni aria mateciragia uru ngoro, tondu aria matheretie ngoro, nimakona Yahweh na maitho.
+
+Aria tukayagira Yahweh twina hinya turi na ngoro iria theru, turumie uthingu witikio wendani na thayu.
+
+2.	Thakame theru ya Messiah, ithambagia ngoro ciitu igathera, thamiri ciitu ikaga ucuke, tondu nicio nguo cia uhiki.
+3.	Maundu mothe ni matheru, kuri aria mena meciria matheru, uthingu wama utari itheru, niugatuma tuone Messiah.
+4.	Ni kuri uthamaki wa mwiri uria utaraga uri uthu na Yahweh, utahaga mundu ukamutua, ngombo ya uhoro wa kubutha.
+5.	Thikiriria Amessiah mwiri ndwathagiriria roho wama, nikio muhonokia okire, gutuhonokia mwiri-ini uyu.
+6.	Watho uria wa mwiri na gikuu, ni marakara, muku na rumena, uiru ngarari nyamukano, uthamaki muru wa mwiri.
+ 
+7.	Kwaria ciugo njuru na tunua, kuhenania mundu na mundu uria ungi, kurumana na kwaria itheru, Messiah Yashuah tuhonokie.
+8.	Ni kwandikitwo mandiko-ini uria watuitire we ni mutheru, na ithui no muhaka tuthere, niguo tugatonya itura-ini.
+9.	Yahweh ithe witu Baba twakuhoya utuhonokie mwiri-ini, tondu ithui twiriri-rie muoyo, ringwo nitha utuhonokie.
+10.	Ni waugire gukena ni mundu uria uguthabia nguo yake ya uhuki, nituremetwo ni gwitheria twakuhoya ututherie kuna.
+59.	UTHAMAKI WA THI-INO WAKINYA MUICO
+1.	Uthamaki wa thi-ino wakinya muico, muru na mwari wirigiriire ku, tondu kuri aingi merigiriire iguru na aria angi makerigirira matu-ini.
+
+Nake muraika akianirira akiuga, giikaro kia Yahweh ki hamwe na andu ake, nawe wirigiriire gutura iguru I hihi niukonana na Messiah
+
+2.	Ibrahim na niwe Ithe witu, nioniio bururi uria agatura, na akirwo nduriri ciothe cia thi-ino, ikarathimagwo ni undu wake.
+3.	Munabii akiratha uhoro wa Yashuah, niogire muriitu agaciara kana nako gagetagwo Emmanueli gagaikarira giti gia Ithe Daudi.
+4.	Gukena na kurathimwo ni andu aria ahoreri niguo Messiah oigire, nio makagaya uthamaki wathi namature na thayu tene na tene.
+5.	Muraika wa mugwanja akigambia coro, gukiuma mugambo munene iguru, naguo waugaga uthamaki wathi ni wa Yashuah Messiah nginya tene.
+ 
+60.	NGWANIRIRA TA JOHANA
+1.	Ngwanirira na rwimbo andu nimanyuite ndibei ya mwari wa Babuloni, mari na kio kiingi gucaria uhoro wama, na atingiwitikia ni kurio.
+
+Ngwanirira ta Johana weru-ini, mwirutei uhoro wa nyamu iyo, ina ruhia rwina kanua ta mundu, kanua karagia ndeto cia mwiiro.
+
+2.	Ndibei iyo muraigua nni ndeto cia maheni, ndeto iria andu mauire metikitie, urathi wa Danieli kiroto kia nyamu iria ningi noyo yonirwo ni Johana.
+3.	Uhoro wa nyamu ino wi Danieli mugwanja, kuguoririo ikumi na ithatu thoma, Danieli onirio akiona ina hia ikumi, rumwe rwamera ithatu ikamunyuka.
+4.	Danieli nierirwo ati nyamu iyo ni uthamaki na karuhia ni muthamaki waguo, gakaruma Ithe witu ona giikaro giake, nao andu aria amure manyarirwo.
+5.	Athesolonike ni wakeri thoma igiri muige ndeto ciake muregi watho, ucio niagarurite riathanni ria thabatu na mathaa mithenya nginya mieri.
+6.	Mathaa turoraga tha ciitu cia moko, no mubango wacio no wa nyamu iyo, tuhenagio meciria tukerwo ni githungu, no thaa imwe ndingituika mugwanja.
+7.	Mwiri wa Messiah ona thakame yake makahenio no urie o kiria ukwenda, magakiheyo keki na ngirathi cia njohi, makahenio igongona no undu umwe.
+8.	Ndibei ino muraigua niitugugitie andu aingi, makahitithio njira ya muoyo-ini ubatithio wama ni kurindwo mai-ini maingi, mandiko-ini kubatithio ti ritwa.
+9.	Aria aganu meragwo mature mari aganu, makua nomahoerwo mone muoyo, andu makagirio kumenya ihaki ria mehia, magakua aingi materirite mehia.
+ 
+10.	Jerusalem nirio utheri wa guku thi-ino, tiga kuga ndagutiga nduma-ini, rumirira urutani wa atumwo na anabii, Messiah mwene ni ihiga ria koine.
+61.	MUTHENYA UCIO WA KUMAKANIA
+1.	Muthenya ucio wa kumakania uria wetereirwo ni andu othe, niugakinya Yashuah witu oke na noguo mathina magathira.
+
+Ninjetereire muthenya ucio munene, uria ngagirio maithori makwa, na ngaheo kahiga keru, na ndure na munene wa thayu.
+
+2.	Kirima-ini kia mitamaiyu, akiugira arutwo ake uhoro, amerire uguo muona athie, noguo agacoka akinyite itu.
+3.	Njagaga guoya nikumenya, uria ndihokete ni wama, anyendire ona ndi mwihia na niakanjika manene Zayuni.
+4.	Gukiririria gwakwa ngarihwo, ruo na thina nganinirwo, nikio njihuragio ni thayu, njuthiriirie maundu manene.
+5.	Gukagia ituanda rikoneka thi-ino karubeta kahuhwo riera-ini, andu magiaria gwa kwihitha, ni ukengi uria ugakorwo na Yashuah.
+62.	PAULU OIGIRE ENA ROHO
+1.	Paulu ooigire ena roho, urutani umwe, ubatithio umwe na kirigiriro no kimwe, niguo wendo wa Yahweh
+Riri ni ihinda ria gwitheria, mundu atherie ngoro yake tondu Messiah e hakuhi guka na uthamaki.
+2.	Kirigiriro gia Zayuni, urutani umwe wa Zayuni, no Ubatithio umwe wa Zayuni, roho niwe muira.
+3.	Andu aingi thi-ino merigiriire magatura o matu-ini na aria moigaga riera-ini, niguo metikitie.
+4.	Acio ni atumwo a mucukani, Yashuah Messiah athire iguru, gututhodekera giikaro, oke nakio thi-ino.
+ 
+5.	Nituthomaga kuguoririo mirongo iri na imwe niho uhoro wa mucii mutheru, ukiuma iguru kwi Yahweh.
+6.	Johana onirio mucii mutheru, ugiikuruka guku thi-ino uthagathagitwo ta muhiki, agemeirio muthuriwe.
+7.	Itura riu rigutonywo ni mundu uria umenyereire, mathani ikumi ma Ithe witu na wiira wa Yaashuah.
+8.	Rina mirongo, ikumi na iri na igaikarwo ni araika, nigetha andu aria imarimari matikaritonye.
+
+
+63.	UTHERI MWEGA NI YASHHUAH
+1.	Utheri mwega ni Yashuah, uikaire ngoro-ini ciitu, niwe utumurikagira uria turithiaga.
+
+Itikira Yashuah akuhonokie o riu tondu hena ihinda, Yashuah witu acoka tugakenaga muno tugithie Zayuni
+
+2.	Wahitania na riathani, ria kana nirio ria thabatu, niugutuirwo ciira uru, giti-ini gia uthamaki.
+3.	Urutanni wa Zayuni, niguo urituonagiriria, thabatu theru ya Yahweh uria irihurukagwo.
+4.	Wenda thayu wi guku thi, winyihie uhinngie mathani, nimo magagutongoria mucii ucio wa Zayuni.
+5.	Wimenyererei andu aria moigaga ati makanitha, mahana ta miitiriro ni thu cia uhoro wama.
+6.	Ibuku riri ria Yahweh riandikitwo maundu eri, kirathimo na kirumi cagura kirathimo.
+7.	Ririkana Aisraeli, riria moimaga misiri mahitania na riathanni, maninirwo weru-ini.
+8.	Mwitherie mwitherie mutigane na waganu tondu ihinda ri hakuhi tuhote gutorania.
+9.	Tungigakinya Zayuni, nitugakenaga muno, twaririkana mathina, twanona rugendo-ini.
+ 
+64.	CIUGO CIA IBUKU RIRI RIA YAHWEH
+1.	Ciugo cia ibuku riri ria Yahweh, itikanage kanua-ini gaku, ciandike ihengere-ini cia ngoro, ugacire mutrire-inio waku.
+
+Paulu akira Timotheo, thomagira andu othe mandiko, ni mega niundu wa gutarana, kumenyithia andu mauru mao, kumakania na kumamenyeria miturire iria iringaine na uthingu.
+
+2.	Mandiko ma mbere mandikirwo, ni Yahweh na kiara mahiga-ini, ma keri agiatha Musa kwandika, anabii atumwo magika o taguo.
+3.	Mandiko macio mandikirwo tene mandikirwo twirutage namo, niguo tuturie kirigiriro ni kumagiririo ni ciugo ciamo.
+4.	Uhoro uria anabii marathire twagiriirjwo ni kuurumbuia, tutikeyunganirie arutani a guturuta maundu ma ngoro ciao.
+5.	Mandiko ma Yahweh ni matheru ni mahuthu kuri andu aria athingu, kuri andu aria aganu ni murigo, thioma mandiko makumiririe.
+6.	Nio moigiriire Jeremiah, amahe uhoro na ritwa ria Ithe witu, mogire matingithikiriria megutungata mundu wanja wa iguru.
+7.	Hunjia uhoro hindi njagiriru, hindi itari njagiriru uhunjie, ndukairio ngoro ni mirorere kana witigire cugo ciao.
+65.	NYONI CIA RIERA-INI
+1.	Ninguigua mugambo wa Ngai wa iguru ukkinjariria ati ndigatangike ni irio cia kuria na nguo cia kwihumba tondu nianyendete niarinumbuyagia.
+ 
+Nyoni cia riera-ini itirimaga ona itihandaga na kuiga makumbi na Yahweh wa iguru niacihunagia tondu niaciendete niacirumbuyagia.
+
+2.	Nyoni cia riera-ini niciendagio raithi tondu nicionagwo ta itari kiene, no Messiah aroiga gutiri ikuaga no Yahweh wa iguru akaga kumenya.
+3.	Muturire wakwa wi moko-ini make aroiga ati nioi kurathima andu ake niwe uhinguragira andu ake mulango, na uria ahingurite gutire ungihinnga.
+4.	Messiah aranjira ati ndi wa bata kuri nyoni nyingi tondu nianyumbire, ndi muhiano wake ndimugocithagie, niarikiragiriria kinjika wega.
+5.	Agemagia mahoa na ni magithaka na ni ma kahinda macoke mathhire nanii ndi wa bata gukira mahoa niarikiragiriria kunjika wega.
+6.	Uria urathimitwo ni Yahweh wa iguru ndorotagwo na kiara ni mundu wa thi we worotaga mwamure ni Yahweh wiyorotaga na kiara giaku mwene.
+7.	Uria urathimitwo ni Yahweh wa iguru, gutire mundu ona umwe ungimukirira na tondu Ithe witu ari mwena wakwa, gutire mundu ona umwe unginjukirira
+66.	RIU WIYURIE NIKI GI BATA THI
+1.	Matuku maingi muno mathirite Suleimani muthamaki augire atuiririe maundu mothe ma thi agikora mothe no ma tuhu.
+
+Riu wiyurie niki gi bata thi nitodu muoyo niukirite irio, mwiri ugakira nguo cia kwihumba tucarie muoyo uria utagathira.
+
+2.	Amu ti itheru riri wa mwiri uyu twi thi-ini waguo no tucayaga, kurituhirwo ni maundu maguo, mwiri uyu wa gukua nduri bata.
+ 
+3.	Ngoro niyenda maundu ma muoyo, mwiri ugatorio ni indo cia tuhu, o muthenya ini woi tukuria ki tukunyua ki na tukuihumba ki.
+4.	Gutangika muhuro uyu wa riua, gutiri hindi tuiganagira, gutonga kuhiga kugia na igweta, kurega minoga ya tuhu.
+5.	Maitho maitu matiganagia kuona na matu matiganagia ndeto nayo nda ituire yanagirira irio, na gutiri hindi ingiiganira.
+6.	Ona ungitonga na indo cia guku thi nawage utonga uria wa kiroho, ona thi yothe ingiituika yaku, na wage muoyo weguna naki (Mathew 16:26).
+67.	MATUKU-INI MAYA NIMO MAITHIRIRO
+1.	Matuku-ini maya nimo maithiriro ni maria Messiah auburiire arutwo magoka ta muici ningi ta ruheni, karubeta ka muico riria gakahuhwo.
+
+Aria makomete me thi-ini wa Yashuah nio makariokio iriukiro ria mbere na ithui tugarurwo miiri ino ya nduire, tuhumbo ya kiroho tuthagane Yashuah.
+
+2.	Aikuruke thi-ino no uthamaki wake, ehande kirima-ini kia mitamaiyu, nakio giatukane hagie nna muriko, tuthamake na Yashuah uthamaki wa thayu.
+3.	Thoma Isaiya ikumi na imwe wiigue uria uthamaki wa Yashuah ugaikara tondu thi-ino yothe ni ikaihura thayu tondu Yashuah niwe muthamaki wa thayu.
+4.	Ngahumbwo nguo njeru ni Yashuah Messiah ena rwiga rwa mane iria ituire ihithitwo na wathani munene wa gwatha nduriri na nduo gitugi kia hekeru ya Awa.
+5.	Ni ngaheo muoyo wa tene na tene na heo kahiga kena ritwa rieru gutari ungi uriu tiga nii na Yashuah na heo maciaro ma muti wa muoyo.
+ 
+6.	Ni kuri gikeno gigakenwo ni aria matoretie mbara na mathina ma thi na maithori maingi mari rugendo-ini, gitumi shaitani ndagatuona ringi.
+7.	Nigukagia ituanda hindi iyo ya cira mundu atuire thi-ino na minoga miingi atungatagira mucukani thi-ino, Ithe witu atue cira na niagakio riko.
+68.	UTHAMAKI WA THI
+1.	Uthamaki wa thi wa riumba na kigera wakinya muthia niguo Yashuah agoka ahande uthamaki wake wa ihiga ature thi tena ona tena
+
+Awa wanguorire njira ya uhonokio ukenyonereria Yashuah emwambe mutiini na ukinginyiriria kieha kia naiguru ngirira ugithambia mehia makwa.
+
+2.	Wambiriria wira mwega thiinia wakwa na no jetereire ugoka kuurikia wanduire ndungata iciare maciaro ndutire uhonokio wakwa wira.
+3.	Ciaraniro ciaku ciothe niikahinga iria weranire na aria megutoria ndahoya hinya waku riu ndi mbara-ini tondu ndi mugendi guku thi- ino.
+4.	Yashuah riria ugoka ukandirikana ndakorwo ndiiguite ungarura mwiri ndakorowo ngomete ukanjarahura ndahoya gutura thi-ini waku.
+5.	Yahshuah riria ugoka ngakuona na maitho ndigacoka kuona maundu na mairia, ngaina rwimbo rweru uthamaki-ini waku na ndure miaka itari muthia.
+6.	Uthamaki wathi wakinya muthia thi-ino nikeherio na iguru rieherio itura riakinya kugie na thi njeru na iguru rieru ni igatura.
+ 
+69.	RIRIA ANDU
+1.	Riria andu mambiriirie kuiyura thi matuku-ini muhunjia ti nuhu, andu magaciarirwa airitu angi cierorwana athaka makioneka.
+Araika amwe makiremwo gukindiria uthamaki-ini uia wari wao, makihikia o aria meyendeire muiyuro ukerekererio unine thi
+
+Ui ui Elohimu ndaguthaitha honokia muiyuro-ini uyu wagikuo ndethia gutura baba ngwihokete ndikagwe irima iriku ria muthiro.
+
+
+2.	Muhonokia onake akiumbura toria matuku ma Nuhu matarie nogua waganu ugatherera thi-ino urehithirie aremi othe muthiro.
+Umaraya utharia ni waganu urehithirie thi yothe muthiro. Kiriro na maithori micii yothe kiehe gikahungura micii yothe.
+3.	Miromo ya mundu muka wa kwene itataga ciugo njega ta uki marigiririo make ni maruru, ni njira ndiku ya guthii riuriro.
+Muka wene aguimaga muoyo waku muoyo niguo kindu gia bata muno kiaga matu gigakimurumirira ota ndegwa irorete githinjiro.
+4.	Ugacakaya ukiugaga ui, ndagire guthikiriria ngitarwo mwiri ugathiririkira ukionaga ugaikurukio irima-ini ria nduma.
+Kihonia kia muthiro uyu ni kimwe, nakio nigwitigira Ithe witu, mwihoke naniarikugitagira rumia riathani make nigue uture.
+ 
+70.	ITHAA RIA THAA IKUMI NA IMWE
+1.	Ithaa ria thaa ikumi na imwe andu marungii barabara-ini Yashuah akimoria niki mureka mutitonye mugunda wa thabibu.
+
+(Niki mureka) x2 mutitonye mugunda wa thabibu mwene mugunda wa mithabibu e hakuhi kuheana mucara.
+
+2.	Niki gitumite mutinde murungii muthenya wothe mutekuruta wira tigai kuga mutire andike mwihikei mutonye mugunda-ini.
+3.	Amwe ni ahandi angi arimiri uria ungi nake waguitiriria thumu mwene mugunda e hakuhi kuiyira maciaro maitu ithui tukamuhe ki.
+4.	Ndaragereire mugunda wa kiguta wa mithabibu ui ndiragega uraihuritwa ni cong’e na miigua ona ruirigo rwaguo rukamomoka.
+5.	Uguta urehagera mundu uhinyaru agaikara nginya agakua e muthini, nayo ngombo iria itari undu ireka, niundu wa uguta ituiro riayo ni gikuo.
+6.	Uria ugaga ni murutani, ona murithii inyuothe arahukai, uria wikaga o maundu ma tha, na ciiga ciothe ciikirane hinya.
+7.	Iuiro ria muti uria unenehaga, ugakira kiuga na nduraciara, no uhinyauhinyaragia thabibu, ugathata ui no ugutemwo.
+8.	Tiga gutuika ngombo ya athani eri, utungatire thi-ino kana Mesiah, thikuria tarada kuria uthikite, umionjorithie niguo yone maciaro.
+71.	MUHONOKIA YAHSHUA NGUMUHE KI NII
+1.	Nguina ndina kieha, gikeno ndingiona ndacuthiriria thi ndiui irorete ku waganu ni muingi kieha na maithori wendani ukanyiha andu makamenana
+ 
+Muhonokia Yahshua ngumuhe ki nii tondu nianjikire maundu manene ×2
+
+2.	Yahshua nianjiriire uhuruko wa ngoro njikarage njui we ni mwihokeku, ndetikia njikare hakuhi nake we niaheaga thayu hinya na mwihoko
+3.	Ndaikaraga thi-ino itoi ndorete ku Yahshua akihingura maitho ngimuona we muthenya ucio akihe gikeno kia ngoro ngiukira ngenete ngimurumirira
+4.	Ona ingikorwo ngeraga mikurui-ini ihuire mathina ngoro ikiringika ndetikia Mesiah rugendo-ini rwakwa niaheaga thayu hinya na mwihoko
+5.	Gikeno gia thi-ino thutha ni maithori kuri uria utehokete Yahshua Mesia ugi wa mwiri uyu wa guku thi-ino wenda uture ukenaga wihoke Yahshua
+72.	YASHUAH WITU NIWE WATUONIRE
+1.	Yashuah witu niwe watuonire hindi iria tuorite, agicoka agituonereria njira ya muoyo-ini
+
+Niakarikuia aria mamwihokete mamutunge riera-ini aria othe mena mathani ikumi na witikio wa Yashuah.
+
+2.	Yashuah niwe muthabibu wama Awa ni murimiri, ruhonge ruothe rutaciaraga niguceha acehaga
+3.	Yashuah ndokire gutharia watho no kuwikira hinya, niundu ucio ikaraga umenyererire mathani make ikumi
+4.	Ciigu iria nii njaragia hatiri kiugo giakwa njaragia, njaragia iria Yashuah witu aririe nake atumitwo ni Ithe.
+5.	Gukena ni uria urekeirwo mehia make ni Yashuah Messiah na agathabio mehia make mothe na thakame Yashuah.
+ 
+73.	NI MWATHANI NGAI MUNENE
+1.	Nindanakira ngeciria uhoro wake ii Ngai uyu wama na ma wa magegania, mawiko make na ciama ikandigithiaii, meciria make gutiri ungimathoma, tondu ndahana mundu.
+
+Ni Mwathani Mwathani Ngai munene ii ucio niwe nguinira na ngathiririe x2
+
+2.	Mawiko maria mothe Ngai anjikiire ii ona irathimo andathimite nacio, iiti kio giakwa ona kana kwagirira ii, indi ni utugi wa Yashuah unginyiire na nikio ni ndiraina.
+3.	Ni Mwathani wathaga nginya ona nyamu ii, Jona atumitwo Nineve athie akahunjie, Jona arema Ngai agiatha kiunguyu ii kimumerie kimutahike Nineve, kiunguyu gigiathika.
+4.	Taririkana Petoro na Johana ii, kionje kiamona gikimahoya thendi, matiari nacio Petoro agikimwira ii, thi-ini wa ritwa ria Mwathani munene Yashuah ukira witware.
+5.	Ni Mwathani wathaga nginya ona gikuu ii, lazaro akoma Messiah Yashuah agitwo, agikora akuite agathikwo na akanunga ii, no Messiah oka akimwita acoke muoyo nama agicoka muoyo.
+6.	Taririkana Daudi na Goliathu ii, Goliathu airaga Daudi ni kunyiha ii Daudi akiuga uroka na itimu na ngo ii, na nii ndiroka thi-ini wa ritwa riake Ngai wa Israeli.
+74.	ARI NA ARIU A ITHE WITU THAYU
+1.	Ihinda niriakinya tutigane mundu na uria ungi x2
+
+(Thayu) x2 tuonani ringi, Yashuah enda tuonane maroho maitu me ngataniro.
+ 
+2.	Ni Ithe witu wendire, gutugomania umuthi, tucemanie nake atutare x2
+3.	Muru na mwari wa Baba, kuma riria ukire, niugomanite na Elohim x2
+4.	Twiyohe indo cia mbara, itu na mucukani hihi we niwikuiire muthitho x2
+5.	Gukena na kurathimwo ni uria utegeire gutu utaro wake ukamwakia ngoro x2
+6.	Ithe witu angienda, amurungiririe njira muke gutuona nitugukena x2
+7.	Twakinya	Yerusalem,	tutonanite	ringi	rekei	tuge Halleluyah x2
+75.	KWI MAUNDU MATANDATU
+1.	Kwi maundu matandatu mathuirwo ni Elohim, ona mothe ni mugwanja monagwo me magigi, namo ni maitho ma nguru na rurimi rwa urongo, na mako maria maitaga thakame iria itehitie.
+
+Mundu uria utatwaranaga na utaro wa aria aganu na ndathiaga gitindo-ini kia andu aria atendi, no kirira gia Ithe witu kiria we akenagio nikio, ucio niwe witagwo mundu gukena
+
+2.	Ni mehia guthugunda maundu moru na ngoro, tondu mathugunda maku Ithe witu niamamenyaga, riria ureona wi mugi na wina gikeno ngoro-ini, undu ucio Ithe witu onaga wi magigi
+3.	Mundu uria wa maheni ni kirindi ki magigi, mundu utumuraga kanua gake akaria urongo, mundu ucio ni wa muhuhu muhuri thogothogo, atumaga aria mendaine macoke kumenana.
+4.	Kurora mundu manyira mundu umbitwo ni Baba, onamo macio ni mehia ngwenda gukwira umenye, thoma thimo tweendi wanu kwanjia inya umenye ni mehia, akorwo niguo wikaga kuma umuthi ugarurire.
+ 
+5.	Kwaria urongo ni mehia, ririkana Anania na muka wake Safira mahenia roho wa Baba, makuire eri magithikwo na mbeca ciao ikimora, tondu mucara wa wihia wiragwo ati ni gikuo
+6.	Ni undu ucio ni wega mundu o mundu ethime amenye, one kana niahingiagia maundu maria mandike, tondu kiria kiri ngoro nikio gigatuma mundu, one muoyo kana aregwo aherithio nginya tene.
+7.	Mundu ucio muhuri ndeto wamuona muimenyerere, oka kuri we muhike na ihenya akweherere, ndeto hotomu cia kanua mwendi kwaria ciene, rurimi rwake ruhana ta gacinga kena mwaki.
+
+
+76.	TIGAI GUTURA MWIHOKETE
+1.	Tigai gutura mwihokete maheni ma ngoro cianyu, mukiugaga ati twi hekaru, twi hekaru ya Mwene Hinya.
+
+Ninjiguite karumbeta, ngoro yakwa igaikaikania nario ininana riria rigoka ria kwananga thi-ino ithire
+
+2.	Githingithia gia guthingithia thi, ona iguru nario riteteme, wira wothe wa guoko kwa mundu, uharaganio muthenya umwe.
+3.	Ni muhenya mukiru ihoru, mitangiko na wi nduma, karumbeta nako gakahuhwo, matura makimomoka.
+4.	Thakame igaitwo thi ta rukungu, nyama ciao iteyo ta rurua, fedha na dhahabu utonga wa thi, itikahonokia mioyo yao.
+5.	Amessiah ithui twihithite, thi-ini wa thi iyo kwanangwo, mwiririo wa mwiri na maitho ona nguthi cia mwiri uyu turi.
+6.	Kai hihi tukahonoka atia, twahutatira Elohim, uria utukanagia ari iguru, tukiugaga twi hekaru ya ma.
+ 
+7.	Twiigire utonga witu iguru, kuria utangirio ni memenyi, tuhunjirie athini uhoro mwega, wira ucio noguo utangithingitha.
+77.	MUNDU WI THI-INI WA YASHUAH
+1.	Yashuah e ritwa inene gukira mothe, ningenaga riria ndirarigweta, ndamenya wendo uria anyendete naguo, ngatua cira ndimutungatagire.
+
+Mundu wit hi-ini wa Yashuah, ni wega agaruruke, atuike mundu ungi mweru, onanagie riri wa Messiah
+
+2.	Watungata Yashuah uteri na guoya ndagaguconora muico wa thi-ino, niagakwamukira agutware gwake, muturanie nake tene na tene.
+3.	Amukira Yashuah agutongoragie, shaitani akugeria wiyumiririe, tondu ndangihota hinya wa Yashuah, Yashuah ni mutoria munene wa magegania.
+4.	Mahunjio wanaigua mahinda maingi, na nduri watigana na mehia maku, ririkana Yashuah niagacoka, kuiyira aria othe matuire mamwetagirira.
+5.	Yashuah okire niguo tukona muoyo, mahinda ma muico ukegwatia ki, kuigua niwiiguite no kwirigithi, mucara wa wihia naguo ni gikuu.
+78.	MESSIAH NIOGIRE AGICOKA
+1.	Messiah niogire agicoka hihi niagakora andu aingi metikitie, gitumi kia auge uguo nama niamenyaga maroho ma andu aingi nimakehaka giko.
+
+Psalms 51:10
+Uii Elohim Baba ndaguthaitha nyumbira ngoro theru itari na giko, theria therie kuna Baba thire ucuke mehia ma unini wakwa we undekere
+ 
+2.	Riu ninyonete ciugo cia Messiah ikiruthio wira uria ciathiriirio, witikio wa andu aingi aria mari na matawa, riu niuhorete na morathi ma nduma.
+3.	Kanitha-ini waku Baba Elohim, nikuonekete ariithi akuhitithani, aria matuaga ati nduma ni utheri ciiko cia waganu nicio iragathiririo.
+4.	Ciana iciariirwo nyumba-ini yaku Baba itiui mihaka ya indo iria nyamure tondu ciathiriirio nyeki-ini iria irangiriirio, mai maria maunjuge nimo cianyuithirio.
+5.	Twiiguire tha Baba ithui a Laundikia niundu wa uthini witu na utumumu, twatuire twi njaga Baba twi mbere yaku, twahoya kwamurwo riu ona gutherio.
+6.	Ngoro niyendaga gwikaga wira waku, indi ndiri na hinya wa gutoria mehia, ndaumbura ndi mbere yaku Elohim, thi-ini wa ritwa ria Yashuah njiguira tha.
+
+79.	MAKINYA MARIA MESSIAH AKINYIIRE
+1.	MURU WA Ithe witu Paulu, niogire thi-ini wa Yashuah Messiah angigoka we kana muraika, amuhe uhoro ungi tiga uria mwaiguire ucio mutikamwitikie
+
+Makinya maria, Messiah akinyiire, matuike kionereria kia uria atigire eka, tukinyagire makinya-ini make
+
+2.	Mundu wa kugathiriria mwaganu, ni kugwatanira nake wihia wake, ndari na Ithe witu kana muruwe, ucio ni wa mucukani.
+3.	Tungicoka kwihia na ruturiko, riria turikitie kumenya mandiko, tutiri na igongona ringi ria gucoka gututheria.
+4.	Mundu wothe ukiritie njano, urutani-ini wa Yashuah Messiah, ndari na Ithe witu kand muruwe ucio ni muregenyuki.
+ 
+80.	RIATHANI RIA GATANO
+1.	Messiah etire twana agituigirira moko na agiturathima x2
+
+Riathani ria gatano, tia thoguo na nyukwa, Elohim tuteithie turimenyagirire.
+
+2.	Twana turia twaganu tutaiguaga aciari tugaikio gwa shaitani x2
+3.	Aciari	twamuthaitha,	mutikaige	ruthanju	thi	niguo mutuhonokie x2
+4.	Ona inyui maithe maitu mutigaturakarie tutikagie kinyiria x2
+5.	Tuhoyagirei muno tuture thi-ini wake nginya riria agacoka x2.
+81.	MESSIAH ACIARIRWO NI ACIARI AKE
+1.	Messiah acirirwo ni aciari ake, agikura atariie ta mundu, ari na ugima wa messiah, endetwo ni Baba ona andu.
+
+(Nainyui ciana) x2 athikagai
+(Muri thi-ini) x2 wa Yashuah Messiah
+(Na mweka uguo) x2 ni mukona muoyo, mwatura muiguite uge wake.
+
+2.	Tia watho wa thoguo na nyukwa, niguo matuku maku maingihe, magutura bururi uria uhetwo ni Elohim Baba Ithe witu.
+3.	Twika mwihokeku ta Samweli, ehokekete kuma ari mwana, etagwo (samweli) x2 akoiga ni nii uyu ndi haha.
+4.	Samweli agitwo ria mbere, akiuga ni nii uyu ndi haha, agiteng’era agithii kwi Eli, akimwira tinii ndiragwita.
+5.	Samweli agitwo ria keri, ona ningi agitwo ria gatatu, agiteng’era agithii kwi Eli, akimwira tinii ndiragwita.
+6.	Riria Samweli athire kwi Eli, akimenya ni Ngai uramwita wona wetwo ringi umwire, aria ndungata ninguigua.
+ 
+7.	Ithe witu akira Samweli, ningwika undu uyu thi-ini wa Israeli, na mundu wothe uria uriiguaga niarirarakwo ni matu meri.
+82.	NOKODEMU MUTUTANI WA WATHO
+1.	Nicodemu murutani wa watho, niathire utuku kuri Yashuah akimwira, wi murutani umite kuri Baba, gutiri mundu ungiringa ciama ta ici.
+
+Guciarwo ringi ni mai ona roho, Yashuah niguo erire Nicodemu, waga guciarwo ni mai ona roho, ndakwira nama ndungiona uthamaki.
+
+2.	Mundu ahota atia gucoka nda ya nyina ari mukuru ni getha aciarwo ringi, tiga kugega Yashuah akimucokeria, guciarwo ringi ni mai ona roho.
+3.	Hindi iyo Yashhua nioimire Galili, agithie nake o nginya Jorodani, kuri Johana uria mubatithania, agibatithio atuike kionereria.
+4.	Acio matiui uria mekuhoya, gikombe kiria nii ndanyuiriire, nikio na inyui mukanyuira inyuothe, na mubatithio ta uria ndabatithiriio.
+5.	Gubatithio ti guitiririo mai na ti kurindwo thi-ini wa mai maingi, ona ningi ti kuheyo maritwa, kana guthambio giko kiria kia mwiri.
+6.	Petero aroiga maundu macio mothe, Messiah ekire matuike kionereria nigetha nake uria atigire eka tukinyagire makinya-ini make.
+7.	Murata wakwa nawe ubatithitio, ukuanire na uriukanire nake, uciarithanie na ciana cia Jakubu utuike wa ruriri ruria rurathime.
+ 
+83.	RIRIA GIATHI GIAKUHIRIIRIE
+1.	Riria giathi giakuhiriirie, Yashuah Messiah witu nioi hindi ninginyu oime thi-ino athie gwi Ithe wiitu.
+
+Riu nikio giki tukite, twi haha mbere yaku Baba, uringwo ni tha wi Zayuni ugomane na ithui.
+
+2.	Giakinya Yashuah niatumire, Petoro na Johana akimera, thiei muthondeke bathaka tukirie tondu ni nginyu.
+3.	Thaa yakinya ya kumiria, Yashuah niokire na iguru akiruta nguo cia iguru akihotora gitambaya.
+4.	Niekirire mai mbeceni, agithambia arutwo ake nyariri akimagiragia na gitambaya akimera nindamwonereria.
+5.	Nii Mwathani na murutani ndakorwo ndimuthambitie nyariri, mwagiriirwo muthambanagie nyariri cianyu inyui ene.
+6.	Nioire mugate na iguru, agicokeria Ithe witu ngatho akiwenyuranga akimanengera, akimera uyu ni mwiri wakwa.
+7.	Ningi no taguo marikia kuria, nioire gikombe na iguru, agicokeria Ithe witu ngatho akimanengera manyuanire.
+8.	Mweeri ikumi na inya Abibu wa kwambiriria mwaka, niguo inyuothe murigomanaga niundu wa mwiri wa Messiah.
+84.	MIERI YA BABA
+1.	Riathani ria Baba wa Israeli, rirauga ndukahoe muhianano mwacuhie, tondu agakinyiria waganu wa maithe, ruciaro rwa gatatu oo nginya rwa kana.
+
+Mieri ya Baba ni ikumi na iri gregori calenda ni yakuhitithania, tondu yandikitwo mihianano yao ya betha na thahabu wira wa moko ma andu.
+ 
+2.	Elohim Baba nierire Musa mari bururini uria wa Misiri, amwirire mweri uria wa mbere niguo ugatwika wa kwambiriria mwaka.
+3.	Mieri ya Baba yothe ikumi na iri o mweri o mweri uri thiku ciaguo, mirongo itatu toria Baba oigite, cokera mandiko nimegukuguoriria.
+4.	Baba niekirire imuri igiri, cia kwamurania muthenya na utuku, cia kumenyithania maundu mahinda, matuku miaka toria Baba endete.
+5.	Mweri wa mbere witagwo Nisani, na mweri wa keri witagwo Zifu, mweri wa gatatu witagwo Sifani na mweri wena no mweri wena (Duet 16, 1st King 6:1, Esther 8:9, Jer 52:6)
+6.	Mweri wa gatano no mweri wetano, naguo wa gatandatu witagwo Eluli, Ethanimu niguo mweri wa mugwanja, naguo wa kana witagwo Bul (Jer 52:12, Neh 6:15, 1st King 8:2, 1st King 8:38).
+7.	Kisleu niguo mweri wa kenda, mweri wa ikumi witagwo Tebet, wa ikumi na umwe witagwo Sebet, Adari niguo wa ikumi na iri (Neh 1:1, Esther 2:16, Zach 1:7, esther 3:7)
+85.	TUTURAGA UGENI-INI THI-INO
+1.	Murata kuhiriria ngwire uhoro wa kuria tugatura, muhonokia akirie gucoka na uthamaki wake wa thayu
+
+Tuturaga ugeni-ini thi-ino o muthenya andu makomaga o nginya muthenya wa muico uria twetereire Yashuah acoke.
+
+2.	Kuhiriria murta wakwa utari urerira mehia maku wirire utanakua na mehia, tondu ucio ni ugwati munene.
+3.	Yashuah witu wona acoka, na uthamaki wake wa thayu gikuo gikaninwo githire uthamaki-ini wake wa thayu.
+4.	Muthenya wa muico wakinya aria maregire kwirira makuire mari ona mehia makariuka maconokete.
+ 
+5.	Matuirwo ciiira wa mwaki-ini kuringana na ciiko ciao, merirwo merire mari thi metikie Baba makirega.
+6.	Aria atheru nimagakena mona Yashuah Messiah giti-ini gia uthamaki na unene wa Ithe uria tutuire twiriragiria.
+7.	Wirire utanahingiririo Yashuah acoka murango uhingwo akuue aria othe meririte acio angi othe maikio mwaki-ini.
+86.	YASHUAH WITU ERUTIRE
+1.	Yashuah witu erutire niguo oke atuhonokie, ihoya riakwa umuthi ni ndure thi-ini wake x2.
+2.	Ndaigua gikeno ndatoria, mehia ona magerio, tondu ngarihwo na muoyo na ndigaconorithio x2.
+3.	Ruo ruothe nganinirwo na kieha na maithori, mwiri uyu ukene kuona muthenya ucio munene x2.
+4.	Hindi iyo cionje na ithua niguo igacimbicaga, na nyamu ikenere kuona muthenya ucio munene x2.
+5.	Yashuah witu atonyire handu haria hatheru, ena ukuri utagathira na niegucoka ringi x2.
+6.	Uthamaki ucio wa Zayuni, ni wa miaka ngiri imwe nayo miaka iyo yathira Yashuah ane Ithe uthamaki x2.
+7.	Thutha ucio nigukoneka Jerusalem njeru, riri wayo ni Ithe witu na tawa ni Messiah x2
+8.	Kayo gake gakoneka, coro na karumbeta nao aria atheru mariukio twi hamwe tumutunge x2.
+9.	Hindi iyo ithuothe twamutunga niagoka athamake thi, e giti-ini kia Daudi itura-ini ria zayuni.
+87.	ANDU MWITIGIREI KIGONGONA
+1.	Andu mwitigirei kigongona gia Ithe witu tondu gitiendaga itheru kiri irumi ningi kiri irathimo, menyerera kuhana ta Belishezaru
+
+Mene mene Tekeri Peresi, cionirwo ni muthamaki Berishezaru, ikiandikwo na guoko rithingo-ini akirwo uthamaaki wake niwathira.
+ 
+2.	Ni kwaga gwitigira kigongona, muthamaki akirugithia iruga inene, agitia indo ciothe cia kurugira irirwo na inyuirwo ni ageni othe.
+3.	Marikia kuria na marikiaa kunyua makiona guoko namba ruthingo-ini muthamaki akimaka agita atauri mamutaurire.
+4.	Danieli agitaura niamuirire mene nikuga uthamaki ni muthiru, Tekeli nikuga we nduri mukinyu, Pelesi uthamaki nimugayukanu.
+88.	KIRIGIRIRO GIAKWA NII
+1.	Kirigiriro giakwa nii kiria nduire ndiriragiria, ndiri hindi ngathanganiria ona atia, Yashuah niwe wanyamuurire.
+
+Ndingicoka na thutha nie, ninjitiirwo muoyo ni Yashuah, ndingikurania muoyo wakwa ona atia na indo cia thi-ino iria ithiraga.
+
+2.	Ndigatiga kurua mbara, njega ya witikio na hinya, Roho wa Yashuah ari ngor-ini yakwa, muthia-ini nongahotana.
+3.	Esau endirie urigithathi wake, na irio nyinyi cia rwiga rumwe, hindi ya irathimo eririre muno na ndaigana kuwona ringi
+4.	Maundu maria mari thi-ino, ndimatuaga tuhu mutheri, nikumenya Yashuah aturagaa muoyo na niakaire ngoro-ini yakwa.
+5.	Baba wakwa ndirikanaga ona riria ngurwo ni hinya, njikarage ndi kigunyya-ini giake nigetha thu itikanyarire
+6.	Ndiriikaraga hari Yashuah ndihithite mathagu-ini make, uru woka ngamukairi ngoiga ndiri hinya Baba honokia
+89.	TUTHOMAGA IBUKU RIA ISAIAH
+1.	Tuthomaga ibuku ria Isaiah, igiri hau ithatu, tukamenya uhoro uria wama umaga Jerusalem.
+ 
+(Zayuni) x2 kwina utarani wa gutara andu othe a thi, mamenye uhoro uria wama umaga Jerusalem.
+
+2.	Matuku-ini maya ma muico uhoro niurahunjio umite matura-ini maingi morutani ni maingi.
+3.	Utheri niumurikiire thi umite Jerusalem, naguo ni uhoro uria wama andu moime nduma-ini.
+4.	Messiah niwe uhoro uria wama njata iria ya rucini ningi niwe utheri wa thi kuma yerusalem.
+5.	Jerusalem kuu zayuni maguru ma mundu uria urehaga uhoro uria wama, nimagiriru muno.
+6.	Baba agituma mwana wake athie Yerusalem agatume andu a Israeli matuike utheri wa thi.
+7.	Messiah agituma ayahudi aria mamwitikitie, marute nduriri na ugi, na umenyi waa maundu.
+8.	Irindi nyingi niikauga uu, ukai twambate tuthii kwi Ngai wa Jakabu aturute mithiire yake.
+90.	RIRIA NDARI BABULONI NDURIRI-INI
+1.	Riria ndari Babuloni nduriri-ini ndahingianiirwo nithi ngahana ta kana ndiakuraine kwina thayu kana ugwati, ingionire nyamu njuru ndamiumaga thutha.
+
+Eloi- Elohim we ndukandige, wandutire babuloni tuthiage nawe ni roho waku mutheru atheragia akandehe mbere yaku twaranirrie nawe.
+
+2.	Ndari na ng’aragu nene ya kiroho handu kunyua iria ndakenagio ni urimu, ndeeraga ati ningui na ndiakui, nikio ndiracokia ngatho nikunjiguira tha.
+3.	Ti mugambo wa kuigwuika ukinjariria riu niwaheire ugi riria ngwaria nawe, ndakuhoyaga na roho na ndina nama, niwanjehereirei uhinga ta wa Abarisai.
+ 
+4.	Twaturaga nyumba-ini ici twiyakiire wanjirire thi-ini waku nokuo ingiiganira, naniie ngikiuga ni wega Baba giuke, ndigatiga gukugoca tura thi-ini wakwa.
+5.	Wandutirre Babuloni nnduriri-ini ukindehe karuru-ini ga tugondu twaku, riu uheaga iria ria kiroho ringuranguragie wega ta ihiga ri muoyo.
+6.	Ninguririkania aciari na arata akwa ona aria tuciaranirwo umarute Babeli, hinya wa kuohora ngombo we wi naguo metha yaku ina iheyo cia utungata wothe.
+91.	NDI BALOTHI MWARIRIRIA
+1.	Ndi balothi mwariria ndumitwo ni Baba nduirire uthamaki wake ndina hinya na ninjui ndahotana ningekirwo thumbu, thumbi itangigia na nganja kana mathangania.
+
+Ndi muthigari murumu wira-ini wa Baba nduirire uthamaki wake ndina hinya na ninjui ndahotana ningekirwo thumbi thumbi itangigia na nganja kana mathangania.
+
+2.	Ngwenda shaitani aumburirwo rugendo no nguthie, ndiithangania rugendo-ini kana ngie na nganja, ona mbara ingineneha na ruo ruingihe ndihithite na thakame ya Yashuah ndanginyona.
+3.	Aingi muno mari mbere monire mathina na makiumiriria mothe mategithangania, maakiumbura mewto njamba ati ni mabalothi, ona matuirwo kuragwo matiathangaanirie.
+4.	Danieli balothi njamba ndari mathangania, erwo ahoe mihianano nioigire na ngoro kaba ndio ni muruthi kuri ngarurire igongona ria Ithe witu ngocithie shaitani.
+5.	Hannaniah, Mishaeli mena Azaria moiburiire muthamaki mateguthangania, makiuga matingiinamirira mihianano, magithura guikio riko makenie Ithe witu.
+6.	Amessiah nitwititwo ni messiah Yashuah, turuirire uthamaki wake twina hinya, tumbure na tumenyithie
+ 
+shaitani ni mutuire, mena arumiriri ake kwao no ishua-ini.
+92.	NYONAGIRIRIA NJIRA ITHE WITU
+1.	Nyonagiriria njira Ithe witu tondu nii ndi mwana waku, nigetha nyonage riri waku njikarage ndina hinya.
+
+Ngwona Messiah e muti iguru, ambitwo ni mehia makwa ni getha nguhiririe Ithe witu Ithe wa ngoro iria theru.
+
+2.	O mundu niakorio wira wake, uria arutaga ari thi tondu gutiri mundu utaheirwo wira wake ni Ithe witu.
+3.	Kai wendo wagithire naku uria wari na andu Baba wa gutuma andu merire mehia, mari na ruo rwa ngoro.
+4.	Riu nu tugugitua muthingu athaithane gwi Ithe witu ni Yashuah ni Yashuah o we wiki nowe ungituiguira tha.
+5.	Naruo ruo rwa kwirira mehia kai rwagithire naku na maithori maria mariragwo ni kuona tutiagiriire.
+93.	CIRA WI HAKUHI KWAMBIRIRIA
+1.	Cira wi hakuhi kwambiriria, gutuirwo andu a nyumba ya Ithe witu aria mataiguaine na thi-ino mubango wa kugura na kwendia.
+Niundu umwe nyendete Elohim na noguo nii ndikuhoyaga, ndahoya gutura nyumba ya Awa matuku mothe ma muoyo wakwa, nyonage wega waku we Baba nduiragie uhoro hekaru-ini.
+
+2.	Mubango wa kugura na kwendia Messiah niakandeithia gutoria, namba yoka na hitho iria nene, Messiah niarihithuragiria.
+3.	Ndaatura thi-ini wa nyumba ya Awa na hingagie uge wake wothe, niakamenyerera kadi yoka mubango wa kugura na kwendia.
+ 
+4.	Ni ithui kanitha wa Elohim, nyumba ya guturwo ni Ithe witu, atura gatagati-ini gaitu ndari hingo agatutiganiria.
+5.	Matuhuhu makiihura andu athi, niakahonokia andu a nyumba yake, kanitha wake ukahonokera iria-ini rihana gicicio.
+6.	Kanitha ni nyumba ya Ithe witu ya kuhonokia aria mamwendete ndatura thi-ini wa nyumba ya Awa ndikonana na namba ya nyamu.
+7.	Ndatura thi-ini wa nyumba ya Awa ndikainamirira muhianano, kanitha wa Aba Elohim ndungiiguthania na muhianano.
+8.	Ngoro yakwa nikenaga muno, hindi iria ndi nyumba-ini ya Baba, kiungano-ini kia andu a Messiah tukigoca Ithe witu twi hamwe.
+9.	Gukena ni andu aria maikaraga thi-ini wa nyumba ya Ithe witu tugatura turi na gikeno tondu turi na kirigiriro.
+94.	HEKARU-INI
+1.	Hekaru-ini Messiah akirutana uhoro nao andiki aa marua na Afarisai mamutwariire mutumia anyititwo agitharia makimuiga gatagati makiuria muhonokia, Musa niatuheire watho atumia ta aya tumorage na mahiga we ukuga atia.
+
+Nake akimera inyui uria uteri ehia niambiririe kuoya ihiga amuikirie, ririkanai ona ithui tutiagiriire tuhoyage kurekerwo tondu turi ehia.
+
+2.	Akiinamirira akiandika thi na kiara akiinamuka akiona othe nimoima, mutumia ucio agitigwo hau ari wiki, mutumia uyu nduri mundu wa gutwira, Messiah akimwira onanii ndigugutwira umagara uthie na ndukanacoke kwihia.
+3.	Angikorwo uhonokete ugaciarwo ringi, hoyaga muno ndukanehie rihia ria gikuu, muhonokia witu akuire rita rimwe tu gitingihoteka acoke muti-ini ringi, murata
+ 
+wakwa warikia guciarwo ringi hoyaga muno ndukanehie rihia ria gikuu.
+95.	NI NII UYU MWANA WA ADAMU
+1.	(Ni nii uyu) x2 mwana wa Adamu ngirira niki ingiheyo njiganire, ndatonga ndikahuruka ni mihang’o ndathina ndigakoma ni matarania ngihoya hoyaga o indo cia guthira.
+
+Elohim wee mwene muoyo, ndakuhoya uhe cia kuigana, ndigathine nyune watho ngaiye, ndigatonge ndiganirwo niwe, he cia mwiri ona cia kiroho uhotithie kurekia ma thi-ino.
+
+2.	Njuragia ngoro yakwa ikahuruka ri, hoyaga nii ndonge gukira ngania nduraga ndeng’eranagia na andu aria angi, hoyaga njagirirwo ni muturire ngihoya hoyaga o indo cia guthira.
+3.	Andu aingi nimatanahiirwo na mbia monaga muturire uyu muthaka, mihang’o niyagiririe mahonoke moigaga mbiacara yambe yagire makoiga ahunjia twamakora o hau.
+4.	Muhonokia akiheyana ngerekano, mugunda wa gitonga ugiciara muno, gitonga gikiuga kiaramie makumbi, Mwene muoyo agitire kirimu giki ngoro yaku ningumioya utuku wa umuthi.
+96.	TUTIRUAGA NA MWIRI NA THAKAME
+1.	Indo cia kua mbara ni nyingi ona miruire thitairu cia kuhurana ni nyingi, micinga na mabanga na ndotono, kuri andu aria ahoreri acio matihuranaga na mwiri.
+
+Tuturuaga na mwiri na thakame, Messiah niatonyire thi-ini witu agiaka mwako mweru wa kiroho, tuhuranaga mbara cia kiroho
+ 
+2.	Ona gwatuiika turi na mwiri uyi miruire ya mbara thitairwo ciitu ciothe ni cia roho, ona cio indo iria turuaga nacio ni indo ciina uhoti wa guthukia mawira ma shaitani.
+3.	Uhoro wama wi aroma inyanya muhari-ini wa ithano thoma nginya ithathatu wiigue wega, kurumirira mecicria ma mwiri, ni marehaga gikuu no meciria ma roho ni ma muoyo.
+4.	Arata moragia kai twekire atia, kugarura mitugo, kurekania na aria tuciaraniirwo, ikeno na miago yathi twakenaga, tugiciagira kiene riu tuikaraga ta tutoi andu.
+5.	Inyui muonaga tutukite ithithi murohinngura maitho, thi-ini witu kuihurite gikeno, uturo witu wonagwo wi wa thina na riria tuhunjagia tuheanaga utonga wa gutura.
+6.	Tuhoyaga Elohim na Roho o hamwe na meciria, kumwinira na roho na meciria, riu mwene ithui ti ithui ni Messiah, niwe watugurire tumugocithagie na ituri ciothe.
+7.	Hindi iria tutamenyete uhoro uyu, twari andu akuo kiroho, twahuranaga mbara cia kimwiri, Messiah agitwira tugure hhari we, thahabu iria ya goro itheretio na mwaki tugitonga.
+97.	UHORO UCIO
+1.	Uhoro ucio urathoma niuraumenya, Philipo akiuria muhabashi, nake muhabashi akimwira ingemenya atia itatongoretio ni mundu.
+
+Witikio niguo umenyithagia andu maundu maria mothe merigiriirwo, na niguo wi kihoto gia kumenyithania maria matonagwo Mari o ho.
+
+2.	Onawe taweyurie tondu wina Baibu, hihi niumenyaga uhoro uyu, Elohim arokuigwira tha akuguoririe ndukauthome ta ngatheti.
+ 
+3.	Waugire niwahonoka witikitie atia, Ithe witu aturaga muoyo na niwe ukaheana muoyo kuri aria othe maturaga mamwitikitie.
+4.	Tondu we ugaga niumui umui atia, na niuregete watho wake no kuga ugaga na kanua ni Mwathani na nduhingagia watho wake.
+5.	Johana wa mbere ni ithano hau ithatu, kwenda Ithe witu nikuo guku, menyerera mathani make na umumenye na mathani matiri thina.
+98.	ITHE WITU NDAHIUHAGA
+1.	Ririkanai maundu maria mekirwo tene mumenye Ithe witu ndari Itheru na mwihia, maundu maria endaga gwika no ageka, kirira giake gigaikara kirumite.
+
+Ithe	witu	ndahiuhaga	na	ndaceragirwo	na ndagariukaga uguo amwe meciragia
+
+2.	Andu aingi riu matuikire akunyururania, moragia kai muhonokia uyu agagiuka ri, moragia ciuria mahinngahingite maitho, kai kiraniro giake gigakinyiri.
+3.	Inyui muriganiirwo ni ciugo ici cia bata, hari Ithe witu muthi umwe no ta miaka ngiri onayo miaka ngiri no ta munthenya umwe, wa kwirira nierire athare muoyo wake.
+4.	Andu moigaga kuma hindi iria ya tene, maundu mothe matuire ota uria matarie, mageragia kwiriganiria makimenyaga ni kwari aingi hindi ya nuhu, na no maninirwo
+99.	MUOYO WA GUTURA
+1.	(Muoyo) x2 wa gutura, niguo nii nyendaga, ndirutanagiria muno niguo nii ngawona,
+(Njira) x2 ya muoyo-ini, niyo njira njeke, nao andu aria merutanagiria nimamionaga
+ 
+Messiah, twaranaga na nii, uii ndeithia gwathaga mithiere yakwa na watho wa roho wa muoyo, reke wiyure ngoro yakwa igukenagie.
+
+2.	Yashuah ndeithia njagirire meciria-ini makwa, ona ngoro yakwa thi-ini na mithiere-ini yakwa.
+(Thabia) x2 ninguthera, nduike kindu kiega, ona ngukenagie muno riria ngugutungata
+3.	Wira waku ngiuruta, uheage hinya, niguo thu cia uhoro wama igaconokaga muno, ni aingi muno meranaga we niwandigire, makanduira cira uru na njira ya rumena.
+4.	Maitho makwa ma mwiri uyu, monaga o mahitia, undeithie gukura ui ngure maitho ma roho, matu makwa ma mwiri uyu, manyitaga njuru, hingura ma roho niguo njathikagire roho.
+5.	(Mundu) x2 wa kimwiri niatukanagirwo, riria egutwarana na ndungata iria cia kiroho, riria kwerwo kwina ugwati, we ndangikurana, aikaraga o hau nginya akaga gukorererwo.
+6.	Gwoko gwaku kuri hinya, nikwahonokirie, nikuo kwandutire hinya-ini uria wa mucukani.
+(Tura) x2 unyitite na ndukanandige, tugatura nawe uthamaki-ini uria utagathira
+7.	Ninjui wega ndwanjitire kwa ihinda inyinyi tu, wanjitire ndue mbara njega nginyie muthia, mucara wothe niwe mwene, ukariha o mundu kuringana na mawira maria mothe anaruta.
+100.	ELOHIM NIWE UMENYAGA
+1.	Elohim niwe umenyaga mbeu iria ya muoyo, akamihanda ona ningi akamituria, wimenyagirire kugaga ni wihandite oki, shaitani agiuka ndakagere mwihititi waku.
+
+Ta ngerekano iria ya iritu ikumi yugaga atia mari hamwe othe atano nimahingiriirio, ita ria Gedioni
+ 
+rigithurwo aria me guthie mbara gutire woi kunyua mai kwina uoroto.
+
+2.	Wonaga o mahitia ma muru na mwari wa thoguo na nduri hindi we wonaga mahitia maku, ni mahinda maingi wonaga wonje wa andu aria angi na ritho riaku ndurutite mugogo wi thi-ini.
+3.	To riria ungiuraga mundu ungi na ruhiu ta kaini, rurimi rwaku ni ruhiu na ruragite aingi ciugo njega muno ni thimo ikumi na inyanya thoma muhari wa mirongo iri na imwe imwe tu.
+4.	Mandiko guthoma, nikuhenetie ndungata nyingi, miraini miingi no gutariria ciugo wega, ke ngurikanie kumenya mandiko tikuo muoyo gutari roho wa gutuma mundu atige wihia.
+5.	Twahenirio ni ngoro ati notwetagirira muoyo riria gutari mbegu yaguo ngoro-inii cia anddu aingi, thoma Korintho wa keri ikumi na ithatu ucio muhari wa ithano tondu ni wiigue.
+101.	MWANAKE UMWE
+1.	Mwanake umwe nioririe Messiah ingika atia nigetha ngona muoyo, akirwo akendie indo ciaake akiheaga athini akiihurwo ni kieha.
+
+Na ti uhoro wa kwaga ndiraria, nimenyerete gutonga na ningi guthina kuhuta na kuhuna, nindutitwo kuiganira maundu-ini mothe ni ucio uheaga hinya.
+
+2.	Atumwo matumirwo makahunjie thi yothe, mere andu othe merire, niguo matuike arutwo a Messiah mahonoke, uthamaki uri hakuhi.
+3.	Ndiramaka muno ndaigua ahunjia makira andu mahonoke mone mbia, marahoera andu nigetha mone mawira, andu makahonoka ri.
+ 
+4.	Messiah augire uria utigite mbia na ithaka akarihwo maita igana, na inyui murahunjia mbeca na utonga wa thi-ino andu makahonoka ri.
+102.	NGETIKIRIKA HARI WE
+1.	Ithe witu wa iguru Elohim, wi muthingu mutheru mwene muoyo, ndakuhoya utherie ngukenagie na tuturie ngwataniro.
+
+Ngikuinira – ngetikirika hari we Ngitungata – ngetikirika hari we Ngikuhoya – ngetikirika hari we
+
+2.	Wandutire bururi wa kuraya ndatuire numiriire ndeto cia andu, ona riu rugendo no ruraya, maria itoi undutage.
+3.	Ni matata me ruo maitikaga mategutigithiria ngoro yakwa hindi iria ngwanirirwo na ngacambio, hotithia gukiririria.
+4.	Aria me ngwataniroo nawe Baba, gikuu kiao gi bata mbere yaku, ona twakua tukome mbirira-ini muoyo-ini tutikahitwo.
+5.	Ndigutara matuku ma mwiri uyu mathira mwiri ugatuika rukungu, nikio ndirakuinira Elohim, tondu aria akuu matigocaga.
+6.	Maitho maku monaga kundu guothe, ona mehia ma hitho-ini ni umoi, haria ukuona mahitia thi-ini wakwa Elohim undekere.
+
+
+103.	MESSIAH YASHUAH NDONGORAGIA
+1.	Messiah Yashuah ndongoragia na uheage umiriru, hindi iria nii nddi rugendo-ini, shaitani ni anjihitiire.
+
+Shaitani nake ndakomaga araraga agicangacanga, uii utuku na muthenya anyarire aria metikitie.
+ 
+2.	Muthenya uria ndagwitikirie, shaitani nianyumire thutha, tondu niendaga ndihugure ta mutumia uria wa Loti.
+3.	Messiah Yashuah ndakuhoya tuturie wiiguano nawe, tondu we unginyita guoko shaitani nii ndanginyona.
+4.	Shaitani thu itu ndamathia, okaga riria wirigitwo, okaga niundu wa guthukia, akunuhe muico akurage.
+5.	Arahukaii arahukaii inyui mutuire mukomete, arahurai ngoro cianyu, menyai gugakorererwo.
+94. MUKOMETE NIKI ARAHUKAI TORO
+1.	Hau kirima-ini kiu kia Mitamaiyu, Messiah niekire ota uria amenyerete onao arutwo ake makimurumirira agitiga amera mahoe matikagerio.
+
+Mukomete niki arahukai toro, maya ti mahinda mega magukoma, cokaniririai ruru rwa Elohim menyai mutigatonye magerio-ini
+
+2.	Mungiaga wendanii muhande nyamukano, wira wa Messiah ugutungatwo nuu, kurathimwo ni aria me gutengemania tukenge twa mwari uyu wa Babuloni.
+3.	Ririkana muno hindi iria wetikirie, muathiaga nao na mukihanda mbegu, umuthi mugaga mutingimathithania maciaro ma taranda cianyu makoima ku.
+4.	Akorwo mathani ikumi ni muhingagia wiira wa Messiah naguo no muhingagia, muti wa kiriti ruhonge ruciarithanie, kai ugwita uria ungi mukarindei niki.
+5.	Uguo mwiranaga acio me thutha muno, matiekaga maya ithui twikaga maya, Messiah ndokire ni undu wa andu aria agima, mahoyagirei makurio tutwarane.
+6.	Ka mwariganirwo ni wendo wa Messiah ni ukiragiriria ningi ndunging’atika, ona ndwicokagia na niucayanagira watukia Messiah ndukorwo ni hinya.
+ 
+7.	Shaitani atonyaga kuri aria mari rumwe, muaga gukurana wendo wanyu ugathira, kigitire ngoro na umenyerere muno muoyo ukiheyanwo ndukanarandure.
+8.	Shaitani na andu ake acio me hamwe muno, makenaga muno riria muorwo ni hinya mageragia muno niguo mugonderere muhikania agiuka agakora muri o toro.
+105.	NI MANDIKO MATHOMIRWO
+1.	Petero aririe uhoro wa Paulo akiuga, ugi uria ahetwo ni Ithe Witu kwandika, maundu maguo ni mari hinya kuigwika, magomagio ni andu aria materutite.
+
+Ni mandiko mathomirwo, mitaurire ya uhoro ikihitanio, witikio wama ukihithwo, ni mandiko mathomirwo mitaurire ya uhoro ikihitania, andu makirumirira ndeto cia andu.
+
+2.	Ngiuga uguo ti kuga ati nii riu ninginyite, kana ngakirikia kwagirira kuna, no nindirutanagiria guthie na mbere kumenya ma niguo indute ukombo-ini.
+3.	Kumenyerea uhoro uria wandikitwo, ni muoyo waku mwene umenyagirira, watura umenyagirira nddeto cia kuiguo, ukauga ndini ciothe ithiyaga kumwe.
+4.	Muhinjia athoma mandiko onawe thoma, uteithio ni gukurana gwa ciugo icio, ndukanarumirire mundu ta wi ndegwa iria irumagirira mumithinji.
+5.	Kiguta giikagia guoko kiuga-ini thi-ini gikaremwo ni kuruta giikie nanja, Bibilia nituthomaga uhoro wama twaremwo tugetariria na mwiiro.
+106.	YASHUAH OKIRE KWEHERIA RUMENA
+1.	Yashuah witu niendire kirindi, akiruta muruwe niundu witu na akiuga mundu uria ukamwihoka, niakagia na muoyo utagathira.
+ 
+Yashuah okire kweheria rumena, ruria rwari gatagati gaitu, ithui na ciana cia Israeli, thoma Efeso igiri niukuigua.
+
+2.	Akiuga muoyo uria utagathira nitumenye Ithe witu uria wama, na tumenye muhonokia Yashuah ucio niwe muoyo utagathira.
+3.	Mwanake umwe niathire kwi Yashuah, akiuria Yashuah uria angika, ni getha akagaya uthamaki, uria Ithe witu eraniire.
+4.	Yashuah amwerire aige mathani na akimwira endie indo ciake, na akimwira amume thutha nigetha amenye uria endaga.
+5.	Mathani na uira wa Messiah, nicio ciatumire atumwo makue, gitumi niguo uhoro uria wama, wokire na muhonokia Yashuah.
+107.	NINGAKENA NDAMWONA YASHUAH
+1.	Njetagirira muthenya uria Messiah akonithanio, ena hinya na riri mwingi na mugambo wa coro.
+
+Ningakena ndamuona Yashuah uria wahonokirie, ningakena ndamuona Yashuah wee wahonokirie
+
+2.	Ngahuruka	hari	Messiah	twaranagirie	nake	na ningainaga rwimbo rueru humbitwo nguo njeru.
+3.	Ningakena	nii	ndatorioa	ngituo	muthamaki	wa guthamakira nduriri iria ciaregire Yashuah.
+4.	Ngoro yakwa ndikaigua kieha kana yorwo ni hinya, tondu riri wa Elohim ugakoragwo hamwe na nii.
+5.	Elohim twarana nanii riu nii rugendo-ini na uhotithie kwiyaura maria mangindigica
+6.	Wendo waakwa nii ni ndure ngwihokete Elohim, na thiage na ndinoge kana hute kana nyote.
+7.	Ningaingira itura itheru, Jerusalem njeru, ngiugaga kugocwo ni gwaku Elohim munyubi.
+ 
+108.	NDINA MURATA MWEGA
+1.	Messiah nionanirie wendani muingi, akiruta muoyo wakwa niundu wa kunyenda.
+
+Ndina murata mwega, utahana taria angi, Messiah arutire muoyo wake niundu wa kunyenda
+
+2.	Gutiri mundu wina, wendani ta wa Yashuah, ungiruta muoyo wake, niundu wa arata ake.
+3.	Tarekei nyinire, mwendwa wakwa rwimbo rwake, rukonie wega wothe, uria anjikiire.
+4.	Tarorai wendani wa Yashuah uria unenehete, murata kuruta muoyo niundu wa arata ake.
+5.	Yashuah niahonokagia andu aria ehia wa mbere kuhonokia ni nii mwene.
+6.	Yashuah ni mwendwa wakwa, akuire niundu wakwa, akiiruta thakame, ya guthambia mehia.
+7.	Ui ui ngwika atia, nigguo ndimukenagie, ngwiima ikeno ciothe, ndure hari we.
+109.	RIRIA AISRAELI MARI NGOMBO
+1.	Riria Airaeli mari ngombo cia Amediani, gatagati-ini kao gutiaringagwo ciama tondu nimahithitwo uthiu wa Elohimu, tondu wa uria mehagia watho wa Elohim. Riu nanii Elohim bara riria njiaritwo, ni riria ungano waku Baba utari na hinya tondu ni Laudikia gikiriti kia muico kiria githombocanitio na maundu me thahu.
+
+Uii Messiah wakwa niri ukanduta ukombo-ini unjohorithie nyume ukombo-ini wa mehia nyumbira ngoro theru Baba itari na giko, ungumuthe ungumuthe na nii ninguthera.
+
+2.	Nduire ndithombocanitie na nduriri cia thi-ino ngekaga ciiko iria Baba wonaga iri magigi, magithii maruga-ini
+ 
+ngwatanagira nao ona magongona-ini mao mena imeni na ogu. Ngeragia kwagirira ngakora ndingihota, ngageria gwetha mihaka ngakora nimitharie, maundu maria njikaga ndikoragwo ngimenya, tondu ndiui mihaka ya maundu mathure.
+3.	Ngayagira ritwa riaku Baba ngiguthathaiya, njihuritwo ni maithori ngiriri mehia makwa njoyoyonaga iromo ona ngangunguaga, njetereire guoko gwaku kuhumbe nguo njeru. Nduiire ngukayagira niundu wa wagi wa hinya, na no njetagirira hingo yakwa ya kuaurwo, riria ukandduta nguo iria iuhurite maroro maria ndaumire namo kwa mwri wa Babuloni.
+4.	Mukushi ndangihota kwiyeheria gikonde na ngari ndingihota gwitharia mara mayo, uguo no taguo nanii Baba itari na hinya wa kuhota gutoria hinya wa mehia makwa. Riu Elohim itikira kunyamarurania, na maundu maria Baba wonaga mari thahu, mahinda maria mathiru mo nimanjigannite ma gwikaga ciiko iria ciekagwo ni nduriri.
+5.	Riu hariria niundu wa muthenya wa muico, ni getha tukonana nawe uthiu kwa uthiu, hindi iria ukandiha wira uria nduire ndutaga, tugaturania nawe miaka itari muthia.
+110.	ISRAELI EHIRIE ELOHIM
+1.	Israeli ehirie Elohim akirakirirwo akiendio Babuloni, akihurujirwo mabururini mothe, maria mathamakagwo ni nduriri.
+
+Mwendirie mwanake muisiraeli, mukimukurania na mumaraya muiritu ni njohi mwamunyuiriire mukimuneana athii Babuloni.
+
+2.	Ni inyu nduriri mwamuhitithirie mugituma ahoe ngai cianyu, oka kwanyu mukimuhinyiriria mukimuherithia mutari na tha.
+ 
+3.	Bururi wake wothe mukiwananga, mukiutaha mukiutua wanyu, matora make namo mukimomora mukimacina gugikira ihoru.
+4.	Ihura ria Israeli riathira, Abba akigarura gutahwo kwao, akimongania mabururi-ini mothe akimacokagia bururi wao.
+5.	Mahindi maria mahurunjukite magicokaniririo rimwe rimwe magikirwo mikiha ona nyama Israeli agicoka muoyo.
+6.	Matura marria makirite ihoru riu ni Elohim uramathiria, migunda ona irima-ini gutuikite ota mugunda uria wa Endeni.
+7.	Mbara na mbugiririo nduriri-ini ngaragu na ithingithia na ikuo nyingi, ni hindi Elohim arerihiria maria mothe mwekire Israeli.
+8.	Nduriri ngumwira riu mwiharirie guthie kiande-ini kia Jehoshabatu, kou mugacire na Elohim mbara nene ya Herimagendoni.
+111.	WIRIRE
+1.	Thi iria iri ho na iguru riene, nicigirwo mwaki na ubiriti tondu waganu wayo niukirite wa hindi ya Sodomu na Gomora.
+
+(wirie) x2 ihinda ri hakuhi, riria andu makorira ngurunga-ini, ona Messiah agiuka na uthamaki ena hinya na riri na ukengu muingi.
+
+2.	Thi iria yari kuo tene niyaninirwo, na kiguo kia mai niundu wa wihia, Baba akihonokia Nuhu na andu ake, tondu niatuire ari mundu muthingu.
+3.	Wenda gugaturania na Messiah, rumia mathani na wiira wa Yashuah, nigetha ugie na rutha utonye itura uture uthamakaga na Yashuah.
+ 
+4.	Jakubu ekuga ungihingia watho wothe ucoke uhingwo ni kaundu kamwe kaguo, niutuikite mwagarari wa watho, tondu muheani watho no umwe.
+5.	Wiriri uria wama uria wa gutuma, tukagaya muoyo uria utagathira ti ta uria uhunjagio ni andu a guku thi ati bata no witikie Messiah.
+6.	Aria mandikitwo ibuku-ini ria muoyo, noi magatonya Jerusalem iria ya kuma iguru gwi Ithe witu ni aria matiigite maundu mathi.
+112.	THU CIAKWA NI ITHATU
+1.	Ngoro yakwa niriraga maithori maingi ngicayaga na mucayo umite ngoro, ndarora njira iria Elohim anjitiire na ngona thu ciakwa iria injoheirie njira-ini.
+
+Thu ciakwa ni ithatu iria inyariraga nayo thu ya mmbere niyo mucukani, ya keri ni mwiri uyu unyariraga nayo ya gatutu ni indo iria iri thi-ino.
+
+2.	Ti itheru njira ino ni njeke na ngunderu na niyo njira iria ya ma ya muoyo-ini aria tumionete ona tukamigera tuiyohei matharaita twihotorere thu.
+3.	Thu iria neen mucukani na mbutu ciake, macaragia njira ya kunduta muoyo, manine kiria kiahandirwo ni Messiah, Elohim thara ndigakuire rugendo-ini.
+4.	Mwiri uyu ndombirwo naguo nduiganagira, uhangahangagia utuku na muthenya, na nduri waigania kiria giothe wendaga ni nguthi na thuti nameriria maguo.
+5.	Mwiri unjitagia maundu ma guku thi, nake roho akanjitia maria ma na iguru, mugucagucanio wiihuire thi-ini wakwa, Elohim thara ndigakuire mwiri-ini uyu.
+6.	Elohim ndeithia niguo ndigiginyanie, ndeitha gwicekehia thu ciakwa itikanyone, hingurira riri wa naiguru ndiwone, nyumagaria unyitite nginya Zayuni.
+
+113.	NGUMO YAKU YANAIGUO
+ 
+1.	Ngumo yaku yanaiguo ngumo ya Mwene hinya uria waringaga ciama gatagati ka andu ake, mugambo wake waiguirwo na Israeli tene makimaka makiinaina makiuga arie na Musa.
+
+Mutikahoe na nganja hoyai mwitikitie ni mukwohorwo ukombo-ini wa ngoro na wa mwiri, Mwene hinya atuire muoyo wetikia niukumuona na gutiri kindu agite hinya wake ari o naguo.
+
+2.	Ninjui onawe wanaigua ngumo ya anabii othe, Elisha niamuhoire mwana mukuu akirikua, aria angi mahonokirio hari gikuu na mwaki, ni hari wahonokirio irima ria miruthi.
+3.	Messiah nake niokire agikua na akiriuka ena hinya wa Ithe witu wa guteithia ndungata, ni thi-ini wa ritwa riake tuhonagio mirimu niwe wathaga Ithe witu tukarekerwo mehia.
+4.	Messiah niahonanagia ona akariukia aria akuo, ona kuingata ndaimono nginya kuhonia cionje, oigire andu mangihoya mahoe metikitie, nimakonania moriru ciama nene kuri icio.
+5.	Messiah arikia kuriuka erire arutwo ake niahetwo wathani wothe wa iguru na wa thi-ino, uhoro ucio utwaranaga na aria metikitie thi-ini wa ritwa ria Yashuah turutagwo thina-ini.
+114.	UI MESSIAH NJUTHIRIRIA
+1.	Elohim ndaguthaitha thikiriria ihoya riakwa, ngoro yakwa ni nyinainu ikaregera ikorwo ni hinya, wanjitire turi andu aingi tumanagiririe rugendo-ini amwe magicoka na thutha makigwatio ni maundu mathi.
+
+Ui Messiah njuthiriria ngwariire hi ciakwa mbere yaku kindekere unjohere na uhe hinya wa gutoria mehia.
+ 
+2.	Riu onanii ndimuoherie na thu yakwa niihotorete iragwima muoyo wakwa ta muruthi riria wi ihita-ini, njiguira tha ngithie ita-ini na ningakena ndauma hotanite ninyonete njamba nyingi, rugendo-ini ikuiriire njira-ini.
+3.	Riu Baba njigirira ratirini njigananu wega, ndingihota kuga ndiethukitie ngaga kimeni ndi mbere yaku, ndikorwo ndaneka undu ngoro-ini yakwa ndina uhinga, ngiiga muku marakara kana ngiremwo gwatha rurimi.
+4.	Korwo ndanacumikiraundu muru uria we uthuire, kana ngithie njira njuru ngithukia watho wa roho waku, ta uria ngurwe ya mugoma ithambitio icokaga giko-ini kana ngui yaria matahiko niguo ingionwo niwe ndehugura.
+115.	RIRI TI IHINDA
+1.	Mathayo mirongo iri na inya, muhari ucio wa ikumi na igiri wendo wa andu aingi niukanyiha, wituirie umenye kana wi umwe wao.
+
+Riri ti ihinda ria gucambania ona ti ihinda ria gutuiria uria ungi, riri ni ihinda o mundu etuirie emenye wega uria arugamite.
+
+2.	Messiah akiuria hihi agicoka niagakora andu metikitie, tondu andu aingi nimagethahia marumagirire o meciria mao.
+3.	Wimenyerere ndugakorwo uri umwe wa andu aria akuhitithania, mathayo niyo ikumi na ithatu, ina na imwe ituiro riho.
+4.	O mundu niamenye maciaro ma mwiri ona amenye maciaro ma roho, ni getha amenye kiria atherukaga thi-ini wa muthitho wa ngoro yake.
+5.	Uria wakitwo iguru ria muthingi wa rumena ona nyamukano, ndagetiria uthio wa Messiah, riria agacoka ena riri wa Ithe.
+ 
+6.	Riria warumwo ona washambio, ona wamenwo kiragiriria, Messiah witu niakiririirie, na riu aikaire haria hatheru muno.
+7.	Twendanagei ariu na ari, riria twahitania turekanagire, na tuturage mahinda mothe tuhunjie Yashuah na ciiko ciitu.
+116.	MURUTAGIRE IGONGONA RITHERU
+1.	Thi-ino ni ya Elohim na indo ciothe, iria tui ona iria tutoi, nyamu iria ithiaga na maguru mana cia iria-ini ona riera-ini.
+
+Muutagire igongona ritheru, ria gucokia ngatho kihingagirie Mwene hinya mwihitwa, umugoce ni unene wake.
+2.	Nyamu icio ciothe niwe ucihunagia tondu niwe muriithi wacio, itihandaga kana ikaiga makumbi, na no iriaga irio ikahuna.
+3.	Andu a nduriri ona iruka na miario, maihurite thi o undu yaruma, kwina cioje na ithua ona itumumu na ciothe nowe ucihunagia.
+4.	Betha na thahabu iria mwendaga muno, ciothe ni ciathi cienjagwo na thi, ona miheho iria tuhehaga nayo amienda no gwitia etagia mundu.
+5.	Kimenye wega we ndari kindu agite, ona ahutie we ndangikwira, ti nyama ya igongona kana maguta, kana mutu waku abatairio niguo.
+6.	Ngoro iria hehenjeku ona ekahinyara, ikahera niyo endaga, mundu kugia na witigiri ngor-ini, na gongona ria gucokia ngatho.
+7.	Makiria ma mothe Abba niakenagio, ni igongona ria kuiguanira tha, na ningi Roho niundu wa gutorania akaiguira tha mundu ucio witha.
+ 
+117.	NDIRI KINDU
+1.	Ndaciarirwo ni maitu ndi njaga, ngaima thi-ino itari na kindu, mitangiko mitungumania, ngaima thi-ino itari na kindu.
+
+Ndiri kindu ndokire nakio thi, ndiri kindu ngoima nakio thi-ino, Yashuah ndeithia kwiigira utonga kuu iguru kuria utangibutha
+
+2.	Riria Ayubu, mundu muthingu aniniiirwo indo ciake ciothe, ng’ombe mburi ona ngamira ona ciana niguo aumburire.
+3.	Utonga guo ni kirathimo, ungigocithia uria wi iguru, guteithagia aria magite atumia a ndigwa ciana cia ngoriai.
+4.	Kaba kenyu kanini gatuirio hena uthingu na wihokeku kuri nyumba iihuire muthitho wa uhahami na umaramari.
+5.	Githi utonga niuri mathagu ubukaga ukabuiria, kiria wagiire na uhahami gigacokera o haria giokeire.
+6.	Mwiranaga irio cia wiici iri murio ikimeruka, no ciakinya tuturi twa nda ikarura ugacitahika.
+7.	Kwiyamurira uria wi iguru na kuiganwo ni kiria wina kio ucio ni utonga uria munene wa ihinda riri na riria riroka.
+118.	CARIA UTHAMAKI WA ZAYUNI
+1.	Ningwanirira kimenyithia, nikuri na utonga wa bata, muthithu wa indo iria itaiyagwo, utonga uria utariagwo ni memenyi.
+
+Caria uthamaki wa Zayuni, tondu indo ciothe winacio niigathira, kai ukuhimbiria ruhuho, ngoro igakuhenia niunyitite igai, nuu ucio ungihimbiria mwaki na githori na nguo ciake itingihia.
+ 
+2.	Muhinjia akianirira akiuga, maundu mothe nimaigwuitwo, kaba gwitigira Ithe witu, tondu maundu ma thi mothe no tuhu.
+3.	Aria meigiire muthithu, wa guthira matuku maya marirwo utonga niubuthite ona cio nguo nindiku ni memenyi.
+4.	Thahabu na betha irarota, cikaumbura uria mundu atarii, mundu mwega aramumuthuka nyama cia mwiri icinitwo na mwaki.
+5.	Mundu uria wendaga betha, ndakaigania gucaria betha, nake uria wendaga indo nyingi ndari hindi akaiganwo ni wongereri.
+6.	Iruga-ini nigukenagwo, na ndibei igakenia ngoro, nacio mbeca ihotaga mothe, no itingigura uthamaki wa Zayani.
+119.	WEE NIWIIGWITE
+1.	Ni Elohim waikurukire akarore itura ria Babeli ona uria andu magite na ugi wa gwaka itura ria Babeli, riria maciriire make nginya matu-ini, makinyire uria uturaga kuo.
+
+(We niwiiguite, ii ninjiguite) x2
+Ni Elohim warimomorire nariu niaroka kugeria ugia wa andu ahande uthamaki uria utagathira thi.
+
+2.	Nario ihinda riri Danieli akionio uria ugi naumenyo cikaingiha, riria andu makariungaga magie ugi take wa kumba na kumbura na gutuiria mahinya ma hitho-ini.
+3.	Maugi macio nimo turona na tukaigua makirutithio wira, uugi wa gitekiologia, computer ikuruta wira thi yothe, biashara ciothe cia uguri na wendia na o mundu aheo namba.
+4.	Thoma ibuku ria kuguoririo wiigue uria aguoriirio gutiri mundu ukahota kugura kana edie kindu atari na namba, ngumwira nama na mukana munene mwihugire ihinda riri turi.
+ 
+5.	Hindi iria andu moigaga ni ogi, hindi iyo niyo matuikire irimu, hatari Ithe witu uugi ucio ni urimu, uugi wama niguo uhige nama urire marakara ma Ithe witu.
+120.	NI NGUINA RWIMBO
+1.	Ni nguina rwimbo rwa kumugoca muthamaki wa athamaki tondu wa uria ekaga maundu mega ni wa kihoto na ni muthingu uhoti wothe ni wake, niwe uugaga gukuo kana guturwo.
+
+Ni tumuinire na tumugoce na tumucokerie ngatho, halleluyah we niwe gikeno gitu, Awa niwega ii niwega niundu wa uhonokio waku amukira igongona riri ria rwimbo.
+
+2.	Muriithi mwega niwe uriithagia mwiri ona roho wakwa akahonokia ndikae guthie ugwati-ini ndiri na kindu ciothe niciake na nii mwene ndi wake, nikio ndirauga nongukumirie na ruimbo.
+3.	Ngurugaruga ndi mbere yaku, Baba niuria unjikite ninguranite we niwe uhete rutha, thayu ni waku ona gikeno hamwe na ugima wa mwiri, nitumeneyete wathani wothe ni waku.
+4.	Umenyo wake na ugi wake, ndabataraga gutarwo, ni muthamaki niwe mwirutiri wira, agaruraga mundu muru akamutua mundu mwega akamutongia na maundu ma uthingu.
+121.	NI KABA KUNORIA MUNDU
+1.	Uiya wakwa nii muthiniki muno muno, nuu ungihonokia hari mwiri wa gukua, mihang’o ya thi ni ya kunoria mwiri uyu nake mundu wa nathi-ini no kuhinyara.
+ 
+Ni kaba kunoria (mundu) x2 uria wa nathi-ini anore athakare muno akenagie Ithe witu waigua mundu wanathi-ini ni thamiri iri muoyo.
+
+2.	Mundu wa nathi-ini anoragio ni mahoya, kwihinga kuria irio gwitia hinya wa roho, akagia na kirigiriro ni gwitikia, ningi niahotaga gwathikira Ithe witu.
+3.	Nyendaga muno kwihummba mundu uria mweru, mundu uria wombirwo ahanaine na Ithe witu, ona uthingu na utheru na uhoro wama, mwiri wa gukua umerio ni uhoro wa muoyo.
+4.	Ciiga-ini cia mwiri wakwa mbara ni nene, mwiri na thakame ikigiana na roho, nyama na thakame mwiri uyu wa kubutha, mwiri uyu ndungihota kugaya uthamaki.
+5.	Gitumi gia gubatithio tuciarwo ringi, nigetha mwiri uyu wihagia uninwo hinya, mundu uria wa ngoro thi-ini agekirwo hinya, mwiri uyu wonagwo na maitho ni wa gukua.
+122.	ANIRIRAI ELOHIM NA GIKENO
+1.	Ninguina uhorop wa utugi wa Ithe witu, ona uciraniri wake wa kihoto, ngukumia ritwa riake Itheru na rwimbo na igongonna riumite miromo yakwa.
+
+Anirirai Elohim na gikeno, thi-ini wa ritwa riake oro na rwimbo, mawiko make ni manene ma ituanda, ucio niwe rita ria gikombe giakwa.
+
+2.	Gitumi kia nyine nuu tiga Ithe witu, aheaga andu gikeno gikirite, kiria gikoragwo na anyui a dibei, Abba niwe rugai ruria ngaite.
+3.	Kai ari undu uriku ingirahira thi-ino, akorwo ti kumirania ngoro nake, ndiri undu mwega tiga uria hetwo ni Awa ucio niwe rita ria gikombe giakwa.
+ 
+4.	Nuu ukenete ucio ni ainire Ithe witu, ota Isiraeli maina makenete, Elohim amaringia iria-ini itune, matongoirio ni munabii Miriamu.
+5.	Mundu uria wi hatika-ini ake ni aine, ta Paulu na Sila korokoro-ini, mirango ya kigera ni ikuhinguka, inira Baba na roho na meciria.
+6.	Rekagai uhoro wa Messiah Yashuah, wiikarage wiingihite thi-ini wanyu, mugitaranaga inyui ene na thaburi na nyimbo cia kugathiriria Ithe witu.
+123.	RIUMBA
+1.	Nuu ungiuga ni muthingu ati acirithie Ithe witu, kihuhokanio kingiuka nuu ungihana ta Lot, turanegenia Ithe witu kumuonia tutiganiire tukaga kuona irathimo woi ni ngoro kunyota.
+
+Kai riumba ringiuria mumbi, niki uromba, kana kiumbe kiurie mukiumbi wanyumbire atia, Roho wa Baba aratukania kugiana na uria Mwene muoyo, Roho mutheru aranirira mundu wina matu niaigue.
+
+2.	Rorai mumbi wa nyungu, angiumba nyungu ithuke, oragaga nyungu iyo akoya riumba riake, akomba nyungu ingi nario, nyungu njega ya gutio, menyai tutigatuike ta nyungu cia kuninwo.
+3.	Kai ithanwa ringitiira mundu uria utemaga nario, mundu uyu kai we ari we uu ugucirithia mukumbi, mutumia wa kihoto wamuingatire ukiuga ucio tiwe wakwagiriire ati Baba niaregete.
+4.	Mutumia tondu woiga, wiigananio na muthuri, ugacirithia mukumbi taukumutua apilo, mugunda-ini wa Edeni Adamu niwe wombirwo, Awa nake akiumbwo thutha kuma rubaru-ini rwake.
+5.	Mwanake uyu wendaga atia wagiana na mukumbi, wiyuragie na ngoro ati kai wombirwo uuu niki, wekira
+ 
+mindira matu, wacoka warama njuiri, wombitwo wi mundurume wetua mundu wanja.
+6.	Mwiritu uyu wenndaga atia, woiga ndukwenda uhonokio, wauga ati uriange raha na noui maciaro, raha-ini ukauma na kana, ukambiriria inegene Baba gaka wahe gaki ugathie ugagate kioro.
+7.	Tarora cucu mukuru, handu ha gutara ciana, aragiana na mwiri na miaka niireget, mwiri waihura migutha akambiriria guteta, korwo eyunura ta nyoka ati acoke kairitu.
+124.	NI RIATHANI
+1.	Uhoro wa Mwene hinya ona ndumiriri ciake, nuu ungirutwo na arutike onake atuike murutani, mwerirwo nimukageragio na tunua twa andu mathiomaga, makaria magitondoiraga tondu ni mwaririe wa kungi.
+
+(Ni riathani) x2 rithingataine na riathani, (kweli) ni kohoro kanini haha na kangi kanini haria.
+
+2.	Uhoro uyu ni uria wi cama mwarega kuwitikia niki, uhoro uyu niguo uhuruko hari mundu wothe munogu, nawe utuire utangatangaga nginya ugathie kuragurirwo, ukahenio niurathumburwo ni andu anyu aria makuire tene.
+3.	Mundu mukuo angihota atai kuruma kana kurathima, tiwega kuraguria aria akuo ni tondu wa aria me muoyo, ndukanathie gutwuria uhoro kuri andu aria mangunguaga aria me roho uraguraga iyo umenye ni mihinanao.
+4.	Mugaga mwi kariko kamwe na maroho maria manakua, ati muiiguanaite muno na andu anyu aria mauire tene, mbirira-ini mugiraga ki mukiugaga ni kirirkano, Ithe witu ti wa aria akuo augire ni wa aria me muoyo.
+5.	Kiheyo giaku mutwarire muciari riria ari muoyo, riria ena uhoti wa kuga Mwathani arokurathima, niguo
+ 
+ndukanamutwarire thiri wake mbirira-ini, ukahenio ati niwariha thiri uria waatigirwo naguo.
+6.	Twahenirio nitwabatitthio maritwaa ma andu aria manakua, nigetha matugitagire mahinda maria twi muoyo, anabii hamwe na atumwo maritwa maria maheagwo acio mari andu athingu muno na matiekaga uria mwikaga.
+7.	Ririkana riathani ati ndukanacinamirire, ona akorwo iri guku thi, iguru kana rungu rwa iria, mumbi wa thi-ino we wiki wagiriire kuinamirirwo, kugocwo ona gwitigirwo ni andu aria othe mari muoyo.
+125.	MESSIAH WANDUTIRE BABELI
+1.	Muthi uria wandutire Babeli, wanyonirie muhaka wa uthingu, ukinyonia mutaratara waguo wa kurumirira riria ndi thi.
+
+Messiah wandutire Babeli, kindongoragie na roho waku, ndiraga ngiririra gutoria, ngenda tukonanira Zayuni.
+
+2.	Anabii a tene moragirwo, makiumburaga ni agenda thi-ino, monaga ciiraniro na mairia magacikunguyagira igiuka.
+3.	Amwe moragirwo na mahiha, na gwaturangwo na micumenno, macangacangaga ngurunga-ini, iria magiriire mamituure.
+4.	Ndiriragiria kuona Danieli, na ngeriria gukona Mussa, makiria muno ndiriragiria gutunga Yashuah uria wanguiriire.
+5.	Rugendo ruru githi rwi thina, njira ni ngunderu na iri miigua, indi ingigakinya hotanite ngauga niwagiriire kugocwo.
+ 
+126.	MUNDUAGA UU
+1.	Riria Messiah athiaga na arutwo ake Kaisari kwa Philipo mari njira-ini akimoria andu moigaga muru wa mundu nuu.
+
+Kuri moigaga niwe Johana, angi makoiga niwe Elijah, angi makoiga wi munabii umwe nake akimoria inyui munduaga uu Petero akiuga we niwe Messiah.
+
+2.	Ihinda ringi ariu a nyina mari na nyina magitumana etwo, Messiah akiuria ariu a maitu oro na maitu njira ii nuu nau.
+3.	Ningi akimera mundu o wothe, uria wikaga uria Baba endaga ucio niwe maitu ona niwe muru wa maitu acio nio arata akwa.
+4.	Ti aria othe mamwitaga Mwathani Mwathani makagaya uthamaki no ni aria othe mamwendete, makamunya na makamwathikira.
+5.	Matuku maya andu ni aingi, tunua-ini twao maguaga ni ahonoku no ciiko ciao cionanagia, mamutiyaga Messiah na miromo.
+127.	ABBA ELOHIM WA ARIA ME MUOYO
+1.	Abba Elohim wa aria me muoyo, mwihoko wakwa na kigunye nowe, nuu ungiiiganira hema-ini iyo yaku, tiga mundu urungaritie mithiire.
+
+Ndigatiga kuga Baba uri mwega, no ndiinaga uhoro wa utugi waku, ndigatiga kuga Baba uri mwega ninyonete irera kuma Zayuni.
+
+2.	Rurimi ni kiiga kiria waheire, ngukenagie na magongona maruo, no reke ndithuthuragie itanaria ndiruohage na thukani ta meri.
+ 
+3.	Maitho ni tawa wa mwiri wa mundu, mamwonagira niguo ndakahingwo, uhoro uyu waku naguo ni tawa, wa kumurikira uria witikitie.
+4.	Ngoro ino yakwa minyite migwate, yathikire watho uria wathanite, ndimigitagira gwi ciiga ciothe, irungiriirie ndikanaconoke.
+5.	Ngugitura nganaga utugi waku, ni amu ni mwega ona gukira muoyo, ukaga ukengete rucini uhana muhikania akiuma thingira wake.
+6.	Uhoro wakwa ndiituiriio ni mundu, kuigua onanii ndingihota gwituiria, Baba gitue cira wa muoyo wakwa, na undeithie hoyagire thu ciakwa.
+7.	Ona gwatuika shaitani ari thutha, halleluyha ninjui no ngutoria, ciugo ciaku iri karakara yakwa, ikunjamira wega no ta uki.
+128.	NGUKENA NGIKUGATHIRIRIA MUNYUMBI
+1.	Ngukena ngikugathiriria munyumbi, niwe waheire mugambo uyu ndi naguo, ukihumba nguo iria ya ugoci, nguinagire nyimbo cia gukugathiriria.
+
+Nguoya indi ciothe iria cia rwimbo, ngwinire ngugoce ngigukumagia ndamenya mbara iria wanahotanira, amukira ngatho muthamaki munene.
+
+2.	Jehoshabatu ahotaniirwo na nyimbo, aiini a nyimbo matongoria mbara-ini magemetio na ugemu uria wa uthingu, Baba wamahotaniire makiugaga.
+3.	Rwimbo rwaino niruhoreragia ngoro, Saulu niahoreragio ni Daudi, riria roho muru wamunyariraga Daudi ainagira Saulu akahorera.
+4.	Ninjui nama Ithe witu ndukenagio, ni nyimbo cia mwituiro muru wa ngoro, niwaugire wehererio kirurumi kia nyimbo cia andu aria matoi uhoro wama.
+ 
+5.	Ndukanareke heyane riri waku kwi mundu kana ngai cia mihianano, ke ndure nyonanagia uhotani waku, nguinagire na ndagwita ukanjitika.
+129.	HINGO IKIRIE GUTHIRA
+1.	Hingo ikirie guthira ya Messiah wa guthaithana, andu merire mehia, onario ihinda rikinye ta uria kwarathitwo, ria kieha na maithori.
+
+No ihinda niriroka aremi maherithio, maitiririo matuhuhu, marega kugaruruka merire mehhia mao, ituiro riao no gikuu.
+
+2.	Munabii niaugire heyanai uhoro uyu tari rwimbo mukuina, muhunjie itiri-ini ciothe andu merire mehie, Babulooni ni kuninwo.
+3.	Ithe witu aroria kana mundu noagwe thi nandacoke gukira, kana mundu ahitie njira na ndacoke na thutha, tondu mutimucaragia.
+4.	Guthima na mahiga maria mataiganaine, ratiri-ini cia maheni, inyui ugagai ii murio.
+5.	Ota uria mbarathi iguthukaga igatonya haria mbara icaciire, uguo noguo andu marahiuha, kuingira uru-ini, o makiheyagwo uhoro.
+6.	Araika marikuwa mbakuri cihurite marakara ma Baba, ni mariciioneria thi kuihure matuhuhu, andu aingi nimakerira
+130.	NIKUONA ONIRE MUHIANANO
+1.	Muthamaki Nebuchadinezzaru, niarotire iroto ari uriri, nake agitangika muno na ngoro, o kinya akiaga kurwo ni toro.
+ 
+Nikuona onire, muhianano, wari munene no ugacangarara, wirugamitie na makinya maguo, naguo wari wa ituanda ukioneka.
+
+2.	Mutwe wari wa thahabu iria njega, githuri na oko ciari cia betha, nayo nda na ciero ciari cia gicango, namo maguru riumba na kigera.
+3.	Muthamaki agita ago na araguri, akimera mamwire uria arotete, ningi macoke mamutaurire na gutire ona umwe wahotire.
+4.	Danieli ndungata ya Ithe witu me hamwe na aria a thiritu yake, magithaitha Elohim amaguoririe niwe watauriire muthamaki.
+5.	Danieli akimwira we muthamaki, niwe Elohim ahete uhoti wothe, wa gwathanaga guku thi-ino guothe, niwe ugerekanitio na mutwe ucio.
+6.	Uhoro ucio thoma Danieli igiri, wiigue uria muthamaki athinikire, nginya agita mundu amutaurire, kiroto kiu na utauri wakio.
+131.	UYU MWARI WA ZAYUNI
+1.	Uyu mwari wa zayuni mwiritu uria mwibariri, atuire acangacangaga thi agikayagira Ithe witu.
+
+(Ndukandige) x2 ndukanyingate nyume hari we (Ndukandunye) x2 Baba ndukandunye roho waku
+
+2.	Mwari uyu ehumbite riua agakinya mweri na maguru, thumbi ya njata ikumi na igiri niyo ekirite mutwe wake.
+3.	Ndari ona handu ha gutura ii, tondu thi-ino ndiamwagiriire, athiaga akianagirira maundu maria ma uthingu.
+4.	Mwari wa Zayuni atua kwaria, aguoragia hitho cia shaitani, andu makoiga ni mukigu ii mekwenda mwari wa Babeli.
+ 
+5.	Nduriri cia thi ikarathimwo ii, niundu wa mbeu ya mwari uyu, arumirwo agiciara kahii gagitwarwo iguru kwa Baba.
+6.	Damathia niirakariire ciana cia mwari wa Zayuni, aria meyamuriire Baba, riri nirio ihinda ria uira.
+7.	Mwiritu uyu ahananitio ii, na kanitha uria wa Mwathani, andu aria macaragia muoyo, magerete njira ngunderu.
+122. MARUA ME BAHASHA
+1.	Ruciaro ruru kai muri na haro mukenagira urathi wa maheni na wa Danieli mutiurumbuyagia, mukenagira muroti wa maheni, mumwiraga ati turotere kiroto gia thayu.
+
+Mwathani tuguoririe hitho-ini, Mwatahni tuigue mugambo waku marua me bahasha matire mutumuri na riria matumurwo mationaga muthomi o uria werwo athome augaga ndoi ruthiomi ruru.
+
+2.	Roho niaroiga umai kuo andu akwa, uria ukuigua onake nioige uka uria unyotie anyue mai ma muoyo, anabii anyu othe nimethahitie, hatiri onna umwe uguoragia urathii wa Johana.
+3.	Maroho maria monirwo ni Johana makiuma tunua mathie kuri athamaki nimarikitie kuruta wira wamo, na watho mweru wa gwathana thi yothe, athamaki a thi othe maroiga thayu na urumwe.
+4.	Murenda mundu amurotere kiroto, mutaurirwo mwirwo ni mugutonga na inyui hindi iyo mugakiuga Amen, mugakenera mutauri wa iroto mumwirage ati niwe nyoni itu ya munyaka.
+5.	Rorai mwone mawara ma shaitani, akegarura ta muraika wa utheri, agaita mbeca agure mioyo itu, akenagira thakame ya andu athingu, shaitani nioi gitiri mundu uthuire gutonga.
+ 
+6.	Mawara make ona mawatho make, kanitha wake andu othe maigananio, uria muthini aigananio na gitonga na bengi ciothe cigutuika bengi imwe, na ritwa riayo urumwe wa guteithia kirindi.
+7.	Ndumiriri ino muikare mwina uugi, ni gukuhando muhianano wa mbeca, wawiinamirira ugakomberwo iria ukwenda na shaurity yake, marenda muoyo waku, wona warega ndukahota kugura na kwendia.
+133.	TUONA MATHINA TUMIRIRIE
+1.	Tuthaithanaga tukona muoyo, na tukahoya kuihorio roho, na thogora wacio ni uhonokio, nginya tugatukia muonokia.
+
+Tuona mathina tumiririe, rira twagerio tukahotana tuihurwo ni wendani na utugi, tuhoyage tuugithaithanaga.
+
+2.	Uhonokio witu niuragerio, Paulu nierire Timotheo, nigukagia andu arumani, eyendi matangiteithurika.
+3.	Maya ni mahinda ma muthia waguthwo ndukae kwirihiria, warumwo ndukae kurumana, wiyurwo ni wega wa Messiah.
+4.	Riria Petero oririe Messiah, ngurekanira maita maigana, nake Messiah akiimwira kaba maita, mirongo mugwanja maita mugwanja.
+5.	Mwathani oigire uria muhonokie, urumirire makinya make, na gwathikira watho wa roho gucaria thayu na uuthingate.
+6.	Turikanage kuhoya muno, tutigatwaro magerioo-ini, na kuhonokio tuhonokagio mauru-ini ma oro muthenya.
+134.	KIGOCO NGUGOCA
+1.	Kigoco ngugoca niundu waku, muthamaki wa tene na tene wihumbite itonyo ria uthingu, utheragie ciana cia kirindi.
+ 
+Ngukugoca ngenete, ngoro yakwa iihurite thayu x2
+
+2.	Murugwo niagereire gikuu-ini akiumira nduma-ini ya gikuu agitutua ciana cia utheri niguo tukahanana na araika.
+3.	Wamutwire murugamiriri wa andu aria othe macaragia muoyo, thi-ini wake githima kia muoyo gia kunyuo ni nduriri ciothe.
+4.	Araika nimagwathhikagira, wamatha maturehere uteithio, wiikagia ritho riaku guku thi ukamera maikurukie uteithio.
+5.	Ngukugoca ngucokerie ngatho, ni uhotani na wendani waku, aria anogu niumahurukitie, ni kumera moe icoki rikau.
+135.	NG’ARAGU
+1.	Ng’aragu ino ng’aragu ni iria yarathitwo, ng’aragu ti ya kwaga irio na ti kwaga mai, ng’aragu ni ya kwaga kuigua ciugo cia Baba andu aingi mahotie ni kwaga ciugo cia Baba.
+
+We nawe laudikia wandikirwo werwo, hari we nduriri itirona kindu gia kuria, gitumi nduri muhiu ningi nduri muhoro onawe ungiaga mucamo no ugateyo
+
+2.	Thi yothe andu marathii magitugugaga, wamera manyue mai me muoyo matirenda, kari ki giitumaga murute mbeca nyingi kugura indo itanginyotora ngoro cianyu.
+3.	Tarora airitu athaka na anake njamba, ng’aragu njira-ini mararingika ni nyota, wamera mahonoke manyue mai me muoyo, mohetwo ni nguthi cia mwiri na uthaka wayo.
+4.	Urathi wa Isaiah niukinyiriire andu aingi, merirwo nimakona na matikamenya undu na kuigua nimakaigua no matingikuoka, gitumi matikagunike mahonoke.
+ 
+5.	Ahinjia nimararaniria uhoro wa muoyo, nao andu momitie ngoro ciao ta mahiga moigaga nimaboekaga gwathomwo baibu, makoiga riu mendaga kuringirwo ciama.
+136.	RIRI NIRIO RIA MUTHIA
+1.	Riri niriiio ria muthia, ihinda rina ugwati, Paulu oigire ni ihinda ria andu eendi na endi mbia.
+
+Muru na mwari wa Baba menyerera ngoro yaku niguo ndukahingie urathi urwo ni thhi ona muoyo.
+
+2.	T hi-ino ona iguru riene ciigirwo mwaki munene, withare utige waganu Messiah niakwendete.
+3.	Aria maturaga thi-ino matuku-ini maria ma Nuhu, mari matuku ma ugwati na matigana kumenya.
+4.	Kuu	sodumu	na	gomora	gwatigaire	andu	atatu, niugatuika matigari menyerera ngoro yaku.
+5.	Niugatuika matigari andu makihitha ngurunga, makira irima imagwire, menyerera ngoro yaku.
+6.	Niugathana	na	Messiah	ihinda	ria	miaka	ngiri, niukariithagia nduriri menyerera ngoro yaku.
+137.	NGUOYA KINANDA
+1.	Ndiraina ngikenera mawiko maku Messiah, uthingu na uhonookio waku nicio ndirainira watuire undutaga Baba kuma ndi munini, nikio ndiramenyithia andu othe unene ni waku.
+
+Nguoya kinanda, njoe ndarama, ngukunya ngita yakwa wega ngogoce na rwimbo x2.
+
+2.	Hari kirindi ndatuikire karugano Baba ati ndiheanaga undu ungi tiga matua maku, ingiaga gukuoca Baba nuu ingigoca na niwe wanjiguiriire tha niguo nyone muoyo.
+ 
+3.	Riria ngukugoca na rwimbo njiguaga wega ona ndakura ndaumia mbui ndigatiga kuina, miromo yakwa ikunguyagia muno ngikugoca, rurimi rwakwa rukaumburaga unene ni waku.
+4.	Irahiro riakwa ria hinya ndimeraga nowe, ndimaumburagira niuroka utuithanie cira, niwanjikirire uhoro uyu karakara yakwa, kanua gakwa kariumburaga uria wathanite.
+5.	Matuku makwa ma ukuru-ini ndukanae kunde, nginya ngaumburire ruciaro ruru hitho yaku, hinya wakwa riria ukanyiha ndukanduganirie, ukanjeruhiria mugambo ta wa mundu mwithi.
+138.	ELOHIM NIWE WAKAGA
+1.	Elohim niwe wakaga Jerusalem iria njeru, Aisiraeli aria aingate niwe umacokagiriria x2.
+
+Aria othe mendete Messiah nimariheyagwo hinya mariumbukaga ta nderi mathiage na matinoge.
+
+2.	Thi-ino yothe ni ya Ithe witu ona indo ciothe iria iri kuo, ona maburururi mothe gwata aria maturaga kuo.
+3.	Andu	aria	ahoreri	ngoro,	Elohim	niamaroraga akamahonia nguraro ciao maikarage mari na hinya.
+4.	Ariu na ari a Ithe witu mutikahorie mwaki wa roho, ni inyui mwako wa Elohim nimutuikite ene itura.
+5.	Gwoko kwa urio kwa Elohim, nigutugiriru muno, guoko kwa urio kwa Elohim gwikaga maundu manene.
+139.	MUGAGA NIMUMUI
+1.	Mugaga nimuui mumui atai tondu mwamuingatithia tari kahii mukiugaga acindwo acindwo shaitani mugatuhatuha mukiguthukaga
+ 
+Shaitani atuire ari muraika, ari mukeruti wa riki ria thina, oi maundu ma iguru na ma thi-ino, we niwe nigetha umuingatithie.
+
+2.	Ahotire kugeria mundu wa mbere na wara uria ari naguo akimuhota, mundu wombitwo nama e mukinyaniru, agituma gikuu kihingurirwo.
+3.	Uyu ni thu ya mundu nginya araika, aninithirie thi hindi ya Nuhu, agicinithhia sodomu na gomora na riu erekeire kuninithia thi yothe.
+4.	Munabii wa Judah atumwo ni Ithe witu itura ria Nineve atuare ndumiriri shaitani agitonya muthuri mukuru akimuoheria njira-ini na akimuhitithia.
+5.	Wamwira acindwe akehanda makiiria, wora na maguru agakugwima ta muruthi, wathie kanitha-ini agakuoera baibu, ti uriru akihanania na muraika wa utheri.
+6.	Ageririe Messiah riria weru-ini, ehingite kuria thiku mirongo ina, shaitani akimwira ati nikwandikitwo, Messiah akimuhota na ni kwandikitwo.
+7.	Kugiana gwitu ti mwiri na thakame, no nituhoe ugi tumenye mandiko na tohoe hinya wa roho mutheru Messiah e thi-ini witu atuhotanire.
+140.	HINDI IRIA CORO UKAHUHWO
+1.	Hindi iria coro ukahuhwo, ona iguru kwanirirwo, muhonokia e hakuhi na ena araika aria atheru.
+
+Ningamutunga riera-ini, nyumbukage ota nderi, ndeng’erage na ndinoge, tukimutunga riera-ini.
+
+2.	Uthamakini	wa	Messiah,	gutigakorwo	kiriro, gutigakorwo na kieha, ithuothe no halleluyah.
+3.	Irumi iria twanarumwo, na gucambio twanacambio, ona kwiigirirwo igenyo ciothe ikinye muthia.
+4.	Nao aria mamuregire, makarira magirike, mona agiuka riera-ini, tondu nimamuregire
+ 
+5.	Mona uria mamuthecangire, makimwambithia muti-ini, makarira magirike mona ena riri wa Ithe.
+6.	Uthamaki wa miaka ngiri, gugakorwo na gikeno, tukaina o halleluyah hosanna muru wa Daudi.
+141.	KIHUMO GIAKWA
+1.	Kihumo giakwa na kuria ndaumire ni hinya waku n atha ciaku Baba, wagathikanirie ciiga ciakwa, ukihe mihumu ngigia na muoyo.
+
+Niwega Baba ni ugitiri waku, ni wega ringi niundu wa kuhe muoyo, ona riu no ndirauga ni wega, ni kuhithuriria njira ya muoyo.
+
+2.	Ngiciarwo ndakunjanitie tukundi kuonania uturo wa thi ni muritu, ngiciarwo ndi njaga itari na kindu kuonania ndikagaya indo cia thi-ino.
+3.	Twana tunini tutiui mutino ithako riatwo nario no ugwati, na kindu giothe tuikagia kanua-ini kuo guothe niwe wahonokirie.
+4.	Ni twana tuingi tutatuire muoyo, amwe makuite mari o andu agima, na twaciaritwo nao muthenya umwe na ithui turi muoyo ni kwenda gwaku.
+5.	Riria ndeiraga ndi mwana mugi, waiguire tha ukinyonia urimu wakwa, riri wa mwanake kana muiritu, ni uthaka wa tuhu akorwo ndakui.
+6.	Ngucuthiriria thi ngaringwo ni tha ciana ciitu Baba niciguthira mahe ngoro ya kwenda kiugo giaku, we nowe ungihota kumahonokia.
+142.	NINGUHOYA
+1.	Nindoka hari we Ithe witu ota uria Baba unyoneyie, ati mwana athiyaga he ithe akaninirwo thina wothe.
+ 
+Ninguhoya, waugire ndahoya niukuhe, ningumatha waugire ndamatha ninguona, nguringaringa murango Baba hingurira.
+
+2.	Wanjirire wina indo ciothe, o kiria ndenda no gugwitia, thahabu na betha ni ciaku, uheyaga mundu uria ukwenda.
+3.	O mbere uhe indo cia mbara cia kugitira ngoro yakwa, tondu thu ni nyingi njira-ini, iria irenda kundunya muoyo.
+4.	Undu ungi Baba ngukuhoya, ndeithia guthabia nguo yakwa, ni getha woka na uthamaki Baba tugaturania nawe.
+5.	Niwe utamburukagia guoko, ukahe atumia a ndigwa irio, watamburukiia gwoko ringi, ciana cia ngoriai ikahuna.
+6.	Na ningwenda kiheo kingi wnedani uria utari wa uhinga, utugi wa kuheyana indo, hotage kuhe aria magite.
+143.	NDUNGIATHIKIRA ATHANI ERI
+1.	Ningenda kwaragirio kaingi ni mugambo waku Ithe witu, gitumi migambo ni miingi ya aria mehananagia nawe.
+
+Ndungiathikira athani eri, wa Messiah na uyu wa mbeca, no muhaka unyarare umwe ni getha wathikire ucio ungi.
+
+2.	Tondu ugaga wi muriithi, na wauga ni roho wakwira, utungatire unene wa thi ati utiganirie tugondu.
+3.	Riua rirathaga rucini nayo nduma igathira yothe, tigai kuhenio ni mundu ati kwina utheri nduma-ini.
+4.	Mundu uria uheyagwo mucara ni muriiithi ti mwene ng’ondu, tondu onaga hiti akora hiti ikanyarira tugondu.
+5.	Riri ti ihinda ria kugaya mbeca na utonga wa indo cia thi, taririkanai Jehazi, eka uguo aninirwo ni mangu.
+6.	Hatiri mundu ungiakia tawa acoke aukunike na irebe, no awiigaga handu hega niguo umurikire andu othe.
+ 
+144.	RIRIKANAI
+1.	Ririkanai maundu maria ekirwi tene mumeneye Ithe witu ndari itheru na mwihia, maundu maria endaga gwika no ageka, kirira giake gigaikara kirumite.
+
+Ithe	witu	ndahiuhaga	na	ndaceragirwo,	na ndagariukaga ugwo amwe meciragai.
+
+2.	Andu aingi riu matuikire akunyururania moragia kai muhonokia uyu agaguka ri, moragia ciuria mahingahingite maitho kaki ciiraniro ciake cigagikinyari.
+3.	Marumagirira maundu ma ura thini, uhoro wama ucambagio ni undu wao, ngoro ciao niciamenyerire kwiririria, nimerwo ituirwo riao ritigondereire.
+4.	Andu acio moigaga kuma hindi iria ya tene, maundu mothe matuire o ta uria matarii, mageragia kwiriganiria makimenyaga ni kwari angi hindi ya Nuhu na nomaninirwo.
+5.	Inyui muriganiirwo ni ciugo ici cia bata hari Ithe witu muthii umwe no ta miaka ngiri, onayo miaka ngiri no ta muthenya umwe, wa kwirira nierire athare muoyo wake.
+145.	YASHUAH NIWE MUTEITHIA WITU
+1.	Yashuah niwe muteithia witu, riria ngoro ikuhoteka, niakoragwo ho agituteithia, twamukaira mahoya-ini.
+
+Igua mahoya maitu Yashuah Messiah, tega gutu nitwaguthaitha tondu wa wihokeku waku wothe, tuthikiririe mahoya-ini.
+
+2.	Ni ngatho twigucokagiria, turi na ngoro nungiriru, tukimenyaga matua maku, ni mama na ni ma kihoto.
+3.	Tuteithie kuhoya na roho, na tuhoyage turi na ma, tondu niguo Ithe witu endaga, tondu niwe ma na niwe Roho.
+ 
+4.	Turigiririe mitego-ini iria itegetwo ni uria muru, tutikahotwo magerio-ini, nowe mwihoko rugendo-ini.
+5.	Wega na thayu ciaku Yashuah na irathimo cia kiroho ituingihire andu aria amure, tukugocithagie Yashuah Messiah.
+6.	Tuthikiririe mahoya-ini, igua migambo tugiguthaitha utuohere mahitia maitu, mahinda mothe twaguthaitha.
+146.	RIRIA NDAIKARITE NDUMITIE KANUA
+1.	Riria ndaikarite ndumitie kanua nayo ngoro yakwa ikorwo ni hinya, guoko gwaku nikwandituhagire, hindi iyo ngikiuga ningukwariria.
+
+Ningukumenyithi kuhitia gwakwa, mehia makwa Baba ningumoimbura ndatumura kanua riu ngaririe ciugo itari nyingi ngwenda kuoherwo.
+
+2.	Ni mahinda maingi njagaga hinya, wa gwika maundu maria wendaga, ni njihagia kaingi no ni kurigwo, njikaga maundu itari na umenyo.
+3.	Ni nyendaga gwika ta uria wendaga naguo mwiri uyu no uhingicaga, maitho makwa maihuraga maithori ngiririra mehia ngerira muno.
+4.	Barathi na nyumbu itingihorera tiga ni mikanda ciohagwo tunua, ngwenda roho waku andiragirire anyonagie njira ciaku cia hitho.
+5.	Rimwe ninemagwo kuga mabata, indi roho nowe ukumenyithagia, thi-ini wa ngwataniro ya Messiah he maundu maingi ngwenda undute.
+
+147.	IBURAHIM NIETIRWO
+1.	Iburahim etirwo athie Mesopotamia bururi wa Akarindei, aturaga murimo uria wa rui rwa Barati kuria Ithe tere
+ 
+akiraga, akiumirirwo ni Ithe witu uria utuga muoyo nii ni nii Elohim Mwene Hinya uria kihoti tura utekuma hari nii
+2.	Iburahim agitiga ngai cia maithe make murimo ucio wa Barati agiakira Elohim kigongona githeru akimuthathayagiria ho, akimugweta na ritwa riake riria ritheru niguo hagie ngurani ya ngai cia maithe make na Abba wa Israeli.
+3.	Elohim akimuthura niguo atuike Ithe wa nduriri ciothe cietikitie arute ciana ciake ona aria magoka thutha kurumirira Ithe witu, niguo nduriri ciothe itigane na ngai ciacio iria cia mihianano ya gucongo na gutwekio ndaimono na ngoma ciothe
+4.	Taiguai mumenye nduriri itiatiganire na ngai iria ciahoyaga, Athamaki wa keri ikumi na mugunjwa thoma muhari mirongo itatu, ruriri o ruriri rukioya ngai iria ruoi ona ritwa ria mamitaga magitua no rio ria Abba wa Israeli.
+5.	Acio nio meheririe ritwa ria Mwene hinya riria ritehru baibu-ini tondu wa uria mamenete ruriri rwa Ayahudi ona uria mathathayagia makigarura riatahni riake riria ria mbere niguo rimerage matikagie na ngai ng’eni tiga o iria cia maithe mao.
+6.	Uhoro wa kugegania ni ati no meheririe ona ritwa ria muhonokia, Yashuah Messiah nirio ritwa riari na uhonokio wa gukura andu a nduriri, makirieheria na makiandika ria jesu kristo ritwa ria Angiriki riria metaga athamaki akoragwo nuthu mundu.
+7.	Athinjiri athamaki no mehumbaga kaju yakoragwo ii ndaya muno mutwe wayo wari ngufia yathondeketwo ta kanua karia ga thamaki, ngai ino ikihunjanirio kuri nduriri ciothe nario ritwa riria muraika areheire Mariamu rikieherio mandiko-ini.
+8.	Thurai hari inyui, inyui mwendaga gutura muoyo muritungatagira uu kana ni Mwene Hinya uria wakiirwo kigongona ni ithe witu Iburahim kana mukwenda guturia
+ 
+ngai cia maithe manyu, indi hakwa mwene niundu wa kwiririria muoyo nithurite Elohim.
+
+148.	MESSIAH NO NGWIHAGIA
+1.	Messiah no ngwihagia, nii mwene no nyonaga, ngaigua ihooru ndamenya, wendo waku uria utarii
+
+Utuku na muthenya, njaayaga o ngiyuuragia, niri ukanyamarura, wihia wakwa uthire, thengeria riu thengeria, thengeria njira ya uremi, ni nogetio ni kwihagia, wihia wa muciarire.
+2.	Ndaciaritwo ndi mwihia, maitu anjiariire wihia-ini, ngikuura o ngikwihagia, no riu nindaigania
+3.	Meciria-ini ti itheru, ningenagira maathani, indi ciiga-ini ciakwa, ngekora no ngihagia.
+4.	Ngeragia gukinyukia, ngaigua ndungu iri maguru, wagi hinya na uhinyaru, no icoki rindoragia.
+5.	Waatho wanjira nyendane, ngaamukiria na gikeno, no ngekora ngiorotana, na kiara gia rumena.
+6.	Kuona niwanjiarire, na maai ona roho, mundu uria wa kiimerera, muurage ngugocage.
+
+149.	NGUINA RWIMBO
+
+1.	Nguina ruimbo ngoce Mwene Hinya wothe, njarie uhoro wa mawiko make, we wombire iguru na akiumba guku thi, ona indo ciothe iria ituuraga kuo.
+Riiri gitio na ugooci, hinya na gwikirirwo ni ciake, mawira ma Ithewitu maria arutaga, ni manene na ma kugegania
+2.	Niwe utumaga huho itindie arekio ake, na mwaki uria uhengururukaga, onaguo agatuma utuike atungati ake, utheri akawihumba ta nguo.
+ 
+3.	Aitagiriria irima maai moimite, ciumbe-ini ciake iria cia iguru, ni onaga maciaro ma wira wake, agakihuunia andu ona nyamu.
+4.	Miti ya Ithewitu onayo ni ihuunaga, mitarakwa iria ya Lebanoni, ni thiinii wayo nyoni ciaraga itara, ikainagira kuu honge-ini.
+5.	Niwe utherukagia ithima cianda-ini, igaikurukirira irima-ini, nicio inyuagwo ni ndaara githaka, niho njagi ciinyotoragira.
+6.	Ni maingi atia mawira maria arutiite, mothe ni ma uugi munene ma, riiri wake ugutuura tene na tene, mawira make amakenagire.
+150.	RIRI NI IHOYA
+1.	Riri ni ihoya riakwa messiah ndakuhoya toria ndungata ciaku cia tene ciahoaga Baba wakwa ukamaigua onanie niukunjigua tondu uiyuirwo ni tha ningi uri wendo muingi.
+Baba nindiririie muoyo uria utagathira na thumbu ya uthamaki waku ukahumba mutwe menyeria njira ciaku niguo njike uria ukwenda ndongoria rugendo-ini nginya ngakinya zayuni.
+2.	Wona toaingiringika kana njurwo ni hinya wa guthii rugendo ruru Awa wakwa ukahe mai na irio nii ngagia hinya ngahota guthii rugendo mandiko maku matheru nimo irio na nimo maai.
+3.	Rugendo kwina nyamu njuru ningi ndiani no nii ndingitigira tondu ningwihokete ninjui ndungihotwo ni nyamu ona kana thu ngumiriria ta kana karia kanyiitwo ni ithe.
+4.	Thuu ciakwa cianjukirira Abba ukanduirira tondu ndiri na hinya Baba ugacihoreria ndukareke meciria makwa moru ma mwiri mahiuhe kwirihiria tondu ndahota kwihia.
+ 
+5.	Baba nii ninjui ndwendaga andu magathira wendaga andu merire mehia mao moherwo nii nindiririte mehia makwa njohera nyandika ibuku-ini riaku nduike mugai wa muoyo.
+6.	Ndiithia nyeki-ini nduru, ngurumo-ini ciina mai, ngitira mititu-ini ndikaanangwo ni nyamu gitumi ndririirie muoyo uria utagathira, na nduonagwo ni iguuta, Baba ningwirutaniria.
+
+151.	NINGENAGA NI MAWIKO WAKU
+
+1.	Ningenaga niundu wa mawiko maku, nii ninyonete magegania maku, niwe wombire thii-ino no ukiumba mundu irima na mikuru na njui ciothe.
+
+Gutiri ungihota gucindana nawe, nie nihotagwo ni mawiko waku, waheire mundu ugi kwi nyamu ciothe, wendaga erire mehia ukamuhe muoyo.
+
+2.	Mbarathi niwamiheire hinya muingi, itebebagia mundu riria igutiha, iribaribaga murera wa ngingo, igathie gutunga ita na hinya wao.
+3.	Nyamu iria itagwo king’ang’a mai-ini, nguo ya ngaracu niwe wamiheire, magego mathiururukiirie kanua-ini, nduungimithakia ta thamaki mai-ini.
+4.	Uugi waku ukiumba nyoni cia riera-ini, nderi yumbukaga irorete guthini, maitho mayo mamionagira o kuraya, ikenaga bururi kuraganiwo.
+5.	Ithagu ria nyaga ritafatafaga ihenya riayo rikanyarara mbarathi, indi ukimaima ugi ona buguiro iigaga itumbi riayo okuria gwithu.
+6.	Njuki na thuraku tunyamu tunini, tutiui muthagari kana mucinga, imutebebagia ikaingira nguo-ini na ndangihota gucikiria rithathi.
+ 
+152.	UTHIU WA YAHSHUAH
+1.	Kugerera mugambo hoe ithewitu, muhingia wa irikaniro cia atheru, aturie ritwa riakwa ibuku ria muoyo, ndikanahane njagatha ya mburi.
+
+Uthiu wa Yashua ndinama nongawona, ndagwatiria uira na ndiihugure, ngayagira uria wahonokirie Loti, bururi uyu wa ruo ta thi ikamerio.
+2.	Waumiriire iburahimu ukimuira, oya sarai umagare tuthii, ndukehugure nginya ukaigua mugambo, ugikwira wambe hema uhuuruke.
+3.	Iburahimu ona onetio gituuro, meciriaini ndaigana gukindiria, aturaga hemaini iyo ta mugendi, atanyaga o Jerusalemu njeru.
+4.	Erire Loti athie akere athoni ake, sodomu ino mwaki ukura ta mbura, withare woe mukaguo ona ciana, muka ehugura atuikire ihiga.
+5.	Ngwatia ithaga riria wagwatirie Loti, makigia na uma wa kuhonoka, wamunyita guoko kimuhiuhahiuhia, nginya agikinya handu hatugiru.
+6.	Andu aitu na arata giukei tugende, namwarega tigwoi nii nonguthii, ndiri na thiri na ikeno ciathi, ni iruga njitiirwo na nitaikinyu.
+7.	Amessiah endwa giukei tugende, na mwarega tigwoi nii nonguthie, ndiri na thiri na ikeno ciathi, ni iruga njitiirwo na nitaikinyu.
+
+153.	ELOHIM NDEITHIA
+1.	Elohim ndeithia mahindaini maya, niguo ngie na ihinda ria gwitheria, nimo maria merirwo ni Yahshua, magakorwo na thiina munene.
+Messiah ndeithia niguo ngurane, thaa ninginyu ngurumuke toro, niguo ngie na ihinda ria gwitia hinya, nigetha ndoranie rugendoini.
+ 
+2.	Wee uturaga uri mwihokeku, tondu niuhingagia ciiraniro, woigire niugaka kanitha waku, utangienyenyio ni mahinya ma-thi.
+3.	Danieli akionio mahindai-ni maya, andu aingi nimagetheria, aria angi nao no kwagana, Messiah he ugi niguo nditherie.
+4.	Mahinda maya ma ugwati, nimo mutumwo Paulo ougire, andu magatiga uhoro uria wa ma, marumbuyagie maundu ma tuhu.
+5.	Njigwira tha Elohim, onii ngombo itari hinya, ririkana ihoya ria Messia, (niguo) utuigwire tha utuhonokie.
+
+
+154.	MESSIAH TEGA MATU MAKU
+
+1.	Messiah tega matu maku uigue ihoya riakwa, na ndukahithe uthio waku nowe mwigitio wakwa, ni kuurura njururite thi-ino ngicangacanga, ndiretha handu ingihitha mugambo wa thu ciakwa
+
+Njuragia na ari korwo ndi mathagu ta ndutura, no kwiyumbukira ingieyumbukira ngahuruke, njegutire ruhuho ruru njuke tuikaranie, tondu caitani agetete migwi na miena yothe
+
+2.	Utuku matikomaga manjethere kirii, o haria ndahetukira ngoraga o manjoheirie, ndimutonye ni guoya munene na gitetemo, ona ngaiyurwo ni matebeba moru ma gikuu.
+3.	Kuri aria twitainwo nao hanite o mururiri, kana ta mundu uguthioma thiomi itaramenyeka, ni gutua ndatuire uhoro waku kinandu giakwa, ngicoka ngiikuwira muti wakwa wa kwambirwo.
+4.	Acio turiaga nao nimanjikiirie moko, tunua twao tuororoete gukira ngorono, ciiko ciao cinyorokete gukira maguta, no ngoro-ini ciao no mbara na njukaniriro.
+ 
+5.	Kigariurane na aria magariuranite na nii, ni amu guca njitikitie ati ningakwiyonera, na ngehoka niugakinyaniria matanya makwa, ndi bururi wa aria me muoyo ingiri kuhoteka.
+6.	ta uria thwariga yanagiria ithima cia maai, no guo nyanagia ngienda kuiganwo ni wega waku, hwaini rucini na miaraho nong’ung’uaga, ngienda maciaro ma Roho maikaranagie na nii.
+155.	NDIMUTOORIA
+1.	Ona magerio manyingihira, mbaara nayo ikaanenehera, thu ciakwa nacio ikanjukirira, ni ndiihokete riitwa ri hinya.
+
+Na ninjui nii ndimutooria, ndihokete riitwa ri hinya, riitwa itheru ria Messiah Yahshuah nirio riitwa riria rina uhoti.
+
+
+2.	Gutiri muti ona umwe wa mbaara, ukahaariririo iguru riakwa, ukaagirira wira-ini waguo, nindihokeete riitwa ri hinya.
+
+3.	Hinya wa riitwa riri ndimwire, ni uhootaga mahinya ma nduma, hindi iria nii ndarikaira, ninyonaga uhootani munene.
+
+
+4.	Riitwa riri nirihonanagia, riitwa riri rikahonokania, ona rigakuura andu ukombo-ini, ni riitwa riina hinya Munene
+156.	NITUKUINA RWIMBO
+1.	Nitukuina rwimbo tugathiririe ithe witu Yahweh uria utuire muoyo kuu, iguru na guku thi gutiri, ungi tungihe ugoshi, ngatho ni ciake.
+ 
+Niwe utuhete hinya tumugoshe, agatuhe migambo tumuinire, riu twina mihumu tumugoshe, uthamiki-ini wake ithui no tukaina.
+
+2.	Agoshirwo ni muthamaki Daudi, ena gikeno kinene ngoroini, ahundura ithaduku ria mathani, mikali atuirwo thata nikuigua uiru.
+3.	Mainire makenete maikio mwaki-ini, muthamaki akimaka ona mari ana, amenya ni muru wa baba wari ho akigathirira Yahweh wa Daniel.
+4.	Niagoshiro ni araika ngiri makundi, na athuri na nyamu inya iri muoyo, makauga wimutheru wimutheru ucio wikairire giti ena riri.
+5.	Johana onirio nduriri nyingi ma, mehumbite nguo njeru makenete, mena makindu moko makigosha, na rwimbo rua musa na rwa gaturume.
+157.	BABA WANJIRIRE NIURAKARITIO
+
+
+1.	Baba wanjirire niurakaritio, ni ruciaro ruru rwa ithiriro, ukijira ndithare njure ta Loti na thii ngiraga andu merire
+
+Arata akwa mutiume twithare tuthii tondu thi-ino niroka kunuhwo. Arata akwa mwaki uguitika thi-ino ta mbura, arata muhonokia arauga andu merire.
+2.	Thi-ino niiroka guthambio na mwaki, hamwe na aria maregire uhoro, nitutuirirwo cira wa kuninwo no nituhetwo ihida twirire
+3.	Uturo wat hi-ino ti wa gutura ikeno cia thi niigathira, betha na thahabu ona manyumba nicio igatuma tukorererwo
+4.	Ukai tucarie njira ya muoyo hihi twahota gukahonokio, wira wa mundu ukagerio na mwaki warega kuhia ni ukahotana
+ 
+5.	Utauria gwatarie hindi ya Nuhu, titheru ona umuthi noguo gugataria o mundu omundu ee mihang’ó-ini yake na ihinda rihikite o kwihika.
+158.	ARAHUKA MWARI WA ZAYUNI
+1.	Arahuka mwari wa zayuni, na rwimbo niaguikiirenwega, goocanritwanria muhonokia waku maria ekite nimakwaragirirwo.
+
+Ukira uine rwimbo rueru rwa uhotani, na uhonokio waku, wiharirie muthamaki waku (niaroka ena riri mwingi) x2
+
+2.	Wiharirie ta muhiki mwega, muhikania ee hakuhi guka, thagathaga ngoro yaku wega, nigetha ugathamaka nake
+3.	Muraika aranirira akauga, umai babuloni umai, nawe uiguite ndugacoke thutha, wihade Yahshuah ee mwena waku
+4.	Kirigiriro kia muturire mweru na mwega mucii wa zayuni, ngikumirie mwari wa zayuni, uhote hinya wa ndamathia.
+5.	Thutha wa kieha na kiriro kiingi zayuni nitugakenaga, wiyumiririe ona kwarituha rugendi rukirii guthira
+159.	UTHAMAKI WA IGURU
+1.	Uthamaki wa iguru uria twirigiriire, uria tugathamaka na Messiah Yahshuah, wihakuhi guka na Messiah Yahshuah, tuthamake nake miaka ngiri
+
+Ni gikeno kinene tugakenaga muno tugithamakagira aria mamuregire matuire na gikeno kia ihinda inyinyi nakio kieha kiao nigikinyu
+ 
+2.	Uthamaki- ini ucio niugakorwo na thayu uthingu ugatuika muihotoro wa Yahshuah, gutikagerwo ngero kana kuninanwo uthamaki-ini ucio wa thayu
+3.	Johana nionirio muraika agikuruka ena kihingurwo ona minyororo, akinyita shaitani akimuikia irima ritari gituri akirihinga
+4.	Muruthi ukariaga nyeki ota ndegwa, andu aria athingu magairwo matura, mathamakage hamwena Messiah Yahshuah, wiharirie murata ugathamaka.
+160.	MUTHAMAKI MUNENE WOMBIRE THI
+1.	Muthamaki Munene wombire thii na iguru na iria riria inene na indo cithe, twoka gugithathaiya ndukahithe uthiu waku, wamukire igongona ria ngatho
+
+Tuthengerie x2 mehia tuitikirike Turathime x2 wee mwene irathimo
+
+2.	Twihumbite utiiku na ukaru Munene, twihumbite utheru tari nguo Baba tutiri atheru twahoya gucairwo niuiguaga ihoya ria andu aganu
+3.	Nii muma andu muno, uihuritwo ni utugi, ndutwikite toria mehia maigana, riathani riaku nario niriiega n ani itheru nirio rimurikaga njira ciaku
+4.	Gucaya kwa migwate ya mwiri na kiriho aria matuirirwo gukua umohore, mundu angigukaira adikuriragira we niumuhonokagia wi hithoini
+5.	Riria tugutangika ngoro cihuire uritu, wee niwe utuhutagia tugakena, cionje ona itumumu wee nowe umaroraga, ukamahe giakuria na giakunywa
+6.	Njukagira utuku utuku gatagati ngagucokeria ngatho Mwene Hinya, thiritu yakwa nayo reke ituke ya andu atheru ariamakenagira watho waku.
+ 
+161.	RUGANO RURIA RWANDIKAGWO
+1.	Rugano ruria rwandikagwo mundu akua rukoragwo rugemetio na maheni, mieri kenda itanaciarwo tanjirai uria ndakumbakumbagirwo hitho- ini
+
+Ngeragira makinya- ini maria mothe muthamaki akururiite, magerio- ini mathina-ini, muthamaki akagemia rugano rwakwa, guoko gwake gukandeithia, nyumiraga ritwa riake rikagocwo
+
+2.	Rugano ruru rwa muturire wakwa, rwandikitwo guoko-ini kwa muthamaki, itanaciarwo muthamaki nianjui, muthenya uria ndaciarirwo akiwandika
+3.	Muthenya uria ndetikirie uhoro wama, uguo noguo kwandikitwo rugano-ini, andu amwe makiona ta ndahitia njira na matiui muthamaki andikite atia
+4.	Muthenya uria ndabatithirio rui-ini, kuria iguru ritwa riakwa rigithomwo, araika makigoca muno makiuga, uyu niatuika mwana wa muthamaki
+5.	Riria magerio magutha ngoro yakwa, muthamaki anyitagirira ndikague, ikinya gwa ikinya agatuarana nanii, tondu nioi muico wa rugano rwakwa
+6.	Riria ndarega kugerera makinya-ini, muthamaki nianjoyagira ruthanju, ngaruithio na ngaherithio muno, augire aherithagia mwana uria endete
+7.	Magerio mokaga riria itehariirie, maithori ma ruo makaihura maitho ngatuguga nayo njira igakundera, ngaigua mugambo uranjira gera haha
+162.	MESSIAH WANJIRIRE NUMIRIRE NGINYO CIAKU
+1.	Messiah wanjirire numirire nginyo ciaku ndikuire muti wakwa wa kwambirwo
+
+Muti uyu ni murituu, nginyo ciaku cii ruo ndahoya uhe gutoria toria wee watoririe
+ 
+2.	Riria wari kirima-ini wagerio ukihotana nanii riria ngugerio he hinya Yahshuah ndorie
+3.	Warumwo na kunyururio nduigana kurwo ni hinya, ndaguthaitha ndukareke nanii njurwo ni hinya
+4.	Gethisemane ukihoya ugiturikaga ngoro muraika agikuhe hinya, ona niiri he hinya
+163.	TIGA NI ABBA
+1.	Tiga ni Abba ithe witu utuire utugitirite thuu ciitu ingiri gutunina, andu aitu tungiri kuhuka x2
+
+(Naithui) Tukene tugoce ithe wit una nyimbo hamwe na thaburi na inanda iria ng’ambi wega ni tondu niuturuirire x2
+
+2.	Thuu ciitu ciokirenjira imwe, ciihuirwo ni maruru maingi, ibangite uria igutunina Yahweh aituhotanira x2
+3.	Nimanatwariria kaingi, hindi iria ithui twi hatika-ini, Ithe Witu agituhatanira tukiumira tuhotanite x2
+4.	Ona wee utuire na mathina (maingi) ruo ngoro mahinda mothe, wineane kuri ithe witu wone uria agukuruirira x2
+164.	NGUIGUA NII TA INGIITA MAITHORI
+1.	Nguigua nii ta ingiita maithori, ndakuirorera Laudikia, wi muthini ningi uri njaga na makiria uri gitumumu
+
+Nguria nuu uhana Nehemiah, one nyumba ya muthamaki oke aririre Abba Ithe Witunniguo ahonokie Laudikia
+
+2.	Nehemia areheirwo uhoro ni mundu kuma Yahrusalem, uhoro wake uria uikaire nakigia na kieha kiingi muno
+3.	Niehingire	kuria	na	kunyua	akirira	akigirikaga agathaitha Abba wa iguru ririkana Yahrusalem
+ 
+4.	Ringaringa we uhingurirwo, Nehemia niahinguriirwo akiheo kiria giothe endaga gia guakithia Yahrusalem
+165.	NI NGATHO NGUCOKIA
+1.	Ni ngatho ngucokia kuri Yahweh munyumbi we mumenyereri wa maroho maitu, wee ni mwihokeku na ningi aihuirwo ni thaa nikio ngumugoca na ningi ndimutugirie
+
+Woi woi Messiah ndukae kundiga hindi ya mathina ujikaragie riria ndi hatika-ini Messiah undeithagie na undeithie kunyitia wendo wakwa hari wee
+
+2.	Wee niwe ciumiriro cia kuma kwi gikuu we niwe ihonokero ria maroho maitu kihingo kirumu kuri uria muthiniki nan owe wa kurirwo ni aria othe mamwendete
+3.	Mundu uyu nowe Yahweh akuiguira thaa, mundu wina ngoro iria inyihitie, mundu wina ngoro iherete, mundu urerutaniria gutia uuge wake
+4.	Ndukae kunyingata Baba nyume hari wee, ndukae guthengeria Roho waku Mutheru, ndukandue thi nyume kanua-ini gaku Baba, rumiriria ngoro yakwa maundu ma uthingu
+166.	NDINA GIKENO NGORO-INI
+1.	Ndina gikeno ngoro-ini yakwa, ndaririkana wendo waku Yahweh, werutiire ukiruta murugwo, heeyo gitio mwathi wakwa
+
+Halleluyah muhonokia, Halleluyah mwathi wakwa, thaa ciaku nicio ndiririirie niguo nie ngona uhuruko x2
+ 
+2.	Ririkana Yahweh ndiakui, ndiamenyete njira ya muoyo, ndiamenyete ritwa riaku itheru, thaa ciaku nicio cianginyiire
+3.	We muikari kigongona-ini we mukiriria ng’ondu ciaku, hotithia Yahweh kwigwatira ngoro ta iria yari na Messiah
+4.	Njuthiririe gikeno kia aria atheru uhuruko-ini waku baba hote gutoria nguthi cia muoyo uyu wiriraria wa mwiri na wa maitho
+167.	NINGUKAIRA MESSIAH
+1.	Ningukaira Messiah andurie nyumbai-ini yake ino yakirwo na uthingu, kihoto na kwihokeka
+
+Nguririra ngoro yakwa, ngurira muoyo wakwa, honokia woi Messiah niguo ngoneka muoyo-ini
+
+2.	Pulu me korokoro- ini magocire Messiah, hinya wa Yahweh ukioneka muthigari akihonoka
+3.	Stephano niahoire hindi iria anyarirekaga, erire Yahweh amohere niguo makoneka muoyo- ini
+4.	Daudi ona ari na hinya nienyihagia he Saulu ona ageria kumuraga Messiah akamuhonokia
+168.	ITHE WITU WE UTURAGA MUOYO
+1.	Ithe Witu we uturaga muoyo, mwihoko wa aria matari hinya, hatura ihiga ria tene na tene, mujiguiri than a mundeithia
+
+Utwikite irahiro riakwa, gikeno gikwambaa na thayu wakwa we muhaturi ndi hatika- ini munduiriri na mundeithuri
+
+2.	Ti miaka yothe we Ithe Witu wonagia mundu thina na ruo, kieha na maithori no cia utuku ruciini gwakia gukaroka ngemi
+ 
+3.	Niwe wikiranaga nguraro, ningi ugacoka ugacioha wega. Ngoro iria nyinamu ikahoteka Baba niwe uciikagira hinya
+4.	Tauria thahabu igeragio na mwaki, noguo witikio witu ugeragio na tuoneka turi akindiru, nitukaheo thumbi ya muoyo
+5.	Uria utumite meciria make, makindirie hari Mwene Hinya, aturagio na thayu mukinyaniru, tondu niehokete uria wi iguru
+6.	Onanii nguga ota Daudi, ni kaba kugua oo moko-ini maku, tondu wee Yahweh niuri tha nyingi ningi ndutarii ta mundu wathii
+169.	NINGWARIA UHORO WA THU ITU SHAITANI
+1.	Ngwaria uhoro wa thu itu shaitani na nowe witagwo damathia thuu ya muoyo, ni mwambiriria wa maheni muragani mucuki wa ariu a Ithe Witu mwihugei
+
+Kuhiriria mwene hunya na mwathike, reganagai na shaitani niekumurira, miario yanyu ituike cumbi igie cama mwendane muhote gutoria mucukani
+
+2.	Amwe niamatunyite thayu na uhoreri, marenina na uiru wao na rumena maracaria ugi wat hi-ino makerigwo, jakubu oigire ugi wat hi ni wa mwiri
+3.	Ucio niwe ithe wa mathara shaitani ithe wa uragani thuu ya muoyo, aracaria aria meteketie amhitithie morwo ni muoyo niundu wa kwaga wendani
+4.	Menyai muciarire wanyu ni wa goro, ucio ni uhoro wa mbeu iria itabuthaga riu ni muthambitio mugathera, athikirai uhoro wama mwigwatiire
+5.	Gukena na kurathimwo ni aria mari ngwataniro-ini ya kuriuka kwa Messiah, acio gikuu gia keri ni ahotani
+ 
+170.	NJIKARAGA NJETEREIRE NA MITO MIINGI
+1.	Njikaraga njetereire na mito miingi, muthenya wa kuhurukio kwa andu aria amure, uria kirigiriro gitu gikahinga, nduri wona muoyo na thumbi ya utoria
+
+Tugaturuhaga mbere ya Gaturume tukenete gikeno tutangitunyika, atugirie maithori ruo na mucayo tutikaririkana onari
+
+2.	Thutha wa maithori ruo na kieha kiingi nitukamuona ringi ngoro citu ikene, atugarure miiri tuhanane nake tuthamake nake hamwe miaka ngiri
+3.	Agatutongoria atukinyie Zayuni, kirima-ini kia Yahweh wa Jakubu, Yahrusalem iria njeru ya kuuma iguru kiungano-ini kinene kia andu aria atoria
+4.	Tugatonya na miromo nginya itura-ini, tuheo Rutha turie matunda ma muoyo turie ruiga rwama rutuire hitho-ini tuikaranie na Yahshuah metha-ini
+5.	Ing’aratua-ini cia thahabu tugatura tukenete twi hamwe na anabii na atumwo Gaturume ari muriithi atutongorie atukinyie ithima-ini cia mai me muoyo
+6.	Thii-ini wa andu aria ogi ni magacangarara, mahane mutambaruko wa matu mairu aria macokagia angi njira-ini cia uthingu, mathere makenge ota njata cia iguru
+171.	YAHWEH NIWE WAGIRIIRE KUGOCAGWO
+1.	Yahweh niwe wagiriire kugocagwo ona gwikirirwo, amu niwe wombire indo coithe ni kwenda gwake gwatumire ciumbike
+
+Nathui ni tumuinire tumugoce tukirugarugaga mberebyake, nituruhe muno tumuinire tukiugaga guthera ni mutheru
+ 
+2.	Daudi niamuiniire Ithe Witu, akirugaruga mbere yake agituha muno akiinaga nginya nguo cia uthamaki ikiohoka
+3.	Ciumbe-ini iria ii muoyo kuu iguru itihurukaga muthenya na utuku ciugaga guthera guthera guthera ni Yahweh mwene hinya wothe
+4.	Athuri aria mirongo iri na ana, meguithagia hari wee hindi ciothe, na ningi makarekia thumbi ciao mbere-ini ya giti kiu gia uthamaki
+5.	Tumuinire na hinya witu wothe, gukihuhagwo coro, turubeta inanda cia kinumbi ona ihembe iria nene cia mugeto
+
+172.	NI MUHUMU YA MWENE HINYA
+1.	Ni muhumu ya mwene hinya itumaga tuture muoyo, gutiri itebebia ona rimwe ringimakia uria watumbire
+
+Atumaga mundu ainee utuku, nikuonio ikeno cia uhonokio uria gugaikara thutha-ini agithamaka na uthingu
+
+Ni kiroto-ini kioneki-ini, andu mari toro Munene, niwe uhingura andu matuu, akaria na ndungata ciakee
+
+2.	Tuthomaga Danieli igiri, muthamaki wa Babuloni, akionio mothamaki mothe, uria gugaikara thutha-ini
+3.	Akorwo kuri ugwati uroka, hindi iyo agatuma muraika, mutauraniri wa aria ngiri, nake agatuonia urungiriru
+4.	Hindi iria Ayubu eririire, aarie na Mwene Hinya, acokire kugegeara akihumba kanua na gwoko
+5.	Mundu uria mwitii agakanio, atige rithugunda riake, agikiriria muoyo wake ndukae kuninwo na njomo
+ 
+173.	AMUKIRA NGATHO
+1.	Ndarehe igongona mbere yaku, igongona ria ngatho, maciaro ma kanua gakwa Messiah ndaguthaitha uriamukire
+
+Amukira x3 ngatho, igongona ria miromo yakwa ndaguthaitha uriamukire
+
+2.	Mwiri uyu wakwa nindauruta niguo utuike igongona itheru na ningi riri muoyo ria gwitikirika niwe
+3.	Ndakuinira rwimbo ngigukumia ngigoca ritwa riaku, igongona riri ndakurehere, riamukire Messiah
+174.	TUTHAITHAGA TUKONA MUOYO
+1.	Tuthaithaga tukona muoyo, na tukahoya kuihurio roho, na thogara wacio ni uhokio nginya tugatukia muhonokia
+
+Tuona	mathina	tumiririe,	riria	twagerio tukahotana, tuiyurwo ni wendani na utugi
+
+2.	Uhonokio witu niugerio, Paulu nierire Timotheo, nigukagia andu arumani enyendi matangiteithurikana
+3.	Maya ni mahinda ma muthia, waguthwo, ndukae kwirihiria, warumwo ndukaye kurumana, uihurwo ni wega wa Messiah
+4.	Riria Petero oririe Messiah turekanagire maita maigana, nake messiah akimuira kaba maita mugwaja maita mirongo mugwaja
+5.	Messiah augire uria muhonokie, arumirire makinya make, nagwathikira watho war oho gucaria thayu na kuuthingata
+6.	Turirikane kuhoya muno, tutigatwarwo magerio-ini, no kuhonokio tuhonokagio mauru-ini ma o muthenya
+ 
+175.	THI-INO NGUIGWA TA IGUTHINGITHA
+1.	Thi-ino nguigua ta iguthingitha, niuria nyonete mathina maingi, mguria nikuu nii ingihitha ngindirie na njiganire
+
+Nguurira kuu nii ndihithe, nguurira kuu ndigage gwicokia ndige kuona mathina ma thiino na njuriire he muhonokia
+
+2.	Yahshuah nowe ungijaura murigo uyu nduire ndititikite, aranjira ati ndamuitikia gutiri unduungimurema
+3.	Thina woka ona mirimu ndeithia Baba kuhotaniraa, njikarage oo moko-ini maku, no njuriire he muhonokia
+4.	Kumenwo woi ona kurumwo, nii irio ciakwa ndi rugendo-ini, heaga thayu waku essiah ngurira he muhonokia
+5.	Uteithio uria uheanaga ndingiwona kuri mundu wathii nikio nii nguguturira no njuriire he muhonokia
+176.	HINDI IRIA NGONA MESSIAH
+1.	Hindi iria ngona Messiah witu agiuka, ni ngakorwo na gikeno nii ngamuone ndameenya hinya wothe wa guku thi-ino na wihia ndugacoka guthamaka ringi
+
+Nijui ni kuruga nama ngaruga nyambate riera-ini niguo ndimutunge na tondu riera-ini gutiri giikarwo ngahundurwo nginye Zayuni ngenete
+
+2.	Mahida maria tuturaga guku thii, wihia ukorogwo utuire miromo-ini, no andu aria mahonoketio ni Yahshuah nituitikitie gugathamaka nake.
+3.	Twiohei indo cia ita cia Ithe Witu, niguo tuhote gutoria mucukani, tuheane miiri itu kwi Messiah, niguo tutigathamkagirwo ni wihia
+4.	Hindi iria Ithe Witu aguuriirie Johana uthamaki wa Yahshuah miaka ngiri imwe, shaitani nikuohwo agakorwo ohetwo, agaikio irima ritari na gituri
+ 
+5.	Danieli nake nionirio uthamaki ucio, niugakorwo uri uthamaki wa gatano uria ukanina mothamaki thi-ino niguo ugakorwo uri uthamaki wa thayu
+6.	Halleluyah nitukainaga Hosana gukena na kurathimwo ni mundu uria ukuaniire na Yahshuah muti iguru, mundu ucio ni agathamaka na Messiah
+177.	MATUKU MAINGI MUNO MATHIRITE
+1.	Matuku maingi muno mathirite Suleimani muthamaki oigire niatuiririe maundu moothe ma thi agikora mothe no matuhu
+Riu wiyurie niki kibata thii ni tondu muoyo niukirite irio mwiri ugakira nguo cia kwihumba tucarie muoyo uria utagathira
+2.	Ngoro niyenda maundu ma muoyo, mwiri ugatororio ni indo cia tuhu, o muthenya woi riu tukuria kii na tukwihumba kii
+3.	Gutangika muhuro uyu wa riua guturi hindi tuiganira gutonga kuuhiga na kugia igweta kurehaga minoga ya tuhu
+4.	Maitho maitu matiiganagia kuona na matu matiganagia ndeto nayo ndaa ituire yongagirirwo irio na gutiri hindi iganagia
+5.	Ona ungitonga na indo cia guku thii na wage utonga uria wa kiroho ona thii yothe ingituika yaku ukaga utonga weguna na kii?
+178.	INYUI ATHINGU KUNGUIYAI
+1.	Inyui athingu kunguiyai niundu mwina Yahweh aria arungiriru nio magiriirwo ni kumukumia
+
+Nitumuinirei	na	inanda	ciothe	iria	ng’ambi	wega tugikenaga turi mbere yake
+ 
+2.	Gicokeriei Yahweh ngatho mukimugocaga mutugirie ritwa riake itheru tuge niagiriire
+3.	Nitucamite tukamenya uria ithe witu ni mwega aria a mwitigiri matiri kindu kiega magaga
+4.	Ngoro ciitu ni ikenaga niwe niundu wa ritwa riake norio riiki twihokaga na tukamwirigirira
+5.	Uge wake ni mwihokeku na niwakwihokwo ni utugi wa ithe witu nitumugocei
+179.	NINDIRIRIE GUGUTUNGATIRA BABA
+1.	Nindiririe gugutungatira Baba ngeririria thiage unyitite guoko na ngamenya niwendete ngoro theru ngeririrria utherie nduike kindu kiega
+
+
+Tuma ngoro yakwa ituike nginyaniru uhoro-ini wa mitugo iria wathanite nigetha Yahshuah agicoka na uthamaki ndikanae guchonoka njuruo ni muoyo
+
+
+2.	Huguraga maitho makwa Yahweh matigage kuona maundu ma tuhu rurumukia muoyo wakwa ngithiaga hanyukage menyereire mathani maku
+3.	Ndirarora thii ngarigwo ngugukenia atia tondu haria ndi no maundu moru marihoharia ingigera nah aria ingikinyaii maundu me magigi maihurite hothe
+4.	Ciugo ndiraigua ikararakia matu makwa irario ni andu aria mareitania nawe ngahinga matu na Ciara ndikae guciigua ngaikara ta Loti riria ari Sodomu
+5.	Nyararagwo ni kwaria uhoro uyu kaingi njaura kigenyo giki na kumenwo erekeria ngoro yakwa nakuriwe ndige guthina ngithikiriria thuu ciakwa
+`;
+
+  // ----- APPEND SONG 180 exactly as provided -----
+  const song180 = `
+180.	ŨCIO MŨGAMBO MWEGA
+
+Ũcio mũgambo mwega ndaiguire ũkinjira hūndũke ndĩgegûeteng'erania na thīino nĩũroka kūmĩūnūha Ngĩgia na ihoru nĩ ũtonga wakwa tawa kimwana kīrīa nawe ũkinjira ndatua itua riega ukandiha maita igana
+
+Nguaria ndĩ thĩĩnĩĩ wa ũgano ũyu andũ aya wanyonirie amwe nĩ itherū angĩ nĩ ūiru nao aria angĩ nĩ aremii Ũnyūmagĩrĩria ũkajĩra mūndū mũthingu niūmūendagaa umũmenyaga arĩ thĩĩnĩĩ wa andũ we nĩwe ũmũrĩithagia
+
+Na nĩ kūrĩ aingĩ mendaga muoyo nū matirī na hinya acio niūmoi na niūmatūirie na nīūkamahe hinya nao aya aingī metagĩrĩra kūgīe kĩhuhūkanio macoke thutha megwatie atĩ nĩ ng'ania wahingire
+Ndeithia kũrũa mbara iria njega ota ũria wanyonirie wanjīrire thū cia muoyo wakwa nīaria twendaine mūno nĩkūūmīria gūkirīrīria kwendana na gūtugana kwīgitira merirīria moru nagukwiyamurira
+Wanjīrire ati ndikanamakio nī arīa marī na itherū ndarūmīria makinya maku ngoimīra o Zayuni nyoni ikigamba mĩgambo mĩingĩ we niumikuranaga Ũkamenya mūgambo wa kĩeha wa ruo na wa ikeno
+`;
+
+  // Append the new song to rawText (ensuring newline separation)
+  rawText = rawText.trim() + "\n\n" + song180.trim();
+
+  // --------------------------------------------------------------
+  // PARSER: detect songs by number + uppercase title (unicode-aware)
+  // --------------------------------------------------------------
+  function parseSongs(text) {
+    const lines = text.split(/\r?\n/);
+    const songs = [];
+    let currentSong = null;
+    let lyricBuffer = [];
+
+    // Regex for song headers: starts with digit, dot, spaces, then at least one uppercase letter (including accented) followed by uppercase/spaces/hyphens
+    // Using Unicode property \p{Lu} for uppercase letter, and \p{L} for letters but we require uppercase.
+    const titleRegex = /^(\d+)\.\s+([\p{Lu}][\p{Lu}\s\-]+)$/u;
+
+    for (let line of lines) {
+      const rawLine = line.trimEnd();
+      const match = rawLine.match(titleRegex);
+
+      if (match) {
+        // save previous song
+        if (currentSong && (currentSong.title || currentSong.lyrics)) {
+          currentSong.lyrics = lyricBuffer.join('\n').trim();
+          songs.push(currentSong);
+        }
+        const number = parseInt(match[1], 10);
+        let title = match[2].trim().replace(/\s+/g, ' ');
+        currentSong = { number, title, lyrics: '' };
+        lyricBuffer = [];
+      } else if (currentSong) {
+        // add line to lyrics (including empty lines)
+        lyricBuffer.push(rawLine);
+      }
+    }
+
+    // push last song
+    if (currentSong) {
+      currentSong.lyrics = lyricBuffer.join('\n').trim();
+      songs.push(currentSong);
+    }
+
+    return songs.filter(s => s.title && s.lyrics !== undefined);
+  }
+
+  const songs = parseSongs(rawText);
+  console.log(`✅ Loaded ${songs.length} songs (including #180)`);
+
+  // DOM elements
+  const container = document.getElementById("songsContainer");
+  const searchInput = document.getElementById("search");
+  const resultSpan = document.getElementById("resultCount");
+  const backBtn = document.getElementById("backToTopBtn");
+
+  function escapeHtml(str) {
+    return str.replace(/[&<>]/g, function(m) {
+      if (m === '&') return '&amp;';
+      if (m === '<') return '&lt;';
+      if (m === '>') return '&gt;';
+      return m;
+    });
+  }
+
+  function displaySongs(songArray) {
+    if (!songArray.length) {
+      container.innerHTML = `<div class="empty-state"><span>🎵</span> No matching songs found.<br>Try another word or number.</div>`;
+      resultSpan.textContent = `0 songs`;
+      return;
+    }
+
+    let html = '';
+    for (const song of songArray) {
+      const lyricsHtml = escapeHtml(song.lyrics).replace(/\n/g, '<br>');
+      html += `
+        <div class="song-card">
+          <div class="song-header">
+            <span class="song-number">${song.number}</span>
+            <span class="song-title">${escapeHtml(song.title)}</span>
+          </div>
+          <div class="song-lyrics">${lyricsHtml}</div>
+        </div>
+      `;
+    }
+    container.innerHTML = html;
+    resultSpan.textContent = `${songArray.length} song${songArray.length !== 1 ? 's' : ''}`;
+  }
+
+  function performSearch() {
+    const query = searchInput.value.trim().toLowerCase();
+    if (!query) {
+      displaySongs(songs);
+      return;
+    }
+    const filtered = songs.filter(song => {
+      return song.number.toString().includes(query) ||
+             song.title.toLowerCase().includes(query) ||
+             song.lyrics.toLowerCase().includes(query);
+    });
+    displaySongs(filtered);
+  }
+
+  searchInput.addEventListener("input", performSearch);
+  backBtn.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // initial display
+  displaySongs(songs);
+</script>
+</body>
+</html>
+```
